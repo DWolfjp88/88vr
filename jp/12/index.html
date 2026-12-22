@@ -266,31 +266,31 @@ ${(D.read_more||[]).length?`<h3>Read more</h3>${D.read_more.map(r=>`<p><a href="
 
 /* flying plane + 3D engine sound (culture template) */
 if(D.flyer){const fl=document.getElementById('zfly'),pw=fl.querySelector('.pw'),VI=[...fl.querySelectorAll('img.v')];
-let zT=0,zNext=performance.now()/1000+6,lastT=performance.now()/1000,anc=0,P=[0,40,-560],psi=Math.PI/2,vy=0,rollS=0,tiltS=0,hS=0,sp=240;
-const L=v=>Math.hypot(v[0],v[1],v[2]),ang=d=>((d%360)+540)%360-180,wrap=r=>Math.atan2(Math.sin(r),Math.cos(r)),sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+let lastT=performance.now()/1000,anc=0,P=[0,0,-700],V=[1,0,0],ps=null,gapTo=lastT+1.2,hS=0,tiltS=0;
+const L=v=>Math.hypot(v[0],v[1],v[2]),ang=d=>((d%360)+540)%360-180,sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},R=(a,b)=>a+Math.random()*(b-a);
+const pt=(a,e,r)=>[r*Math.cos(e*RAD)*Math.sin(a*RAD),r*Math.sin(e*RAD),-r*Math.cos(e*RAD)*Math.cos(a*RAD)];
 let ac=null,mg=null,pn=null,oscs=[],VOL=[.9,.45,.18],LB=['🔊 Normal','🔉 Medium','🔈 Low'],vm=0;try{vm=+(localStorage.getItem('zvol')||0)%3}catch(e){}
-function step(){const t=performance.now()/1000,dt=Math.min(.05,t-lastT);lastT=t;
- anc+=ang(yaw-anc)*Math.min(1,dt*.35);
- const la=(anc+65*Math.sin(.31*t)+20*Math.sin(.83*t+1))*RAD,lr=540+120*Math.sin(.27*t),le=(-8+16*Math.sin(.41*t))*RAD;
- const lure=[lr*Math.cos(le)*Math.sin(la),-lr*Math.sin(le),-lr*Math.cos(le)*Math.cos(la)];
- const want=Math.atan2(lure[0]-P[0],lure[2]-P[2]);
- const om=Math.max(-1.6,Math.min(1.6,1.3*wrap(want-psi)+.55*Math.sin(.9*t)+.3*Math.sin(2.1*t+.5)));psi+=om*dt;
- if(t>zNext&&!zT){zT=t}if(zT){const k=t-zT;if(k<2.4){vy+=(330-vy)*Math.min(1,dt*2.5)}else if(k<4.6){vy+=(-260-vy)*Math.min(1,dt*1.6)}else{zT=0;zNext=t+11+Math.random()*7}}
- else{vy+=((lure[1]-P[1])*.9-vy)*Math.min(1,dt*1.2);vy=Math.max(-160,Math.min(160,vy))}
- sp+=((235-vy*.4)-sp)*Math.min(1,dt*1.2);sp=Math.max(110,sp);
- const V=[Math.sin(psi)*sp,vy,Math.cos(psi)*sp];P=P.map((x,k)=>x+V[k]*dt);
- const r=Math.hypot(P[0],P[2]);if(r<360||r>680){const f=(r<360?360:680)/r;P=P.map((x,k)=>k===1?x:x*(1+(f-1)*Math.min(1,dt*3)))}P[1]=Math.max(-260,Math.min(520,P[1]));
+function newPass(t){const x=Math.random(),dir=Math.random()<.5?1:-1,o=R(-20,20);let A,B,dur;
+ if(x<.34){const e1=R(-4,18);A=pt(anc+o-dir*58,e1,630);B=pt(anc+o+dir*58,e1+R(-10,10),630);dur=R(2,2.5)}
+ else if(x<.5){A=pt(anc+o-dir*55,-2,640);B=pt(anc+o+dir*25,58,560);dur=R(2.3,2.7)}
+ else if(x<.68){A=pt(anc+o,R(2,10),690);B=pt(anc+o+180+R(-25,25),R(30,45),620);dur=R(2.3,2.8)}
+ else if(x<.84){A=pt(anc+o+180+R(-25,25),R(30,45),620);B=pt(anc+o,R(2,10),690);dur=R(2.6,3.1)}
+ else{A=pt(anc+o-dir*45,R(0,10),680);B=pt(anc+o+dir*125,R(20,35),560);dur=R(2.3,2.8)}
+ ps={A,B,t0:t,dur}}
+function step(){const t=performance.now()/1000,dt=Math.min(.05,t-lastT);lastT=t;anc+=ang(yaw-anc)*Math.min(1,dt*.5);
+ let op=0;if(!ps&&t>gapTo)newPass(t);
+ if(ps){const u=(t-ps.t0)/ps.dur;V=ps.B.map((b,k)=>(b-ps.A[k])/ps.dur);P=ps.A.map((a,k)=>a+(ps.B[k]-a)*Math.min(1,u));op=Math.min(sm(0,.1,u),1-sm(.9,1,u));if(u>=1){ps=null;gapTo=t+R(.8,2)}}
+ fl.style.opacity=op;
  const h=Math.hypot(P[0],P[2]),a=Math.atan2(P[0],-P[2])/RAD,e=-Math.atan2(P[1],h)/RAD,d=L(P);
  fl.style.transform=`rotateY(${-a}deg) rotateX(${e}deg) translateZ(-${d}px)`;
- const ur=P.map(x=>x/d),vr=V[0]*ur[0]+V[1]*ur[1]+V[2]*ur[2],vt=V[0]*Math.cos(a*RAD)+V[2]*Math.sin(a*RAD),ph=Math.atan2(vr,vt)/RAD;
- if(VI.length===8){const ord=[2,3,4,5,6,7,0,1],f=((ph/45)%8+8)%8,i0=Math.floor(f),w=sm(.4,.6,f-i0);VI.forEach((im,k)=>im.style.opacity=0);VI[ord[i0]].style.opacity=1-w;VI[ord[(i0+1)%8]].style.opacity=w}
- const side=Math.abs(Math.cos(ph*RAD)),climb=Math.atan2(vy,sp)/RAD;
- tiltS+=(-climb*Math.sign(vt||1)-tiltS)*Math.min(1,dt*4);rollS+=(Math.max(-50,Math.min(50,om*32))*(vr>0?1:-1)-rollS)*Math.min(1,dt*2.5);
- hS+=dt;pw.style.transform=`rotate(${side*tiltS+(1-side)*rollS}deg) translateY(${Math.sin(hS*1.7)*8}px)`;
+ const ur=P.map(x=>x/d),vr=V[0]*ur[0]+V[1]*ur[1]+V[2]*ur[2],vt=V[0]*Math.cos(a*RAD)+V[2]*Math.sin(a*RAD),ph=Math.atan2(vr,vt)/RAD,sp=Math.hypot(V[0],V[2])||1;
+ if(VI.length===8){const ord=[2,3,4,5,6,7,0,1],f=((ph/45)%8+8)%8,i0=Math.floor(f),w=sm(.42,.58,f-i0);VI.forEach(im=>im.style.opacity=0);VI[ord[i0]].style.opacity=1-w;VI[ord[(i0+1)%8]].style.opacity=w}
+ const side=Math.abs(Math.cos(ph*RAD)),climb=Math.atan2(V[1],sp)/RAD;tiltS+=(-climb*Math.sign(vt||1)*side-tiltS)*Math.min(1,dt*6);hS+=dt;
+ pw.style.transform=`rotate(${tiltS+Math.sin(hS*3.1)*1.5}deg) translateY(${Math.sin(hS*2.2)*4}px)`;
  if(ac){const rel=ang(a-yaw)*RAD,pe=(e+pitch)*RAD,dd=d/220,x=dd*Math.cos(pe)*Math.sin(rel),y=-dd*Math.sin(pe),z=-dd*Math.cos(pe)*Math.cos(rel),T=ac.currentTime;
   if(pn.positionX){pn.positionX.setTargetAtTime(x,T,.05);pn.positionY.setTargetAtTime(y,T,.05);pn.positionZ.setTargetAtTime(z,T,.05)}else pn.setPosition(x,y,z);
-  oscs.forEach(o=>o.detune&&o.detune.setTargetAtTime(Math.max(-300,Math.min(300,-vr*1.1)),T,.1));if(window.ZSRC)ZSRC.playbackRate.setTargetAtTime(Math.pow(2,Math.max(-.25,Math.min(.25,-vr/900))),T,.1);
-  const sh=document.getElementById('sheet'),vid=sh&&!sh.hidden&&sh.querySelector('iframe');mg.gain.setTargetAtTime(vid?0:VOL[vm],T,.25)}
+  if(window.ZSRC)ZSRC.playbackRate.setTargetAtTime(Math.pow(2,Math.max(-.25,Math.min(.25,-vr/1400))),T,.1);
+  const sh=document.getElementById('sheet'),vid=sh&&!sh.hidden&&sh.querySelector('iframe');mg.gain.setTargetAtTime(vid?0:VOL[vm]*(ps?1:.35),T,.4)}
  requestAnimationFrame(step)}
 requestAnimationFrame(step);
 const sb=document.createElement('button');sb.type='button';sb.id='zsnd';sb.textContent=LB[vm];sb.style.cssText='position:fixed;right:12px;bottom:14px;z-index:4;min-height:40px;padding:8px 14px;font-size:14px;background:#000a';document.body.appendChild(sb);
