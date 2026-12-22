@@ -354,6 +354,12 @@ if(D.drifters){const sh=document.getElementById('sheet');let was=sh.hidden,busy=
   if(r<.4){const a=fly(pick('crane'),y,6000,{bob:true}),b=new Promise(ok=>setTimeout(()=>{if(sh.hidden)return ok();fly(pick('koi'),Math.min(70,y+18+Math.random()*12),9000).then(ok)},1800));all=Promise.all([a,b])}
   else if(r<.62)all=fly(pick('koi'),y+10,9000);else if(r<.8)all=fly(pick('crane'),y,6000,{bob:true});else all=zeroFly(y+8);
   all.then(()=>busy=false)},900)}was=!open}).observe(sh,{attributes:true,attributeFilter:['hidden']})}
+
+/* 360 sky (always on when the card has a panorama) */
+if(D.pano){const sk=document.createElement('div');sk.id='gsky';const n=6,F=3000,w=F/n,hd=F/2;
+ sk.innerHTML=[['F',`translateZ(-${hd}px)`],['R',`rotateY(-90deg) translateZ(-${hd}px)`],['B',`rotateY(180deg) translateZ(-${hd}px)`],['L',`rotateY(90deg) translateZ(-${hd}px)`],['U',`rotateX(-90deg) translateZ(-${hd}px)`],['D',`rotateX(90deg) translateZ(-${hd}px)`]].map(([k,t])=>{let h='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)h+=`<div class="sk" style="background-image:url(${IMG}${D.pano}-${k}.webp);background-position:${i*100/(n-1)}% ${j*100/(n-1)}%;transform:${t} translate(${-hd+i*w-2}px,${-hd+j*w-2}px) scale(3.06)"></div>`;return h}).join('');
+ $('cam').prepend(sk)}
+/* end 360 sky */
 const WHO=D.name;
 const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
 const found=new Set();
