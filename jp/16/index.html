@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>88 VR · Mutsuhito</title>
+<meta name="claude:search" content="A 360-degree Japanese garden and a walkable gallery inside a traditional Japanese house about Mutsuhito, Emperor Meiji, for history students. Drag or tilt to look around, read a black CV-style biography with pinch zoom, and walk through open doorways into six event rooms of the Meiji era. Japanese aesthetic with kanji, a red hanko seal, a red sun and seigaiha waves, plus hidden easter eggs on the ceiling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a24a;--red:#c8102e;--ink:#f4f1ea;--mute:#a8a39a;--card:#0b0b0b;--line:#2a2a2a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#050505;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+.k{font-family:"Shippori Mincho",serif}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.02em;margin:0;line-height:1.05}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:#111;border:1px solid #444;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;background:#0c0907}
+#stage.drag{cursor:grabbing}
+#cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.face{position:absolute;left:-700px;top:-700px;width:1400px;height:1400px;backface-visibility:hidden;transform-style:preserve-3d}
+.wall{background:linear-gradient(#1a1715,#121010 70%,#0c0a09);}
+.wall::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:#0a0807;border-top:2px solid #3a2f22}
+.ceil{background:#0e0c0b}
+.floor{background:radial-gradient(ellipse at 50% 50%,#2a2119,#120e0b 70%)}
+.pan{position:absolute;left:50%;top:calc(50% + 220px);transform:translate(-50%,-50%)}
+.float{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px #0009}
+.seal{display:grid;place-items:center;width:74px;height:74px;background:var(--red);color:#fff;border-radius:8px;font:800 26px/1 "Shippori Mincho",serif;writing-mode:vertical-rl;rotate:-6deg}
+.ghost{font:800 420px/1 "Shippori Mincho",serif;color:var(--gold);opacity:.06;white-space:nowrap}
+/* doorways: floor-level arches with depth and museum lamps */
+.drow{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:90px;align-items:flex-end}
+.door{width:300px;cursor:pointer;text-align:center;position:relative}
+.plaque{min-height:118px;display:flex;flex-direction:column;justify-content:center;background:#0b0b0b;border:1px solid #c9a24a66;border-radius:6px;padding:10px 12px 12px;margin:0 10px 26px;box-shadow:0 10px 30px #000a}
+.plaque .y{color:var(--red);font:700 18px Oswald}
+.plaque h3{font-size:24px;margin-top:2px}
+.plaque .go{margin-top:4px;color:var(--gold);font-size:14px}
+.arch{height:640px;border-radius:150px 150px 0 0;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse 40% 22% at 50% 100%,#ffd99066,#0000 70%),radial-gradient(ellipse at 50% 78%,#5a3f1f 0,#1e140b 30%,#050302 65%);
+ box-shadow:0 0 0 14px #2a2118,0 0 0 16px #c9a24a88,0 0 0 30px #17120d,inset 0 0 80px #000}
+.arch::before,.arch::after{content:"";position:absolute;left:50%;bottom:0;translate:-50% 0;border-radius:999px 999px 0 0;border:3px solid #c9a24a2e;border-bottom:0}
+.arch::before{width:70%;height:76%;box-shadow:inset 0 0 40px #000c}
+.arch::after{width:42%;height:52%;border-color:#c9a24a40;background:radial-gradient(ellipse at 50% 90%,#ffdc9a55,#0000 70%)}
+.door:hover .arch{box-shadow:0 0 0 14px #2a2118,0 0 0 16px var(--gold),0 0 0 30px #17120d,inset 0 0 80px #000}
+.lamp{position:absolute;bottom:330px;width:20px;height:44px;border-radius:4px;background:linear-gradient(#e7c66d,#7a5c1f);box-shadow:0 0 18px #ffd27a}
+.lamp.l{left:-56px}.lamp.r{right:-56px}
+.lamp::before,.lamp::after{content:"";position:absolute;left:50%;translate:-50% 0;width:120px;height:240px;pointer-events:none;opacity:.7}
+.lamp::before{bottom:40px;background:linear-gradient(to top,#ffd27a66,#0000);clip-path:polygon(40% 100%,60% 100%,100% 0,0 0)}
+.lamp::after{top:40px;background:linear-gradient(to bottom,#ffd27a4d,#0000);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)}
+.floorglow{position:absolute;left:50%;bottom:-10px;translate:-50% 0;width:360px;height:40px;background:radial-gradient(ellipse,#ffd27a33,#0000 70%)}
+</style>
+<div id="stage" aria-label="360 degree room. Drag to look around.">
+ <div id="cam">
+  <div class="face wall" id="fF" style="transform:translateY(-220px) translateZ(-700px)"></div>
+  <div class="face wall" id="fR" style="transform:translateY(-220px) rotateY(-90deg) translateZ(-700px)"></div>
+  <div class="face wall" id="fB" style="transform:translateY(-220px) rotateY(180deg) translateZ(-700px)"></div>
+  <div class="face wall" id="fL" style="transform:translateY(-220px) rotateY(90deg) translateZ(-700px)"></div>
+  <div class="face ceil" id="fC" style="transform:rotateX(-90deg) translateZ(-920px)"></div>
+  <div class="face floor" style="transform:rotateX(90deg) translateZ(-480px)"></div>
+  <div id="sky"></div><div id="flo"></div>
+  <div id="gal"></div>
+ </div>
+</div>
+
+<style>
+.bio{width:560px;height:760px;padding:36px 40px;overflow:hidden;cursor:pointer}
+.bio .mask{position:absolute;right:-30px;bottom:-20px;width:300px;opacity:.13;pointer-events:none}
+.bio .por{position:absolute;right:28px;top:34px;width:150px;height:225px;object-fit:cover;object-position:60% 20%;border:1px solid #c9a24a88;border-radius:6px;box-shadow:0 10px 30px #000a}
+.bio .vk{position:absolute;right:76px;top:280px;writing-mode:vertical-rl;font-size:44px;font-weight:800;letter-spacing:.12em}
+.bio .seal{position:absolute;right:28px;bottom:30px}
+.bio h2{font-size:52px}
+.sub{color:var(--gold);font:600 17px Inter;margin:6px 0 22px}
+.facts{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:16px;max-width:340px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.bio p{max-width:340px;color:#d9d4ca;margin:22px 0 0}
+.hint{position:absolute;left:40px;bottom:30px;font-size:14px;color:var(--gold)}
+.tv{width:760px;cursor:pointer}
+.tvf{position:relative}.tvf>img{display:block;width:100%;position:relative;pointer-events:none}
+.tvf .scr{position:absolute;left:23.5%;top:39%;width:44.5%;height:44%;aspect-ratio:auto;border-radius:18px}
+.ant{display:block;margin:0 auto -4px;width:200px;height:90px}
+.box{background:linear-gradient(#1c1c1c,#0a0a0a);border:1px solid #333;border-radius:34px;padding:26px 120px 26px 26px;position:relative;box-shadow:0 50px 90px #000c}
+.scr{aspect-ratio:4/3;border-radius:26px/22px;background:radial-gradient(ellipse at 50% 40%,#2b1d14,#050505 80%);overflow:hidden;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 50px #000}
+.scr iframe{width:100%;height:100%;border:0}
+.play{width:88px;height:88px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 14px}
+.knobs{position:absolute;right:30px;top:40px;display:grid;gap:22px}
+.knobs span{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#111);border:2px solid #000}
+.legs{display:flex;justify-content:space-between;padding:0 90px}
+.legs span{width:14px;height:60px;background:#151515;border:1px solid #333}
+.tvcap{text-align:center;margin-top:16px;font-size:15px;color:var(--mute)}
+.tvcap a{color:var(--gold)}
+.ev{width:720px;padding:0;overflow:hidden;cursor:pointer}
+.ev .img{height:330px;display:grid;place-items:center;background:linear-gradient(160deg,#1b1512,#0b0b0b);border-bottom:1px solid var(--line);color:var(--mute);text-align:center;padding:20px}
+.ev .img b{display:block;font:800 90px "Shippori Mincho",serif;color:var(--gold);opacity:.8}
+.ev .t{padding:26px 34px 30px;position:relative}
+.ev .t .seal{position:absolute;right:28px;top:-40px}
+.ev .yr{color:var(--red);font:700 20px Oswald}
+.ev h2{font-size:46px;margin:4px 0 16px}
+.ev ul{margin:0;padding-left:20px;color:#ddd8cf;font-size:18px}
+.ev li{margin:6px 0}
+.title{width:900px;text-align:center}
+.title .big{font:800 200px/1 "Shippori Mincho",serif;color:var(--gold);opacity:.9}
+.egg{position:absolute;width:150px;height:150px;border-radius:50%;cursor:pointer;display:grid;place-items:center;border:2px solid #c9a24a66;background:radial-gradient(#1a0606,#0a0303);font:800 64px "Shippori Mincho",serif;color:var(--gold);opacity:.7;transition:opacity .3s,scale .3s}
+.egg:hover,.egg.got{opacity:1;scale:1.1}
+.eggimg{position:absolute;cursor:pointer;opacity:.8;transition:opacity .3s,scale .3s;}
+.eggimg:hover,.eggimg.got{opacity:1;scale:1.06}
+.moon{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e8332f,#8f0b18);box-shadow:0 0 120px #c8102e88}
+#gal{position:absolute;left:0;top:0;transform-style:preserve-3d;display:none}
+.ingal #gal{display:block}.ingal .face{display:none}
+.gs,.gw{position:absolute;left:-150px;top:-167px;width:300px;height:334px;background:url(../../img/tex-plaster.webp) 0 0/127px;backface-visibility:hidden}
+.gs::before{content:"";position:absolute;left:0;right:0;top:50px;height:15px;background:url(../../img/tex-beam.webp) 0 0/100px}
+.gs::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30px;background:url(../../img/tex-beam.webp) 0 0/100px;border-top:1px solid #1a120b}
+.gw{left:-233px;width:466px;display:grid;place-items:center;background:url(../../img/tex-plaster.webp) 0 0/127px}
+.gf{position:absolute;left:-233px;top:-150px;width:466px;height:300px;background:url(../../img/tex-floor.webp) 0 0/140px;backface-visibility:hidden}
+.gf.c{background:url(../../img/tex-ceiling.webp) 0 0/140px}
+.pil{position:absolute;left:-12px;top:-167px;width:24px;height:334px;background:url(../../img/tex-beam.webp) 0 0/100px;backface-visibility:hidden}
+.welcome{padding:18px 30px;text-align:center;width:420px}.welcome .big{font:800 54px/1 "Shippori Mincho",serif;color:var(--gold)}.welcome h2{font-size:40px;margin:6px 0 2px}.welcome p{color:#ddd;margin:0}.welcome .go{color:var(--gold);font-size:14px;margin-top:8px;animation:sweep 1.6s infinite}
+.gback{padding:26px 34px;text-align:center}.gback h2{font-size:44px;margin-bottom:14px}
+.lan{position:absolute;left:-60px;top:-470px;width:120px;pointer-events:none}
+
+.ex{position:absolute;left:-290px;top:-400px;width:580px;backface-visibility:hidden;transform-style:preserve-3d}
+.spot{position:absolute;left:50%;top:-120px;translate:-50% 0;width:520px;height:900px;background:radial-gradient(ellipse 50% 40% at 50% 45%,#ffdca022,#0000 70%);pointer-events:none}
+.evc{position:relative;overflow:hidden;cursor:pointer}
+.evc .img{height:300px;display:grid;place-items:center;background:#0b0b0b;border-bottom:1px solid var(--line);padding:14px}
+.evc .img img{max-width:100%;max-height:270px}
+.evc .img b{font:800 110px "Shippori Mincho",serif;color:var(--gold)}
+.evc .t{padding:20px 26px 24px}.evc .yr{color:var(--red);font:700 20px Oswald}.evc h3{font-size:36px;margin-top:4px}.evc p{color:var(--gold);margin:10px 0 0}
+.num{margin-top:14px;text-align:center;color:var(--mute);font:600 18px Inter}
+.gend{text-align:center;width:640px}.gend .big{font:800 140px/1 "Shippori Mincho",serif;color:var(--gold)}.gend h2{font-size:54px;margin:10px 0}.gend p{color:#ccc;font-size:20px}.gend button{margin-top:22px;font-size:20px;padding:14px 26px}
+.side{position:absolute;top:calc(50% + 640px);translate:0 -50%;display:flex;align-items:center;gap:8px;font:700 26px Oswald;letter-spacing:.06em;color:#fff;opacity:.85;pointer-events:none}
+.side span{font-size:52px;line-height:1;color:var(--gold);animation:sweep 1.6s infinite}
+.side.l{right:calc(50% + 40px)}.side.r{left:calc(50% + 40px)}
+@keyframes sweep{0%,100%{opacity:.3}50%{opacity:1}}
+#gnav{position:fixed;left:0;right:0;bottom:18px;display:none;justify-content:center;gap:12px;z-index:2;padding:0 14px}
+.ingal #gnav{display:flex}.ingal #tip{display:none}
+#gnav button{background:#000d;font-size:16px;padding:12px 20px;max-width:62vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gnav button b{font-size:20px}
+#gnext{display:none}
+#gnav{justify-content:flex-start!important}
+#gnext:disabled,#gprev:disabled{opacity:.35}
+.face{display:none!important}
+#sky,#flo{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.ingal #sky,.ingal #flo{display:none}
+.sk{position:absolute;left:0;top:0;width:78px;height:78px;background-size:600% 600%;transform-origin:0 0;backface-visibility:hidden}
+.slot{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.fp{position:absolute;left:0;top:0;transform:translate(-50%,-50%);backface-visibility:hidden}
+.title{width:720px;text-align:center;background:#000b;border-radius:18px;padding:30px}
+.title .big{font:800 150px/1 "Shippori Mincho",serif;color:var(--gold)}
+.title h1{font-size:64px;margin-top:8px}.title q{display:block;margin:22px auto 0;max-width:580px;font:600 22px/1.4 "Shippori Mincho",serif;color:#e8e2d6}.title small{display:block;margin-top:10px;color:var(--mute)}
+.gate{width:440px;overflow:hidden;cursor:pointer}
+.gate .mini{height:260px;display:flex;background:radial-gradient(ellipse at 50% 60%,#ffe3a6,#7a5424)}
+.gate .mini i{flex:1;margin:0 2px;background:url(../../img/shoji.webp) center/100% 100%}
+.gate .t{padding:18px 22px 22px}.gate .yr{color:var(--red);font:700 17px Oswald}.gate h3{font-size:34px;margin-top:4px}.gate p{color:var(--gold);margin:8px 0 0;font-weight:600}
+.arr.turn{pointer-events:auto;cursor:pointer;background:#000a;border:2px solid var(--gold);border-radius:999px;padding:6px 22px}
+.arr.side{font-size:30px;gap:14px}.arr.side span{font-size:70px}
+.hint{opacity:0;transition:opacity .5s}.hint.cur{opacity:1}.arr.side em{font-style:normal;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.arr{display:flex;align-items:center;gap:8px;font:700 30px Oswald;letter-spacing:.05em;color:#fff;text-shadow:0 0 14px #000,0 0 4px #000;pointer-events:none;white-space:nowrap}
+.arr span{font-size:60px;line-height:1;color:var(--gold);animation:sweep 1.6s infinite}
+.arr.v{flex-direction:column;gap:0;font-size:22px}
+.fp.eggimg{position:absolute;opacity:.6;filter:drop-shadow(0 0 4px #000)}
+.shj{position:relative;width:334px;height:334px;overflow:hidden}
+.shj .glow{position:absolute;inset:0;background:url(../../img/patio-F.webp) center/cover}
+.sj{position:absolute;top:0;bottom:0;width:50%;background:url(../../img/shoji.webp) center/100% 100%;transition:transform 1.2s ease-in-out}
+.sj.l{left:0}.sj.r{right:0}
+.shj.open .sj.l{transform:translateX(-100%)}.shj.open .sj.r{transform:translateX(100%)}
+.farr{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font:700 22px Oswald;letter-spacing:.06em;text-shadow:0 0 10px #000;cursor:pointer}
+.farr b{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;background:#000a;border:3px solid #fff;font-size:56px;animation:sweep 1.6s infinite}
+.farr.fl{position:absolute;left:-80px;top:-90px;width:160px}
+.farr.fl.back b{width:90px;height:90px;font-size:40px;opacity:.7}
+.ytb.big{display:block;margin:18px auto 0;width:max-content;font-size:26px;padding:16px 30px}
+.tvlink{text-decoration:none;display:block}
+.ytb{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 17px Inter;padding:13px 22px;border-radius:999px}
+.prize{margin-top:26px;border:2px solid var(--gold,#c9a24a);border-radius:16px;padding:22px;text-align:center;background:#0b0b0b}
+.prize .pz1{display:inline-block;background:#c8102e;color:#fff;font:700 18px Oswald;letter-spacing:.08em;padding:6px 14px;border-radius:6px;rotate:-3deg}
+.prize h2{font-size:34px!important;margin:14px 0 6px}.prize .pz2{color:#f3d27a;font-weight:600}.prize .pz3{color:#999;font-size:14px;margin-top:8px}
+.eggsign{width:460px;text-align:center;color:#fff;text-shadow:0 0 12px #000,0 0 4px #000,0 2px 2px #000;pointer-events:none}.eggsign h3{font:700 40px Oswald;letter-spacing:.06em;margin:0 0 4px}.eggsign p{margin:4px 0 0;font:600 19px/1.35 Inter}.eggsign b{color:#f3d27a}
+.fm{position:absolute;left:-100px;top:-100px;width:200px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:700 22px Oswald;letter-spacing:.04em;text-align:center;opacity:.22;transition:opacity .6s;cursor:pointer;text-shadow:0 0 8px #000}
+.fm b{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;border:3px solid #fff;background:#0009;font-size:54px}
+.fm.next{opacity:.95}.fm.next b{border-color:#f3d27a;color:#f3d27a;box-shadow:0 0 14px #f3d27a55}
+.fm.done{opacity:.1}
+.pfm{position:absolute;left:0;top:0;width:220px;transform:translate(-50%,-50%) scale(1.4)}
+.ex .evc{transition:filter 1.4s}.ex .evc .img img{filter:brightness(.35);transition:filter 1.4s}
+.ex.seen .evc .img img{filter:brightness(.85)}
+.ex.lit .evc{filter:none}
+.ex.lit .evc .img img{filter:brightness(1.35) contrast(1.1) drop-shadow(0 0 6px #ffffff66)}
+.ex .num{transition:color 1s}.ex.lit .num{color:#f3d27a}
+#toast{position:fixed;left:50%;top:84px;translate:-50% 0;z-index:4;background:#000d;border:1px solid #f3d27a;color:#fff;border-radius:999px;padding:10px 18px;font:600 15px Inter;opacity:0;transition:opacity .4s;pointer-events:none;max-width:92vw;text-align:center}
+.arr.side em small{display:block;font:600 15px Inter;letter-spacing:0;color:#f3d27a;margin-top:6px;text-transform:none}
+.fm.locked b{border-color:#888;color:#ddd;box-shadow:none;font-size:44px}.fm.locked{opacity:.85}
+</style>
+
+<style>
+#hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(#000d,#0000);pointer-events:none;z-index:2}
+#hud>*{pointer-events:auto}
+#hud .brand{font:700 17px Oswald;letter-spacing:.06em;margin-right:auto}
+#hud .brand span{color:var(--gold)}
+#eggs{font-size:14px;color:var(--gold);white-space:nowrap}
+#tip{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#000c;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:14px;color:#ddd;pointer-events:none;transition:opacity .6s;text-align:center;max-width:92vw;z-index:2}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:3}
+</style>
+<div id="hud">
+ <button id="back" type="button">← Back</button>
+ <div class="brand">88 <span>VIRTUAL REALITY</span></div>
+ <span id="eggs">0/4 found</span>
+ <button id="snd" type="button" hidden aria-label="Sound">🔊</button>
+ <button id="ctr" type="button" aria-label="Center the view">Center</button>
+ <button id="gyro" type="button">Motion</button>
+</div>
+<div id="gnav"><button id="gprev" type="button"><b>‹</b> Exit</button><button id="gnext" type="button">Next <b>›</b></button></div>
+<div id="toast"></div>
+<div id="tip">Drag to look around · look up for hidden things</div>
+<div id="fade"></div>
+
+<style>
+#sheet{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:5}
+#sheet[hidden]{display:none}
+#sheet header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #222}
+#sheet header .sp{margin-right:auto;color:var(--mute);font-size:14px}
+#doc{flex:1;overflow:auto;touch-action:pan-x pan-y}
+#docin{max-width:720px;margin:0 auto;padding:28px 22px 60px;position:relative}
+#docin h2{font-size:44px}
+#docin h3{font-size:22px;color:var(--gold);margin:28px 0 10px}
+#docin p,#docin li{color:#ddd8cf}
+#docin ol{list-style:none;padding:0;margin:0}
+#docin ol li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #1f1f1f}
+#docin ol li b{color:var(--red);font:700 16px Oswald}
+#docin .seal{position:absolute;right:22px;top:28px}
+#docin .ph{height:220px;border:1px dashed #444;border-radius:12px;display:grid;place-items:center;color:var(--mute);margin:16px 0;text-align:center;padding:12px}
+</style>
+<div id="sheet" hidden role="dialog" aria-modal="true">
+ <header>
+  <button id="close" type="button">← Back to room</button>
+  <span class="sp">Pinch to zoom</span>
+  <button id="zo" type="button" aria-label="Zoom out">−</button>
+  <button id="zi" type="button" aria-label="Zoom in">+</button>
+ </header>
+ <div id="doc"><div id="docin"></div></div>
+</div>
+
+<script>
+{
+const RAD=Math.PI/180,R=700,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const events=[
+ {id:'oath',pic:'../../img/quill.webp',y:'6 April 1868',k:'誓',t:'The Charter Oath',img:'Image: the Charter Oath scroll',pts:[
+  'Read in the emperor\'s name in Kyoto, in front of nobles and daimyō, a few months after the shogun fell.',
+  'Five short articles: councils and public discussion, all classes united, everyone free to follow their calling.',
+  'It promised to break with the "evil customs of the past".',
+  'Article 5: knowledge would be sought throughout the world. Japan was opening up on purpose.']},
+ {id:'tokyo',pic:'../../img/meiji-building.webp',y:'1868 – 1869',k:'東京',t:'Edo becomes Tokyo',img:'Image: Edo Castle / Nijūbashi bridge, Meiji-era Tokyo',pts:[
+  'September 1868: Edo, the shogun\'s city, is renamed Tokyo, "Eastern Capital".',
+  'The 16-year-old emperor leaves Kyoto, where emperors had lived for over 1,000 years, and arrives in Tokyo that November.',
+  'In 1869 he settles there for good. Edo Castle, the shogun\'s fortress, becomes the Imperial Palace.',
+  'No law ever declared Tokyo the capital: it simply became the capital by the emperor living there.']},
+ {id:'rail',pic:'../../img/locomotive.webp',y:'14 October 1872',k:'鉄道',t:'The first railway',img:'Image: Shimbashi Station, 1872 (woodblock print or photo)',pts:[
+  'Japan\'s first line linked Shimbashi (Tokyo) and Yokohama: about 29 km in under an hour.',
+  'Built with British money, a British chief engineer (Edmund Morel) and British locomotives.',
+  'The emperor rode the train at the opening ceremony.',
+  '14 October is still celebrated as Railway Day in Japan.']},
+ {id:'samurai',pic:'../../img/samurai-armor.webp',y:'1873 – 1877',k:'侍',t:'The end of the samurai',img:'Image: Satsuma Rebellion, 1877 (woodblock print)',pts:[
+  '1873: a conscription law creates a national army of ordinary men, not only samurai.',
+  '1876: samurai lose their state pensions and the right to carry swords in public.',
+  '1877: Saigō Takamori leads the Satsuma Rebellion, the last great samurai uprising.',
+  'The conscript army wins. Saigō dies at Shiroyama in September 1877.']},
+ {id:'const',pic:'../../img/constitution-scroll.webp',y:'11 February 1889',k:'憲法',t:'The Meiji Constitution',img:'Image: promulgation ceremony of the constitution, 1889',pts:[
+  'Drafted by Itō Hirobumi after studying constitutions in Europe, especially Prussia.',
+  'The emperor "gave" it to the people. Sovereignty stayed with him.',
+  'It created the Imperial Diet: an elected House of Representatives and a House of Peers.',
+  'Only about 1% of the population could vote at first. It lasted until 1947.']},
+ {id:'russia',pic:'../../img/cannon.webp',y:'1904 – 1905',k:'戦',t:'Victory over Russia',img:'Image: Battle of Tsushima / battleship Mikasa',pts:[
+  'Japan and Russia clash over Korea and Manchuria.',
+  'May 1905: at Tsushima, Admiral Tōgō destroys the Russian Baltic Fleet.',
+  'The Treaty of Portsmouth, mediated by Theodore Roosevelt, ends the war.',
+  'For the first time in modern history, an Asian nation defeats a European empire.']}
+];
+const eggs=[
+ {k:'菊',img:'../../img/chrysanthemum.webp',w:90,x:200,y:200,f:'The chrysanthemum: the 16-petal chrysanthemum crest is the symbol of Japan\'s emperor. Under Mutsuhito, its use was reserved for the imperial family.'},
+ {k:'汽',img:'../../img/locomotive.webp',w:150,x:900,y:240,f:'All aboard! The emperor himself rode Japan\'s first train at its opening in 1872.'},
+ {k:'社',img:'../../img/torii.webp',w:110,x:200,y:950,f:'The Meiji Shrine: after Mutsuhito died, Tokyo built a great shrine in his honour (1920). Millions visit it every New Year.'},
+ {k:'刀',img:'../../img/katana.webp',w:170,x:860,y:1060,f:'The broken sword: in 1876 a law banned samurai from carrying swords in public. In Mutsuhito\'s Japan, the age of the samurai was over.'}
+];
+
+const door=(go,y,t,lab)=>`<div class="door" data-go="${go}" tabindex="0" role="button"><div class="plaque"><div class="y">${esc(y)}</div><h3>${esc(t)}</h3><div class="go">${lab}</div></div><div class="arch"></div><span class="lamp l"></span><span class="lamp r"></span><div class="floorglow"></div></div>`;
+const FD=600;
+const at=(a,x,h)=>`<div class="slot" style="transform:rotateY(${-a}deg) rotateX(${x}deg) translateZ(-${FD}px)">${h}</div>`;
+$('sky').innerHTML=[['F','translateZ(-700px)'],['R','rotateY(-90deg) translateZ(-700px)'],['B','rotateY(180deg) translateZ(-700px)'],['L','rotateY(90deg) translateZ(-700px)'],['U','rotateX(-90deg) translateZ(-700px)'],['D','rotateX(90deg) translateZ(-700px)']].map(([k,t])=>{let h='';const n=6,w=1404/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++)h+=`<div class="sk" style="background-image:url(../../img/patio-${k}.webp);background-position:${i*100/(n-1)}% ${j*100/(n-1)}%;transform:${t} translate(${-702+i*w}px,${-702+j*w}px) scale(3.02)"></div>`;return h}).join('');
+const bioCard=`<div class="fp float card bio" data-open="bio" tabindex="0" role="button" aria-label="Open biography">
+  <img class="mask" src="../../img/hannya.webp" alt=""><img class="por" src="../../img/mutsuhito-portrait.webp" alt="Mutsuhito, Emperor Meiji, photographed in 1873"><div class="vk k">睦仁</div><h2>MUTSUHITO</h2><div class="sub">Emperor Meiji · 明治天皇 · Japan</div>
+  <dl class="facts"><dt>Born</dt><dd>3 Nov 1852, Kyoto</dd><dt>Died</dt><dd>30 Jul 1912, Tokyo (59)</dd><dt>Reign</dt><dd>1867 – 1912</dd><dt>Title</dt><dd>122nd Emperor of Japan</dd><dt>Era name</dt><dd>Meiji, "Enlightened Rule"</dd><dt>Successor</dt><dd>Yoshihito (Emperor Taishō)</dd></dl>
+  <p>Took the throne at 14. In his name, Japan went from a feudal, closed country to an industrial and imperial power in a single generation.</p>
+  <div class="hint">Tap to read the full file · pinch to zoom</div><div class="seal k">明治</div></div>`;
+const tvCard=`<div class="fp tv" data-open="tv" tabindex="0" role="button" aria-label="Play the video"><div class="tvf"><div class="scr"><div><div class="ytb">▶ Play video</div><h3 style="font-size:24px;margin-top:14px;color:#fff">The Meiji Restoration</h3><div style="color:var(--mute);font-size:14px;margin-top:4px">History Matters · 10 min</div></div></div><img src="../../img/tv.webp" alt=""></div></div>`;
+const gateCard=`<div class="fp float card gate" data-go="gallery" tabindex="0" role="button"><div class="mini"><i></i><i></i></div><div class="t"><div class="yr">6 moments · 1868 – 1905</div><h3>Back into the house</h3><p>‹ Walk the gallery again</p></div></div>`;
+const titleCard=`<div class="fp title"><div class="big k">明治</div><h1>THE MEIJI ERA</h1><q>Knowledge shall be sought throughout the world so as to strengthen the foundations of imperial rule.</q><small>Charter Oath, article 5 · 1868</small></div>`;
+const arrow=(t,dir)=>`<div class="fp arr">${dir<0?'<span>‹</span>':''}${t}${dir>0?'<span>›</span>':''}</div>`;
+const eggAt=[[-150,-30],[-30,32],[28,-38],[80,40]];
+function patio(){return at(180,-6,titleCard)+at(0,6,`<div class="fp eggsign"><h3>Easter egg hunt</h3><p>An <b>easter egg</b> is a secret hidden in a game, film or app.</p><p><b>${eggs.length}</b> are hidden in this garden. Look up and around!</p><p>Find all ${eggs.length} to win a point.</p></div>`)
+ +at(150,34,`<div class="fp fm next pfm" data-go="gallery" tabindex="0" role="button"><b>▲</b><span>Back inside</span></div>`)
+ 
+ +eggs.map((e,i)=>at(eggAt[i][0],eggAt[i][1],`<img class="fp eggimg" src="${e.img}" alt="Hidden object" style="width:${e.w}px" data-open="egg" data-i="${i}" tabindex="0" role="button">`)).join('')}
+
+/* the gallery: a corridor you walk through, Street View style */
+const SEG=900,GL=SEG*(events.length+1);
+const stops=[{z:-60,yaw:180,id:'gallery'}].concat(events.map((e,i)=>({z:-SEG*(i+1)+560,yaw:0,id:e.id,t:e.t}))).concat([{z:-(GL-650),yaw:0,id:'gallery-end',t:'The garden'}]);
+function buildGallery(){
+ let h='';
+ for(let i=-1;i<=events.length;i++){const z=-(i*SEG+SEG/2);
+  h+=`<div class="gs" style="transform:translate3d(-700px,-20px,${z}px) rotateY(90deg) scale(3)\"></div><div class="gs" style="transform:translate3d(700px,-20px,${z}px) rotateY(-90deg) scale(3)\"></div><div class="gf" style="transform:translate3d(0,480px,${z}px) rotateX(90deg) scale(3)\"></div><div class="gf c" style="transform:translate3d(0,-520px,${z}px) rotateX(-90deg) scale(3)\"></div>`}
+ for(let i=0;i<=events.length;i++){const z=-(i*SEG+SEG/2);h+=`<div class="pil" style="transform:translate3d(-664px,-20px,${z}px) rotateY(90deg) scale(3)"></div><div class="pil" style="transform:translate3d(664px,-20px,${z}px) rotateY(-90deg) scale(3)"></div>`}
+ for(let i=0;i<=events.length;i++){const z=-(i*SEG+SEG/2);h+=`<div class="slot" style="transform:translate3d(0,0,${z}px)"><img class="lan" src="../../img/lantern.webp" alt=""></div>`}
+ h+=events.map((e,i)=>{const z=-SEG*(i+1),L=i%2===0;return `<div class="ex" data-x="${i}" style="transform:translate3d(${L?-460:460}px,0,${z}px) rotateY(${L?45:-45}deg)"><div class="spot"></div><div class="card evc" data-open="ev" data-i="${i}" tabindex="0" role="button"><div class="img">${e.pic?`<img src="${e.pic}" alt="">`:`<b class="k">${e.k}</b>`}</div><div class="t"><div class="yr">${esc(e.y)}</div><h3>${esc(e.t)}</h3><p>Tap to read</p></div></div><div class="num">${i+1} / ${events.length}</div></div>`}).join('');
+ h+=events.map((e,i)=>{const z=-SEG*(i+1)+120,L=i%2===0;return `<div class="slot hint" data-h="${i+1}" style="transform:translate3d(0,140px,${z}px)"><div class="fp arr side${L?'':' r'}">${L?'<span>‹</span>':''}<em>${esc(e.t)}<small>turn ${L?'left':'right'} to look · tap the card to read</small></em>${L?'':'<span>›</span>'}</div></div>`}).join('');
+ h+=`<div class="gw" style="transform:translate3d(0,-20px,${-GL}px) scale(3)"><div class="shj" id="shj"><div class="glow"></div><div class="sj l"></div><div class="sj r"></div></div></div>`;
+ h+=`<div class="pil" style="transform:translate3d(-660px,-20px,${SEG-40}px) rotateY(180deg) scale(3,3,3)"></div><div class="pil" style="transform:translate3d(660px,-20px,${SEG-40}px) rotateY(180deg) scale(3)"></div><div class="pil" style="transform:translate3d(-690px,-20px,${SEG-60}px) rotateY(90deg) scale(3)"></div><div class="pil" style="transform:translate3d(690px,-20px,${SEG-60}px) rotateY(-90deg) scale(3)"></div>`;
+ h+=`<div class="gw" style="transform:translate3d(0,-20px,${SEG}px) scale(3);backface-visibility:visible;background:#0c0907"></div><div class="slot" style="transform:translate3d(0,-10px,${SEG-20}px) rotateY(180deg)">${bioCard}</div>`;
+ h+=`<div class="slot" style="transform:translate3d(-470px,10px,${SEG-380}px) rotateY(141deg)">${tvCard}</div>`;
+ h+=`<div class="slot" style="transform:translate3d(0,330px,${SEG-260}px) rotateY(180deg)"><div class="fp arr turn" data-turn="0" tabindex="0" role="button"><span>↻</span>Tap here to turn around</div></div>`;
+ h+=stops.slice(1).map((st,j)=>`<div class="fm" data-k="${j+1}" tabindex="0" role="button" style="transform:translate3d(0,476px,${stops[j].z-680}px) rotateX(90deg) scale(1.8)"><b>▲</b><span data-t="${esc(st.t||'The garden')}">${esc(st.t||'The garden')}</span></div>`).join('');
+ h+=`<div class="slot" style="transform:translate3d(0,-120px,-1250px)"><div class="fp card welcome"><div class="k big">ようこそ</div><h2>WELCOME</h2><p>Mutsuhito · The Meiji Gallery</p><p style="color:#f3d27a;font-size:13px;margin-top:4px">4 easter eggs hide in the garden</p><div class="go">Tap the arrows on the floor</div></div></div>`;
+ return h}
+$('gal').innerHTML=buildGallery();
+
+/* garden sounds: water from the bamboo spout + birds, made with code (no audio files) */
+let ac=null,amb=null,muted=false;
+function ensureAC(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(_){}}
+addEventListener('pointerdown',ensureAC);addEventListener('keydown',ensureAC);
+function noiseBuf(sec){const b=ac.createBuffer(1,ac.sampleRate*sec,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function startGarden(){
+ if(!ac||amb||muted)return;const t=ac.currentTime,m=ac.createGain();m.gain.setValueAtTime(0,t);m.gain.linearRampToValueAtTime(.4,t+3);m.connect(ac.destination);
+ const nb=noiseBuf(3),src=[];
+ // soft stream
+ const s1=ac.createBufferSource();s1.buffer=nb;s1.loop=true;const f1=ac.createBiquadFilter();f1.type='bandpass';f1.frequency.value=700;f1.Q.value=.6;const g1=ac.createGain();g1.gain.value=.08;s1.connect(f1).connect(g1).connect(m);s1.start();src.push(s1);
+ // trickle from the spout
+ const s2=ac.createBufferSource();s2.buffer=nb;s2.loop=true;s2.playbackRate.value=.7;const f2=ac.createBiquadFilter();f2.type='bandpass';f2.frequency.value=2400;f2.Q.value=2;const g2=ac.createGain();g2.gain.value=.02;s2.connect(f2).connect(g2).connect(m);s2.start();src.push(s2);
+ const trickle=setInterval(()=>{const n=ac.currentTime;g2.gain.linearRampToValueAtTime(.008+Math.random()*.04,n+.07);f2.frequency.linearRampToValueAtTime(1800+Math.random()*1600,n+.07)},80);
+ // birds
+ function chirp(){const n=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),base=2600+Math.random()*2200,notes=3+Math.floor(Math.random()*5);
+  let p=null;try{p=ac.createStereoPanner();p.pan.value=Math.random()*1.6-.8}catch(_){}
+  o.type='sine';g.gain.setValueAtTime(0,n);
+  for(let i=0;i<notes;i++){const a=n+i*.11;o.frequency.setValueAtTime(base*(1+Math.random()*.15),a);o.frequency.exponentialRampToValueAtTime(base*(.75+Math.random()*.5),a+.07);g.gain.linearRampToValueAtTime(.07,a+.015);g.gain.linearRampToValueAtTime(0,a+.08)}
+  o.connect(g);(p?g.connect(p):g).connect(m);o.start(n);o.stop(n+notes*.11+.1)}
+ let bt=setTimeout(function birds(){chirp();bt=setTimeout(birds,5000+Math.random()*9000)},2500);
+ amb={m,src,trickle,stopBirds:()=>clearTimeout(bt)};$('snd').hidden=false;$('snd').textContent='🔊';
+}
+function stopGarden(){if(!amb)return;const a=amb;amb=null;const t=ac.currentTime;a.m.gain.cancelScheduledValues(t);a.m.gain.setValueAtTime(a.m.gain.value,t);a.m.gain.linearRampToValueAtTime(0,t+.8);clearInterval(a.trickle);a.stopBirds();setTimeout(()=>{a.src.forEach(x=>{try{x.stop()}catch(_){}});a.m.disconnect()},900)}
+
+/* camera */
+let yaw=0,pitch=0,P=700,walk=0,cz=0,scene='hub',stop=0;
+const cam=$('cam'),stage=$('stage');
+function fit(){P=FD*Math.min(.88*innerWidth/600,.78*innerHeight/780);stage.style.perspective=P+'px';draw()}
+function draw(){pitch=Math.max(-85,Math.min(85,pitch));if(scene==='gallery'&&stop>0&&stop<=events.length){const L=(stop-1)%2===0,lo=L?-80:-12,hi=L?12:80,w=wrap(yaw);yaw=Math.max(lo,Math.min(hi,w))}cam.style.transform=`translateZ(${P+walk}px) rotateX(${pitch}deg) rotateY(${yaw}deg) translateZ(${-cz}px)`}
+addEventListener('resize',fit);
+
+function render(id){
+ const k=stops.findIndex(s=>s.id===id);
+ scene=k<0?'hub':'gallery';
+ document.body.classList.toggle('ingal',scene==='gallery');
+ if(scene==='hub'){$('flo').innerHTML=patio();cz=0;$('shj')?.classList.remove('open');ensureAC();setTimeout(startGarden,300);
+  found.forEach(j=>document.querySelector(`[data-open="egg"][data-i="${j}"]`)?.classList.add('got'))}
+ else{stopGarden();$('snd').hidden=true;stop=k;cz=stops[k].z;yaw=ty=stops[k].yaw;navLabel()}
+ $('eggs').style.visibility=scene==='hub'?'visible':'hidden';
+}
+const seen=new Set(),read=new Set();let curRead=null;
+const canGo=()=>stop===0||stop>events.length||read.has(stop-1);
+function placeArrows(){if(stop>0&&stop<=events.length)seen.add(stop-1);
+ document.querySelectorAll('.fm').forEach(m=>{const k=+m.dataset.k,nx=k===stop+1,lk=nx&&!canGo();m.classList.toggle('next',nx);m.classList.toggle('locked',lk);m.classList.toggle('done',k<=stop);m.querySelector('b').textContent=lk?'🔒':'▲';const sp=m.querySelector('span');sp.textContent=lk?'Read the card first':sp.dataset.t});
+ document.querySelectorAll('.ex').forEach(x=>{const i=+x.dataset.x;x.classList.toggle('lit',i===stop-1);x.classList.toggle('seen',seen.has(i)&&i!==stop-1)})}
+function navLabel(){const n=stops[stop+1],p=stops[stop-1];placeArrows();document.querySelectorAll('.hint').forEach(h=>h.classList.toggle('cur',+h.dataset.h===stop));
+ $('gnext').disabled=!n;$('gnext').innerHTML=n?`${n.t?esc(n.t):'End'} <b>›</b>`:'End';
+ $('gprev').innerHTML='<b>‹</b> Back';$('gprev').disabled=!p}
+function setHash(id){try{history.replaceState(null,'',id==='gallery'?location.pathname:'#'+(id==='hub'?'garden':id))}catch(_){}}
+let busy=false;
+function moveTo(k){
+ if(busy||k<0||k>=stops.length)return;busy=true;
+ const z0=cz,y0=yaw,s=stops[k],t0=performance.now(),D=2600;
+ if(gyro){ty=s.yaw;a0=null}
+ (function step(t){const p=Math.min(1,(t-t0)/D),e=(1-Math.cos(Math.PI*p))/2;
+  cz=z0+(s.z-z0)*e;if(!gyro){yaw=y0+wrap(s.yaw-y0)*e;ty=yaw}draw();
+  if(p<1)return requestAnimationFrame(step);
+  stop=k;busy=false;navLabel();setHash(s.id==='gallery-end'?'gallery':s.id);if(s.id==='gallery-end'){$('shj').classList.add('open');setTimeout(()=>go('hub'),1050)}})(t0);
+}
+function go(id){
+ if(busy)return;busy=true;
+ const t0=performance.now(),D=320,fade=$('fade');
+ fade.style.background=id==='hub'?'#5b6a73':'#1a140e';fade.style.opacity=1;const W=id==='hub'?260:0;
+ (function step(t){
+  const p=Math.min(1,(t-t0)/D);walk=W*p*p;draw();
+  if(p<1)return requestAnimationFrame(step);
+  walk=0;yaw=ty=0;pitch=tp=0;a0=null;render(id);draw();setHash(id);
+  setTimeout(()=>{fade.style.opacity=0;busy=false},60);
+ })(t0);
+}
+function turnTo(y){if(busy)return;busy=true;const y0=yaw,t0=performance.now(),D=900;if(gyro){ty=y;a0=null}
+ (function step(t){const p=Math.min(1,(t-t0)/D),e=(1-Math.cos(Math.PI*p))/2;if(!gyro){yaw=y0+wrap(y-y0)*e;ty=yaw}draw();if(p<1)return requestAnimationFrame(step);busy=false})(t0)}
+$('gnext').onclick=()=>{if(canGo())moveTo(stop+1)};
+$('gprev').onclick=()=>moveTo(stop-1);
+
+let down=null,moved=0;
+stage.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};moved=0;stage.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved+=Math.abs(dx)+Math.abs(dy);down={x:e.clientX,y:e.clientY};yaw+=dx*.3;pitch+=dy*.3;pitch=Math.max(-85,Math.min(85,pitch));ty=yaw;tp=pitch;a0=null;draw();hideTip()});
+addEventListener('pointerup',()=>{down=null;stage.classList.remove('drag')});
+const tip=$('tip');let tipT;function hideTip(){clearTimeout(tipT);tipT=setTimeout(()=>tip.style.opacity=0,1500)}
+
+/* motion: works on the live site */
+let a0=null,ty=0,tp=0,gyro=false;
+const wrap=x=>((x%360)+540)%360-180;
+/* camera direction from the full phone rotation (stable when the phone is held upright) */
+function look(e){const a=e.alpha*RAD,b=e.beta*RAD,g=(e.gamma||0)*RAD,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+ const vx=-(ca*sg+cg*sa*sb),vy=-(sa*sg-ca*cg*sb),vz=-(cb*cg);
+ return [Math.atan2(vx,vy)/RAD,Math.asin(Math.max(-1,Math.min(1,vz)))/RAD]}
+function onOri(e){if(e.alpha==null||e.beta==null||down||(()=>busy)())return;const [h,el]=look(e);if(a0===null)a0=h-ty;
+ const ny=wrap(h-a0);if(Math.abs(wrap(ny-ty))>.3)ty=ny;if(Math.abs(el-tp)>.3)tp=el;
+ if(!gyro){gyro=true;requestAnimationFrame(loop)}}
+function loop(){yaw+=wrap(ty-yaw)*.12;pitch+=(tp-pitch)*.12;draw();if(gyro)requestAnimationFrame(loop)}
+function center(){yaw=ty=0;a0=null;if(!gyro){pitch=tp=0}draw()}
+$('gyro').addEventListener('click',async()=>{
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')throw 0}
+  center();addEventListener('deviceorientation',onOri);$('gyro').textContent='Motion on'}
+ catch(_){tip.textContent='Motion is not available here. Drag with your finger instead.';tip.style.opacity=1;hideTip()}
+});
+
+$('ctr').onclick=center;
+let toastT;function say(t){const o=$('toast');o.textContent=t;o.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>o.style.opacity=0,2200)}
+$('snd').onclick=()=>{ensureAC();if(amb){muted=true;stopGarden();$('snd').textContent='🔇'}else{muted=false;startGarden()}};
+/* reader + zoom */
+const sheet=$('sheet'),docin=$('docin'),doc=$('doc');let z=1;
+function setZ(v){z=Math.max(1,Math.min(3,v));docin.style.zoom=z}
+$('zi').onclick=()=>setZ(z+.25);$('zo').onclick=()=>setZ(z-.25);
+const pts=new Map();let d0=0,z0=1;
+doc.addEventListener('pointerdown',e=>{pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z}});
+doc.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size===2&&d0){const[a,b]=[...pts.values()];setZ(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0)}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>doc.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0}));
+doc.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();setZ(z-e.deltaY*.01)}},{passive:false});
+function open(html){docin.innerHTML=html;setZ(1);sheet.hidden=false;doc.scrollTop=0;$('close').focus()}
+function closeSheet(){sheet.hidden=true;docin.innerHTML='';if(curRead!==null){read.add(curRead);curRead=null;if(scene==='gallery'){placeArrows();if(canGo()&&stop<=events.length)say('Next step unlocked ▲')}}}
+$('close').onclick=closeSheet;
+$('back').onclick=()=>{if(!sheet.hidden){closeSheet();return}if(scene==='hub')go('gallery');else if(history.length>1)history.back()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(sheet.hidden){const m={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];if(m){yaw+=m[0];pitch+=m[1];draw()}if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.open||e.target.dataset.go)){moved=0;e.target.click()}}});
+
+const bio=`<div class="seal k">明治</div><h2>MUTSUHITO</h2><p style="color:var(--gold);font-weight:600;margin-top:4px">Emperor Meiji · 明治天皇 · 睦仁</p>
+<figure style="margin:18px 0"><img src="../../img/mutsuhito-portrait.webp" alt="Mutsuhito, Emperor Meiji" style="width:100%;max-width:420px;border-radius:8px;display:block"><figcaption style="color:var(--mute);font-size:14px;margin-top:6px">The young emperor in Western military uniform, photographed by Uchida Kuichi in 1873.</figcaption></figure>
+<h3>File</h3><dl class="facts" style="max-width:none"><dt>Born</dt><dd>3 November 1852, Kyoto</dd><dt>Died</dt><dd>30 July 1912, Tokyo, aged 59</dd><dt>Reign</dt><dd>1867 – 1912 (45 years)</dd><dt>Father</dt><dd>Emperor Kōmei</dd><dt>Wife</dt><dd>Empress Shōken</dd><dt>Successor</dt><dd>His son Yoshihito (Emperor Taishō)</dd><dt>Title</dt><dd>122nd Emperor of Japan</dd><dt>Era name</dt><dd>Meiji, "Enlightened Rule"</dd></dl>
+<h3>Profile</h3><p>Mutsuhito became emperor in 1867, aged 14, after his father died. In January 1868, rebels from the Satsuma and Chōshū domains overthrew the Tokugawa shogunate, which had ruled Japan for over 250 years, and "restored" power to the emperor. This is the Meiji Restoration.</p><p>In his name, a small group of leaders, later called the genrō (Ōkubo Toshimichi, Itō Hirobumi, Yamagata Aritomo and others), rebuilt the country on Western models: railways, factories, schools, a national army and a constitution. By his death, Japan was an industrial power with an empire that included Taiwan and Korea.</p><p><b>Debate:</b> historians still argue how much real power Mutsuhito held himself, and how much he was a symbol used by the oligarchs.</p>
+<h3>Timeline</h3><ol>${[
+['1852','Born in Kyoto as Prince Sachi'],['1867','Becomes emperor at 14'],['1868','Meiji Restoration · Charter Oath · Edo renamed Tokyo'],['1871','Feudal domains abolished, prefectures created'],['1872','First railway: Shimbashi–Yokohama'],['1873','Conscription law: a national army'],['1877','Satsuma Rebellion crushed (Saigō Takamori)'],['1889','Meiji Constitution'],['1890','Imperial Rescript on Education · first Diet meets'],['1894–95','First Sino-Japanese War: Japan gains Taiwan'],['1902','Anglo-Japanese Alliance'],['1904–05','Russo-Japanese War: Japan wins'],['1910','Korea annexed'],['1912','Dies in Tokyo; the Meiji era ends']
+].map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol>
+<h3>Did you know?</h3><p>He wrote around 100,000 waka poems, and the Meiji Shrine in Tokyo (1920) is dedicated to him and Empress Shōken.</p>`;
+
+const WHO='MUTSUHITO';
+const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
+const found=new Set();
+document.addEventListener('click',e=>{
+ if(moved>8){moved=0;return}
+ const gg=e.target.closest('[data-go]');if(gg)return go(gg.dataset.go);
+ const fm=e.target.closest('.fm');if(fm){const k=+fm.dataset.k;if(k===stop+1&&!canGo()){say('Tap the card to read it, then ← Back to room to unlock the next step');return}if(k===stop+1||k===stop-1)moveTo(k);else say('Walk step by step: follow the glowing arrow');return}
+ const tn=e.target.closest('[data-turn]');if(tn)return turnTo(+tn.dataset.turn);
+ const st=e.target.closest('[data-step]');if(st)return moveTo(stop+(+st.dataset.step));
+ const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
+ const t=e.target.closest('[data-open]');if(!t)return;
+ const k=t.dataset.open,i=+t.dataset.i;
+ if(k==='bio')open(bio);
+ if(k==='ev'&&!t.closest('.ex.lit,.ex.seen')){say('Walk closer to switch this one on');return}
+ if(k==='ev'){curRead=i;const v=events[i];open(`<div class="seal k">明治</div><p style="color:var(--red);font:700 18px Oswald">${esc(v.y)}</p><h2>${esc(v.t)}</h2>${v.pic?`<img src="${v.pic}" alt="" style="width:100%;max-height:360px;object-fit:contain;margin:18px 0">`:`<div class="ph">${esc(v.img)}</div>`}<ul>${v.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`)}
+ if(k==='egg'){found.add(i);t.classList.add('got');$('eggs').textContent=`${found.size}/${eggs.length} found`;open(`<h2>Easter egg ${found.size}/${eggs.length}</h2>${eggs[i].img?`<img src="${eggs[i].img}" alt="" style="width:100%;margin:18px 0 0">`:''}<p style="font-size:18px;margin-top:18px">${esc(eggs[i].f)}</p>${found.size===eggs.length?DONE():''}`)}
+ if(k==='tv'){open(`<h2>The Meiji Restoration</h2><p style="color:var(--mute);margin:6px 0 14px">History Matters · 10 min</p><div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/Oc_un-o4hGc?playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" title="The Meiji Restoration" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="color:#ddd;margin-top:14px">Press ▶ to play. When you finish, tap <b>← Back</b> (top left) to return.</p><details style="margin-top:18px;color:var(--mute)"><summary style="cursor:pointer">Video not playing?</summary><p>Open it in YouTube: <a class="ytb" style="margin-top:8px" href="https://www.youtube.com/watch?v=Oc_un-o4hGc" target="_blank" rel="noopener">▶ Open in YouTube</a></p><p>To come back: on iPhone tap <b>◀ Safari</b> at the very top left of the screen; on Android use the back button.</p></details>`)}
+});
+
+const start=location.hash.slice(1);
+render(start==='garden'?'hub':stops.some(x=>x.id===start)?start:'gallery');fit();
+}
+</script>
+</body>
+</html>
