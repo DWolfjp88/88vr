@@ -46,8 +46,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-off
 <style>
 .drf{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:none}
 .drf img{position:absolute;left:0;top:0;translate:-50% -50%;filter:drop-shadow(0 14px 18px #0006)}
-.drf.koi img{width:260px;transform-origin:15% 50%;animation:flut 1.6s ease-in-out infinite}
-@keyframes flut{0%,100%{transform:skewY(0deg) scaleY(1)}25%{transform:skewY(4deg) scaleY(.92)}50%{transform:skewY(0deg) scaleY(1.04)}75%{transform:skewY(-4deg) scaleY(.94)}}
+.drf.koi img{width:260px;transform-origin:12% 50%;animation:flut 3.2s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes flut{0%,100%{transform:rotate(-2.2deg) skewY(1.2deg) scaleY(.98) translateY(0)}25%{transform:rotate(0deg) skewY(-.6deg) scaleY(1.02) translateY(-5px)}50%{transform:rotate(2.2deg) skewY(-1.2deg) scaleY(.98) translateY(-8px)}75%{transform:rotate(0deg) skewY(.6deg) scaleY(1.02) translateY(-3px)}}
 .drf.crane img{width:140px;animation:flap .9s ease-in-out infinite}
 @keyframes flap{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(.62) translateY(10px)}}
 </style>
@@ -57,7 +57,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-off
 @keyframes fbR{from{transform:translate(-40vw,var(--y))}50%{transform:translate(50vw,calc(var(--y) - 6vh))}to{transform:translate(120vw,var(--y))}}
 @keyframes fbL{from{transform:translate(120vw,var(--y))}50%{transform:translate(50vw,calc(var(--y) - 6vh))}to{transform:translate(-40vw,var(--y))}}
 .flyby img{display:block}
-.flyby.koi img{width:min(70vw,360px);transform-origin:15% 50%;animation:flut 1.6s ease-in-out infinite}
+.flyby.koi img{width:min(70vw,360px);transform-origin:12% 50%;animation:flut 3.2s cubic-bezier(.45,0,.55,1) infinite}
 .flyby.crane img{width:min(36vw,170px);animation:flap .8s ease-in-out infinite}
 </style>
 <style>
