@@ -312,7 +312,7 @@ function step(){const t=performance.now()/1000,dt=Math.min(.05,t-lastT);lastT=t;
  if(ac){const rel=ang(a-yaw)*RAD,pe=(e+pitch)*RAD,dd=d/220,x=dd*Math.cos(pe)*Math.sin(rel),y=-dd*Math.sin(pe),z=-dd*Math.cos(pe)*Math.cos(rel),T=ac.currentTime;
   if(pn.positionX){pn.positionX.setTargetAtTime(x,T,.05);pn.positionY.setTargetAtTime(y,T,.05);pn.positionZ.setTargetAtTime(z,T,.05)}else pn.setPosition(x,y,z);
   if(window.ZSRC)ZSRC.playbackRate.setTargetAtTime(Math.pow(2,Math.max(-.25,Math.min(.25,-vr/1400))),T,.1);
-  const sh=document.getElementById('sheet'),vid=sh&&!sh.hidden&&sh.querySelector('iframe');mg.gain.setTargetAtTime((sh&&!sh.hidden)?0:VOL[vm]*(ps?1:.35),T,.4)}
+  const sh=document.getElementById('sheet'),vid=sh&&!sh.hidden&&sh.querySelector('iframe');mg.gain.setTargetAtTime((sh&&!sh.hidden)?0:VOL[vm]*.8*op,T,.25)}
  requestAnimationFrame(step)}
 requestAnimationFrame(step);
 const sb=document.createElement('button');sb.type='button';sb.id='zsnd';sb.textContent=LB[vm];sb.style.cssText='position:fixed;right:12px;bottom:14px;z-index:4;min-height:40px;padding:8px 14px;font-size:14px;background:#000a';document.body.appendChild(sb);
@@ -322,6 +322,9 @@ function engine(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAud
  pn.connect(mg).connect(ac.destination);
  fetch(IMG+'zero-loop.wav').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(buf=>{const src=ac.createBufferSource();src.buffer=buf;src.loop=true;window.ZSRC=src;src.connect(pn);src.start()}).catch(()=>{})
  }catch(e){ac=null}}
+window.chirp=(pan=0,n=2)=>{if(!ac||ac.state!=='running'||!VOL[vm])return;const T0=ac.currentTime,P=ac.createStereoPanner?ac.createStereoPanner():null;if(P){P.pan.value=Math.max(-1,Math.min(1,pan));P.connect(ac.destination)}
+ for(let k=0;k<n;k++){const t=T0+k*(.09+Math.random()*.05),o=ac.createOscillator(),g=ac.createGain(),f=2600+Math.random()*900;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.35,t+.035);o.frequency.linearRampToValueAtTime(f*.9,t+.07);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL[vm]*.12,t+.008);g.gain.exponentialRampToValueAtTime(.0003,t+.08);o.connect(g).connect(P||ac.destination);o.start(t);o.stop(t+.09)}};
 window.gluc=(pan=0,n=2)=>{if(!ac||ac.state!=='running'||!VOL[vm])return;const T0=ac.currentTime,P=ac.createStereoPanner?ac.createStereoPanner():null;if(P){P.pan.value=Math.max(-1,Math.min(1,pan));P.connect(ac.destination)}
  for(let k=0;k<n;k++){const t=T0+k*(.11+Math.random()*.06),o=ac.createOscillator(),g=ac.createGain(),f=260+Math.random()*120;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*3.2,t+.07);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL[vm]*.55,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+.13);o.connect(g).connect(P||ac.destination);o.start(t);o.stop(t+.15)}};
@@ -332,14 +335,14 @@ document.addEventListener('visibilitychange',()=>{if(ac){if(document.hidden){ac.
 
 /* drifting koinobori + origami cranes */
 if(D.drifters){const DR=[...document.querySelectorAll('.drf')].map(el=>{const x=D.drifters[+el.dataset.dk];return{el,x}}),T0=performance.now()/1000;
- let nextG=0;(function tick(){const t=performance.now()/1000-T0;let gl=null;DR.forEach(({el,x})=>{const a=x.a0+x.dir*x.sp*t;if(x.kind==='koi'){const rel=((a-yaw)%360+540)%360-180;if(Math.abs(rel)<22&&(!gl||Math.abs(rel)<Math.abs(gl)))gl=rel}const _a=a,e=x.e0+x.amp*Math.sin(t*x.w+x.a0),d=x.d+25*Math.sin(t*.3+x.a0);el.style.transform=`rotateY(${-a}deg) rotateX(${e}deg) translateZ(-${d}px)`});if(gl!==null&&t>nextG&&window.gluc){gluc(gl/25,2+Math.floor(Math.random()*2));nextG=t+2.5+Math.random()*3}requestAnimationFrame(tick)})()}
+ let nextG=0,nextC=0;(function tick(){const t=performance.now()/1000-T0;let gl=null,cr=null;DR.forEach(({el,x})=>{const a=x.a0+x.dir*x.sp*t;if(x.kind==='koi'){const rel=((a-yaw)%360+540)%360-180;if(Math.abs(rel)<22&&(!gl||Math.abs(rel)<Math.abs(gl)))gl=rel}else if(x.kind==='crane'){const rel=((a-yaw)%360+540)%360-180;if(Math.abs(rel)<20&&(cr===null||Math.abs(rel)<Math.abs(cr)))cr=rel}const _a=a,e=x.e0+x.amp*Math.sin(t*x.w+x.a0),d=x.d+25*Math.sin(t*.3+x.a0);el.style.transform=`rotateY(${-a}deg) rotateX(${e}deg) translateZ(-${d}px)`});if(gl!==null&&t>nextG&&window.gluc){gluc(gl/25,2+Math.floor(Math.random()*2));nextG=t+2.5+Math.random()*3}if(cr!==null&&t>nextC&&window.chirp){chirp(cr/22,2+Math.floor(Math.random()*2));nextC=t+3+Math.random()*4}requestAnimationFrame(tick)})()}
 
 /* a crane and then a koi cross in front when a card is opened */
 if(D.drifters){const sh=document.getElementById('sheet');let was=sh.hidden,busy=false;
  const pick=k=>{const L=D.drifters.filter(x=>x.kind===k);return L[Math.floor(Math.random()*L.length)]};
  function fly(x,y){const face=x.flip?-x.dir:x.dir,dir=x.dir>0?'r':'l',el=document.createElement('div');
   el.className=`flyby ${x.kind} ${dir}`;el.style.setProperty('--d',(x.kind==='koi'?9:6)+'s');el.style.setProperty('--y',y+'vh');
-  el.innerHTML=`<img src="${IMG}${x.pic}" alt=""${x.flip?' style="scale:-1 1"':''}>`;document.body.appendChild(el);if(x.kind==='koi'&&window.gluc){const D_=9000,sgn=x.dir>0?1:-1;[.3,.45,.6].forEach((f,k)=>setTimeout(()=>gluc(sgn*(f-.5)*2.2,2+(k%2)),D_*f))}
+  el.innerHTML=`<img src="${IMG}${x.pic}" alt=""${x.flip?' style="scale:-1 1"':''}>`;document.body.appendChild(el);if(x.kind==='crane'&&window.chirp){const D_=6000,sgn=x.dir>0?1:-1;[.35,.55].forEach((f,k)=>setTimeout(()=>chirp(sgn*(f-.5)*2.2,2+k),D_*f))}if(x.kind==='koi'&&window.gluc){const D_=9000,sgn=x.dir>0?1:-1;[.3,.45,.6].forEach((f,k)=>setTimeout(()=>gluc(sgn*(f-.5)*2.2,2+(k%2)),D_*f))}
   return new Promise(ok=>{const done=()=>{el.remove();ok()};el.addEventListener('animationend',ev=>{if(ev.target===el)done()});setTimeout(done,12000)})}
  new MutationObserver(()=>{const open=!sh.hidden;if(open&&was&&!busy&&!sh.querySelector('iframe')){busy=true;setTimeout(()=>{if(sh.hidden){busy=false;return}
   const y=18+Math.random()*30;const a=fly(pick('crane'),y);const b=new Promise(ok=>setTimeout(()=>{if(sh.hidden){ok();return}fly(pick('koi'),Math.min(70,y+18+Math.random()*12)).then(ok)},1800));
