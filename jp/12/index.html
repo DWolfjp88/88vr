@@ -268,7 +268,7 @@ ${(D.read_more||[]).length?`<h3>Read more</h3>${D.read_more.map(r=>`<p><a href="
 if(D.flyer){const fl=document.getElementById('zfly'),pw=fl.querySelector('.pw'),VI=[...fl.querySelectorAll('img.v')];
 let zT=0,zNext=performance.now()/1000+6,lastT=performance.now()/1000,anc=0,P=[0,40,-560],psi=Math.PI/2,vy=0,rollS=0,tiltS=0,hS=0,sp=240;
 const L=v=>Math.hypot(v[0],v[1],v[2]),ang=d=>((d%360)+540)%360-180,wrap=r=>Math.atan2(Math.sin(r),Math.cos(r)),sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-let ac=null,mg=null,pn=null,oscs=[],VOL=[.55,.3,.12],LB=['🔊 Normal','🔉 Medium','🔈 Low'],vm=0;try{vm=+(localStorage.getItem('zvol')||0)%3}catch(e){}
+let ac=null,mg=null,pn=null,oscs=[],VOL=[.9,.45,.18],LB=['🔊 Normal','🔉 Medium','🔈 Low'],vm=0;try{vm=+(localStorage.getItem('zvol')||0)%3}catch(e){}
 function step(){const t=performance.now()/1000,dt=Math.min(.05,t-lastT);lastT=t;
  anc+=ang(yaw-anc)*Math.min(1,dt*.35);
  const la=(anc+65*Math.sin(.31*t)+20*Math.sin(.83*t+1))*RAD,lr=540+120*Math.sin(.27*t),le=(-8+16*Math.sin(.41*t))*RAD;
@@ -297,10 +297,9 @@ const sb=document.createElement('button');sb.type='button';sb.id='zsnd';sb.textC
 function engine(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();
  try{const au=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');au.loop=true;au.play().catch(()=>{})}catch(e){}
  mg=ac.createGain();mg.gain.value=0;pn=ac.createPanner();pn.panningModel='HRTF';pn.distanceModel='inverse';pn.refDistance=1.6;pn.rolloffFactor=1.3;
- const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;const chop=ac.createGain();chop.gain.value=.55;const lfo=ac.createOscillator();lfo.frequency.value=23;const ld=ac.createGain();ld.gain.value=.45;lfo.connect(ld).connect(chop.gain);
- [[62,'sawtooth',.45],[124,'square',.16],[31,'sine',.55]].forEach(([f,ty,g])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;const gg=ac.createGain();gg.gain.value=g;o.connect(gg).connect(lp);o.start();oscs.push(o)});oscs.push(lfo);
- const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),dd=nb.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const nf=ac.createBiquadFilter();nf.type='bandpass';nf.frequency.value=320;const ng=ac.createGain();ng.gain.value=.3;ns.connect(nf).connect(ng).connect(lp);ns.start();
- lp.connect(chop).connect(pn).connect(mg).connect(ac.destination);lfo.start()}catch(e){ac=null}}
+ pn.connect(mg).connect(ac.destination);
+ fetch(IMG+'zero-loop.wav').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(buf=>{const src=ac.createBufferSource();src.buffer=buf;src.loop=true;window.ZSRC=src;src.connect(pn);src.start()}).catch(()=>{})
+ }catch(e){ac=null}}
 function unlock(){engine();if(ac&&ac.state!=='running')ac.resume()}
 ['click','touchend'].forEach(ev=>addEventListener(ev,unlock,true));
 sb.onclick=e=>{e.stopPropagation();unlock();vm=(vm+1)%3;sb.textContent=LB[vm];try{localStorage.setItem('zvol',vm)}catch(x){}};
