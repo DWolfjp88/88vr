@@ -264,5 +264,26 @@ document.addEventListener('click',e=>{
 });
 }
 </script>
-</body>
+<script>window.QC=[{"q": "Which leaders did Carter bring together at Camp David in 1978?", "options": ["Sadat of Egypt and Begin of Israel", "Brezhnev and Deng Xiaoping", "The Shah of Iran and Saddam Hussein"], "answer": 0, "why": "The talks produced frameworks that led to the 1979 Egypt-Israel peace treaty."}, {"q": "Why was SALT II never ratified by the US Senate?", "options": ["Brezhnev refused to sign it", "Carter lost the 1976 election", "The Soviet intervention in Afghanistan"], "answer": 2, "why": "After the invasion of Afghanistan, Carter asked the Senate to postpone it."}];window.QC_NAME="Jimmy Carter";</script><script>(function(){var Q=window.QC;if(!Q||!Q.length)return;
+var css=document.createElement('style');css.textContent='#qcb{position:fixed;left:12px;bottom:14px;z-index:6;min-height:40px;padding:8px 14px;font:600 14px Inter,system-ui,sans-serif;color:#1a1200;background:linear-gradient(#f3d27a,#c9a24a);border:0;border-radius:999px;box-shadow:0 6px 20px #0008;cursor:pointer}#qco{position:fixed;inset:0;z-index:20;background:#000e;display:flex;align-items:center;justify-content:center;padding:18px;font:16px/1.5 Inter,system-ui,sans-serif;color:#f4f1ea}#qco .bx{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:#0b0b0b;border:1px solid #333;border-radius:18px;padding:22px}#qco h2{font:700 26px Oswald,Impact,sans-serif;margin:0 0 4px;letter-spacing:.02em}#qco .k{color:#c9a24a;font:700 14px Oswald,sans-serif;letter-spacing:.12em}#qco .op{display:block;width:100%;text-align:left;margin:10px 0 0;padding:12px 14px;border-radius:12px;border:1px solid #444;background:#151515;color:#f4f1ea;font:16px Inter,sans-serif;min-height:48px;cursor:pointer}#qco .op.ok{border-color:#3fb950;background:#0f2a16}#qco .op.no{border-color:#d0142c;background:#2a0a0e}#qco .why{margin-top:12px;color:#cfd6de}#qco .nx{margin-top:16px;width:100%;min-height:46px;border-radius:999px;border:0;background:#f4f1ea;color:#000;font:600 16px Inter,sans-serif;cursor:pointer}#qco .x{float:right;background:none;border:0;color:#aaa;font-size:26px;cursor:pointer;line-height:1}#qco .qst{margin:18px auto;width:210px;height:210px;border-radius:50%;border:6px double #c9a24a;color:#c9a24a;display:flex;flex-direction:column;align-items:center;justify-content:center;rotate:-10deg;text-align:center;font:700 40px Oswald,sans-serif;letter-spacing:.1em}#qco .qst small{font:600 13px Inter,sans-serif;letter-spacing:.05em;margin-top:4px}';document.head.appendChild(css);
+var b=document.createElement('button');b.id='qcb';b.type='button';b.textContent='✓ Quick check';if(window.QC_POS==='right'){b.style.left='auto';b.style.right='12px'}document.body.appendChild(b);
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var ov=null,i=0,good=0,order=[];
+function close(){if(ov){ov.remove();ov=null}}
+function shuf(n){var a=[];for(var k=0;k<n;k++)a.push(k);for(k=n-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t}return a}
+function show(){var q=Q[i];order=shuf(q.options.length);
+ ov.querySelector('.bx').innerHTML='<button class="x" aria-label="Close">×</button><div class="k">QUICK CHECK · '+(i+1)+'/'+Q.length+'</div><h2>'+esc(q.q)+'</h2>'+order.map(function(o){return '<button class="op" data-o="'+o+'">'+esc(q.options[o])+'</button>'}).join('')+'<div class="res"></div>';
+ ov.querySelector('.x').onclick=close;
+ [].forEach.call(ov.querySelectorAll('.op'),function(el){el.onclick=function(){if(ov.querySelector('.op.ok,.op.no'))return;var o=+el.dataset.o,ok=o===q.answer;if(ok)good++;
+  [].forEach.call(ov.querySelectorAll('.op'),function(e2){if(+e2.dataset.o===q.answer)e2.classList.add('ok')});if(!ok)el.classList.add('no');
+  ov.querySelector('.res').innerHTML='<p class="why"><b>'+(ok?'Correct!':'Not quite.')+'</b> '+esc(q.why)+'</p><button class="nx">'+(i<Q.length-1?'Next question':'See result')+'</button>';
+  ov.querySelector('.nx').onclick=function(){i++;if(i<Q.length)show();else end()}}})}
+function end(){var d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),who=(window.QC_NAME||document.title.replace(/^88 VR · /,''));
+ ov.querySelector('.bx').innerHTML='<button class="x" aria-label="Close">×</button>'+(good===Q.length?'<div class="k">QUICK CHECK</div><h2>'+esc(who)+'</h2><div class="qst">EXPERT<small>'+good+'/'+Q.length+' correct</small></div><p style="text-align:center">You really read this card. Show this screen to your teacher.</p><p style="text-align:center;color:#c9a24a;font:700 18px Oswald">'+t+'</p>':'<div class="k">QUICK CHECK</div><h2>'+good+'/'+Q.length+' correct</h2><p>Read the card again and try once more. The answers will be in a different order.</p><button class="nx" id="qra">Try again</button>');
+ ov.querySelector('.x').onclick=close;var r=ov.querySelector('#qra');if(r)r.onclick=start}
+function start(){i=0;good=0;if(!ov){ov=document.createElement('div');ov.id='qco';ov.innerHTML='<div class="bx" role="dialog" aria-modal="true"></div>';document.body.appendChild(ov)}show()}
+b.onclick=function(e){e.stopPropagation();start()};
+['pointerdown','touchstart','mousedown','click'].forEach(function(ev){b.addEventListener(ev,function(e){e.stopPropagation()})});
+})();
+</script></body>
 </html>
