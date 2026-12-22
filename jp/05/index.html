@@ -43,6 +43,14 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-off
 .fly .pl .pw{height:240px}
 @keyframes bank{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-22px)}}
 </style>
+<style>
+.drf{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:none}
+.drf img{position:absolute;left:0;top:0;translate:-50% -50%;filter:drop-shadow(0 14px 18px #0006)}
+.drf.koi img{width:260px;transform-origin:15% 50%;animation:flut 1.6s ease-in-out infinite}
+@keyframes flut{0%,100%{transform:skewY(0deg) scaleY(1)}25%{transform:skewY(4deg) scaleY(.92)}50%{transform:skewY(0deg) scaleY(1.04)}75%{transform:skewY(-4deg) scaleY(.94)}}
+.drf.crane img{width:140px;animation:flap .9s ease-in-out infinite}
+@keyframes flap{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(.62) translateY(10px)}}
+</style>
 <video id="bg" playsinline muted autoplay></video>
 <div id="stage" aria-label="Cards floating around you. Turn your phone or drag to look around.">
  <div id="cam"></div>
@@ -192,6 +200,7 @@ $('cam').innerHTML=at(0,0,dossier)
  +[30,90,150,-150,-90,-30].map(a=>at(a,0,`<div class="pan arr"><span>›</span><span>›</span><span>›</span></div>`)).join('')+at(0,-34,`<div class="pan arr v"><span>▲</span><small>LOOK UP</small></div>`)+at(0,34,`<div class="pan arr v"><small>LOOK DOWN</small><span>▼</span></div>`)
  +gal.map((g,i)=>at(g.a,40,`<div class="pan float card ev" data-open="gal" data-i="${i}" tabindex="0" role="button" style="width:300px;animation-delay:-${i*0.9}s"><div class="img" style="height:300px">${g.pic?`<img src="${IMG}${g.pic}" alt="" style="max-width:100%;max-height:280px">`:`<div><b>${esc(g.t.split(' ')[0].toUpperCase())}</b>Poster coming soon</div>`}</div><div class="t"><div class="yr">${esc(g.y)}</div><h3 style="font-size:24px">${esc(g.t)}</h3></div></div>`)).join('')
  +(D.flyer?`<div class="fly" id="zfly"><div class="pl" data-open="fly" tabindex="0" role="button" aria-label="${esc(D.flyer.title)}"><div class="pw">${(D.flyer.views||[D.flyer.pic]).map((v,i)=>`<img class="v${i===2?' on':''}" src="${IMG}${v}" alt="" style="width:${D.flyer.views?'auto':'420px'}">`).join('')}</div></div></div>`:'')
+ +(D.drifters||[]).map((x,i)=>`<div class="drf ${x.kind}" data-dk="${i}"><img src="${IMG}${x.pic}" alt="" style="animation-delay:-${(i*.37).toFixed(2)}s${x.flip?';scale:-1 1':''}"></div>`).join('')
  +eggs.map((e,i)=>at(e.a,-34,`<div class="pan egg" data-open="egg" data-i="${i}" tabindex="0" role="button" aria-label="Hidden object">${e.ic?`<img src="${IMG}${e.ic}" alt="" style="width:74%;height:74%;object-fit:contain;pointer-events:none">`:esc(e.t)}</div>`)).join('');
 $('eggs').textContent=`0/${eggs.length} found`;
 
@@ -304,6 +313,10 @@ function unlock(){engine();if(ac&&ac.state!=='running')ac.resume()}
 ['click','touchend'].forEach(ev=>addEventListener(ev,unlock,true));
 sb.onclick=e=>{e.stopPropagation();unlock();vm=(vm+1)%3;sb.textContent=LB[vm];try{localStorage.setItem('zvol',vm)}catch(x){}};
 document.addEventListener('visibilitychange',()=>{if(ac){document.hidden?ac.suspend():ac.resume()}})}
+
+/* drifting koinobori + origami cranes */
+if(D.drifters){const DR=[...document.querySelectorAll('.drf')].map(el=>{const x=D.drifters[+el.dataset.dk];return{el,x}}),T0=performance.now()/1000;
+ (function tick(){const t=performance.now()/1000-T0;DR.forEach(({el,x})=>{const a=x.a0+x.dir*x.sp*t,e=x.e0+x.amp*Math.sin(t*x.w+x.a0),d=x.d+25*Math.sin(t*.3+x.a0);el.style.transform=`rotateY(${-a}deg) rotateX(${e}deg) translateZ(-${d}px)`});requestAnimationFrame(tick)})()}
 const WHO=D.name;
 const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
 const found=new Set();
