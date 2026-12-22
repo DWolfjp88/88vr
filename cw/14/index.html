@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>88 VR · Joseph Stalin</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d0142c;--blue:#2f5d8a;--ink:#f4f1ea;--mute:#a7adb5;--card:#0b0b0b;--line:#2c2c2c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.02em;margin:0;line-height:1.05}
+.tw{font-family:"Special Elite","Courier New",monospace}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:#111;border:1px solid #444;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:radial-gradient(ellipse at 50% 30%,#1d2733,#06080b 75%)}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.slot{position:absolute;left:0;top:0;transform-style:preserve-3d;backface-visibility:hidden}
+.pan{position:absolute;left:0;top:0;transform:translate(-50%,-50%);backface-visibility:hidden}
+.float{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px #000c;cursor:pointer}
+.stamp{position:absolute;border:4px solid var(--red);color:var(--red);font:700 34px Oswald;letter-spacing:.08em;padding:2px 14px;rotate:-14deg;opacity:.85;border-radius:6px;pointer-events:none}
+.red{background:#000;color:transparent;border-bottom:2px solid var(--red);cursor:pointer;border-radius:2px;transition:color .3s,background .3s;padding:0 2px}
+.red.on{background:#2a0a0e;color:var(--ink)}
+</style>
+<video id="bg" playsinline muted autoplay></video>
+<div id="stage" aria-label="Cards floating around you. Turn your phone or drag to look around.">
+ <div id="cam"></div>
+</div>
+
+<style>
+.dos{width:560px;padding:34px 38px 30px;position:relative;overflow:hidden}
+.dos .top{display:flex;justify-content:space-between;color:var(--mute);font-size:15px;border-bottom:1px dashed #444;padding-bottom:10px;margin-bottom:18px}
+.dos h2{font-size:50px}
+.dos .sub{color:#c9d3de;font:600 17px Inter;margin:6px 0 20px}
+.dos .stampimg{position:absolute;right:16px;bottom:70px;width:190px;rotate:-12deg;opacity:.9;pointer-events:none}
+.dos .eaglewm{position:absolute;right:-30px;bottom:-30px;width:300px;opacity:.12;pointer-events:none}
+.facts{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:16px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.dos .note{margin-top:18px;font-size:16px;color:#ddd}
+.hint{margin-top:18px;font-size:14px;color:#9ab6d6}
+.ev{width:420px;overflow:hidden;position:relative}
+.ev .img{height:200px;display:grid;place-items:center;background:linear-gradient(160deg,#141b23,#0b0b0b);border-bottom:1px solid var(--line);color:var(--mute);text-align:center;padding:16px;font-size:14px}
+.ev .img b{display:block;font:700 54px Oswald;color:#fff;opacity:.18;letter-spacing:.06em}
+.ev .t{padding:18px 22px 22px}
+.ev .yr{color:var(--red);font:700 17px Oswald;letter-spacing:.05em}
+.ev h3{font-size:30px;margin-top:4px}
+.ev .cls{position:absolute;right:12px;top:12px;width:150px;rotate:-10deg;z-index:1;pointer-events:none}
+.tv{width:600px;cursor:pointer}
+.tvf{position:relative}.tvf>img{display:block;width:100%;position:relative;pointer-events:none}
+.tvf .scr{position:absolute;left:23.5%;top:39%;width:44.5%;height:44%;aspect-ratio:auto;border-radius:16px}
+.ant{display:block;margin:0 auto -4px;width:180px;height:80px}
+.box{background:linear-gradient(#1c1c1c,#0a0a0a);border:1px solid #333;border-radius:30px;padding:22px 104px 22px 22px;position:relative;box-shadow:0 40px 80px #000c}
+.scr{aspect-ratio:4/3;border-radius:24px/20px;background:radial-gradient(ellipse at 50% 40%,#1d2733,#050505 80%);overflow:hidden;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 50px #000}
+.scr iframe{width:100%;height:100%;border:0}
+.play{width:80px;height:80px;border-radius:50%;background:var(--red);display:grid;place-items:center;margin:0 auto 12px}
+.knobs{position:absolute;right:26px;top:36px;display:grid;gap:18px}
+.knobs span{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#111);border:2px solid #000}
+.tvcap{text-align:center;margin-top:14px;font-size:15px;color:#cfd6de}
+.tvcap a{color:#9ab6d6}
+.egg{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;text-align:center;border:2px solid #ffffff55;background:#000a;font:700 20px Oswald;color:#fff;cursor:pointer;opacity:.8;transition:scale .3s,opacity .3s}
+.egg:hover,.egg.got{opacity:1;scale:1.1;border-color:var(--red)}
+.arr{display:flex;align-items:center;gap:6px;font:700 64px/1 Oswald;color:#fff;text-shadow:0 0 18px #000,0 0 4px #000;pointer-events:none}
+.arr span{animation:sweep 1.6s infinite;opacity:.2}.arr span:nth-child(2){animation-delay:.2s}.arr span:nth-child(3){animation-delay:.4s}
+.arr small{white-space:nowrap;font:600 18px Inter;letter-spacing:.04em;margin-left:10px}
+.arr.v{flex-direction:column;gap:0}.arr.v small{margin:6px 0 0}
+@keyframes sweep{0%,100%{opacity:.2}40%{opacity:1}}
+.slot .card,.slot .tv{transition:scale .4s,filter .4s;filter:brightness(.8)}
+.slot .focus{scale:1.07;filter:brightness(1.05)}
+.egg{width:170px;height:170px;box-shadow:0 0 0 0 #fff8;animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #ffffff99}70%{box-shadow:0 0 0 34px #fff0}100%{box-shadow:0 0 0 0 #fff0}}
+#eggptr{position:fixed;left:50%;bottom:86px;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:10px;background:#000c;border:1px solid #555;border-radius:999px;padding:8px 16px;font:600 14px Inter;color:#fff;pointer-events:none}
+#eggptr[hidden]{display:none}
+#eggptr b{display:inline-block;font-size:22px;line-height:1}
+.prize{margin-top:26px;border:2px solid var(--gold,#c9a24a);border-radius:16px;padding:22px;text-align:center;background:#0b0b0b}
+.prize .pz1{display:inline-block;background:#c8102e;color:#fff;font:700 18px Oswald;letter-spacing:.08em;padding:6px 14px;border-radius:6px;rotate:-3deg}
+.prize h2{font-size:34px!important;margin:14px 0 6px}.prize .pz2{color:#f3d27a;font-weight:600}.prize .pz3{color:#999;font-size:14px;margin-top:8px}
+.eggsign{width:430px;padding:20px 24px;text-align:left}.eggsign h3{font-size:26px;margin:0 0 6px}.eggsign p{margin:6px 0 0;color:#ddd;font-size:16px}.eggsign b{color:#f3d27a}
+.ytb{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 17px Inter;padding:13px 22px;border-radius:999px}
+</style>
+
+<style>
+#hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(#000c,#0000);pointer-events:none;z-index:2}
+#hud>*{pointer-events:auto}
+#hud .brand{font:700 17px Oswald;letter-spacing:.06em;margin-right:auto}
+#hud .brand span{color:var(--red)}
+#eggs{font-size:14px;white-space:nowrap}
+#tip{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#000c;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:14px;color:#ddd;pointer-events:none;transition:opacity .6s;text-align:center;max-width:92vw;z-index:2}
+#intro{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:#000e;text-align:center;padding:24px}
+#intro[hidden]{display:none}
+#intro h1{font-size:44px}
+#intro p{color:#cfd6de;max-width:420px;margin:12px auto 22px}
+#intro .stamp{position:static;display:inline-block;margin-bottom:18px}
+#intro button{background:var(--red);border-color:var(--red);font-size:17px;padding:12px 26px}
+#intro .alt{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline}
+</style>
+<div id="hud">
+ <button id="back" type="button">← Back</button>
+ <div class="brand">88 <span>VIRTUAL REALITY</span></div>
+ <span id="eggs">0/3 found</span>
+ <button id="ctr" type="button" aria-label="Center the view">Center</button>
+</div>
+<div id="eggptr" hidden><b>➜</b>Easter egg this way</div>
+<div id="tip">Follow the arrows · look up and down</div>
+<div id="intro">
+ <div>
+  <div class="stamp">TOP SECRET</div>
+  <h1>FILE: JOSEPH STALIN</h1>
+  <p>Point your phone around you. The cards float in the room where you are standing.</p>
+  <p style="font-size:15px;color:#f3d27a;margin-top:-8px">Find the hidden easter egg (little secrets hidden around you) to win a point!</p>
+  <button id="go" type="button">Open the file</button>
+  <button id="nocam" class="alt" type="button">No camera: use my finger</button>
+ </div>
+</div>
+
+<style>
+#sheet{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:5}
+#sheet[hidden]{display:none}
+#sheet header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #222}
+#sheet header .sp{margin-right:auto;color:var(--mute);font-size:14px}
+#doc{flex:1;overflow:auto;touch-action:pan-x pan-y}
+#docin{max-width:720px;margin:0 auto;padding:28px 22px 60px;position:relative}
+#docin h2{font-size:44px}
+#docin h3{font-size:22px;color:#9ab6d6;margin:28px 0 10px}
+#docin p,#docin li{color:#ddd}
+#docin ol{list-style:none;padding:0;margin:0}
+#docin ol li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #1f1f1f}
+#docin ol li b{color:var(--red);font:700 16px Oswald}
+#docin .stamp{right:16px;top:16px;font-size:20px;border-width:3px;opacity:.7}
+#docin .ph{height:220px;border:1px dashed #444;border-radius:12px;display:grid;place-items:center;color:var(--mute);margin:16px 0;text-align:center;padding:12px}
+</style>
+<div id="sheet" hidden role="dialog" aria-modal="true">
+ <header>
+  <button id="close" type="button">← Back</button>
+  <span class="sp">Pinch to zoom</span>
+  <button id="zo" type="button" aria-label="Zoom out">−</button>
+  <button id="zi" type="button" aria-label="Zoom in">+</button>
+ </header>
+ <div id="doc"><div id="docin"></div></div>
+</div>
+
+<script type="application/json" id="card-data">{"id": "stalin", "group": "cold-war-ussr", "name": "JOSEPH STALIN", "native_name": "Иосиф Виссарионович Сталин", "subtitle": "Soviet leader, 1929–1953", "facts": [{"label": "Born", "value": "18 Dec 1878, Gori, Georgia"}, {"label": "Died", "value": "5 Mar 1953, Moscow (74)"}, {"label": "Party", "value": "Soviet Communist Party"}, {"label": "General Secretary", "value": "1922–1952"}, {"label": "Birth name", "value": "Ioseb Jughashvili"}, {"label": "Political system", "value": "One-party dictatorship"}], "intro": "Stalin built an industrial and military superpower through coercion and centralized planning. His wartime alliance with the West gave way to confrontation over the postwar order.", "profile": ["Born in Georgia, Stalin joined the Bolshevik movement and became party general secretary in 1922. After Lenin’s death, he outmaneuvered rivals and centralized authority. Forced collectivization, rapid industrialization, famine and political repression transformed Soviet society at immense human cost.", "The USSR played a decisive role in defeating Nazi Germany. After 1945, Stalin sought security through a Soviet-controlled buffer in Eastern Europe, which Western governments regarded as expansion. His regime combined ideological ambition and security concerns, helping create the conditions for the Cold War."], "timeline": [{"year": "1922", "text": "Became Communist Party general secretary."}, {"year": "1928", "text": "First Five-Year Plan launched."}, {"year": "1936–1938", "text": "Great Terror intensified political repression."}, {"year": "1939", "text": "Signed non-aggression pact with Nazi Germany."}, {"year": "1941", "text": "German invasion brought USSR into the Allied war effort."}, {"year": "1945", "text": "Yalta and Potsdam conferences shaped the postwar settlement."}, {"year": "1948", "text": "Berlin blockade challenged the Western Allies."}, {"year": "1949", "text": "USSR tested its first atomic bomb."}, {"year": "1950", "text": "Korean War expanded superpower rivalry."}, {"year": "1953", "text": "Died; Soviet leadership passed to a collective."}], "events": [{"id": "stalin-five-year-plans", "date": "1928–1930s", "title": "Industrialisation and Repression", "hook": "What was the human price of modernization?", "points": ["Central plans directed resources toward heavy industry and infrastructure.", "Forced collectivization disrupted agriculture and contributed to catastrophic famine.", "Political purges and forced labor consolidated Stalin’s personal control.", "Industrial capacity strengthened Soviet wartime power, but the human and social costs were immense."], "image_idea": "Simple factory silhouette alongside a broken wheat stalk."}, {"id": "stalin-nazi-soviet-pact", "date": "August 1939", "title": "Nazi-Soviet Pact", "hook": "Why cooperate with an ideological enemy?", "points": ["The USSR and Nazi Germany agreed not to attack each other.", "A secret protocol allocated spheres of influence in Eastern Europe.", "The pact facilitated the partition of Poland and postponed direct German-Soviet war.", "Germany broke the agreement in 1941; Stalin subsequently joined the Allied coalition."], "image_idea": "Simple document icon with a concealed page and Eastern Europe map."}, {"id": "stalin-yalta", "date": "February 1945", "title": "Yalta Conference", "hook": "Could security and self-determination coexist?", "points": ["Stalin, Roosevelt and Churchill negotiated arrangements for postwar Europe.", "The Allies agreed on occupation arrangements for Germany and commitments concerning liberated Europe.", "The Soviet Union sought strategic security after the devastation of the war.", "Conflicting interpretations of political freedom and security in Eastern Europe deepened distrust."], "image_idea": "Public-domain photograph of the Big Three at Yalta."}, {"id": "stalin-berlin-blockade", "date": "June 1948–May 1949", "title": "Berlin Blockade", "hook": "Could pressure remove the Western Allies?", "points": ["Disputes over German reconstruction and currency reform intensified tensions.", "Soviet authorities cut surface access to the Western sectors of Berlin.", "Western powers organized an airlift rather than withdraw or escalate directly.", "The blockade ended without achieving Soviet objectives; Germany’s division became entrenched."], "image_idea": "Public-domain Berlin Airlift photograph or simple Berlin sector map."}, {"id": "stalin-korea", "date": "1950–1953", "title": "Korean War", "hook": "Why did rivalry spread beyond Europe?", "points": ["North Korea invaded South Korea in June 1950, with Soviet backing.", "The United States intervened under United Nations authority; China later entered the war.", "The Soviet Union supplied assistance without openly entering the war against American forces.", "The conflict made containment more military and gave the Cold War global reach."], "image_idea": "Simple Korean peninsula map divided at the 38th parallel."}], "easter_eggs": [{"title": "Seminary student", "fact": "Before becoming a revolutionary, Stalin studied at an Orthodox theological seminary in Tbilisi, leaving in 1899.", "icon_idea": "Seminary book"}], "video": {"title": "The World Wars: Joseph Stalin | History", "channel": "HISTORY", "url": "https://www.youtube.com/watch?v=hN2Jb6JoNyw"}, "read_more": [{"title": "U.S. Office of the Historian — Top-secret Yalta agreement on Japan", "url": "https://history.state.gov/historicaldocuments/frus1945Malta/d503"}], "watermark_idea": "Factory smokestacks", "redacted": ["A secret protocol divided Eastern Europe into German and Soviet spheres.", "At Yalta, a confidential agreement addressed Soviet entry against Japan."], "sources": [{"title": "International Encyclopedia of the First World War — Erik van Ree, Stalin", "url": "https://pure.uva.nl/ws/files/45893029/1914_1918_Online_stalin_joseph_2017_01_31.pdf"}, {"title": "Library of Congress — Soviet Union: A Country Study", "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/so/sovietunioncount00zick/sovietunioncount00zick.pdf#page=144"}, {"title": "U.S. Holocaust Memorial Museum — German-Soviet Pact", "url": "https://encyclopedia.ushmm.org/content/en/article/german-soviet-pact"}, {"title": "U.S. Office of the Historian — Yalta Conference", "url": "https://history.state.gov/milestones/1937-1945/yalta-conf"}, {"title": "U.S. Office of the Historian — Berlin Airlift", "url": "https://history.state.gov/milestones/1945-1952/berlin-airlift"}], "code": "CW-14"}</script>
+<script>
+{
+const RAD=Math.PI/180,D_=800,IMG='../../img/',$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=JSON.parse(document.getElementById('card-data').textContent);
+const VID=((D.video&&D.video.url||'').match(/[?&]v=([^&#]+)/)||[])[1]||'';
+const USSR=D.group==='cold-war-ussr';
+const POS=[[60,-10],[120,10],[-60,10],[-120,-10],[180,52]];
+const events=D.events.slice(0,5).map((e,i)=>({a:POS[i][0],e:POS[i][1],y:e.date,t:e.title,hook:e.hook||'',pts:e.points||[],w:(e.title||'').split(' ')[0].toUpperCase(),img:e.image_idea||'',pic:e.pic||''}));
+const EGG_A=[30,150,-90];
+const eggs=(D.easter_eggs||[]).slice(0,3).map((e,i)=>({a:EGG_A[i],t:e.title,f:e.fact}));
+const at=(a,x,html)=>`<div class="slot" data-a="${a}" data-e="${x}" style="transform:rotateY(${-a}deg) rotateX(${x}deg) translateZ(-${D_}px)">${html}</div>`;
+const facts=D.facts.map(f=>`<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('');
+const reds=(D.redacted||[]).map(r=>`<p class="note"><span class="red" data-red tabindex="0">${esc(r)}</span></p>`).join('');
+const por=D.photo?`<img class="por" src="${IMG}${esc(D.photo)}" alt="${esc(D.name)}">`:'';
+const dossier=`<div class="pan float card dos" data-open="bio" tabindex="0" role="button" aria-label="Open the file">
+ <div class="top tw"><span>FILE No. ${esc(D.code)}</span><span>CENTRAL ARCHIVE</span></div>
+ <img class="stampimg" src="${IMG}stamp-top-secret.webp" alt="Top secret"><img class="eaglewm" src="${IMG}${USSR?'hammer-sickle':'eagle'}.webp" alt="">${por}
+ <h2>${esc(D.name)}</h2><div class="sub">${esc(D.subtitle)}${D.native_name?' · '+esc(D.native_name):''}</div>
+ <dl class="facts tw">${facts}</dl><p class="note">${esc(D.intro)}</p>${reds}
+ <div class="hint">${reds?'Tap the black bars to declassify · ':''}tap the file to read it all</div></div>`;
+const tv=`<div class="pan float tv" data-open="tv" tabindex="0" role="button"><div class="tvf"><div class="scr"><div><div class="ytb">▶ Play video</div><h3 style="font-size:24px;margin-top:14px">${esc(D.video.title||'Video')}</h3><div style="color:var(--mute);font-size:15px;margin-top:6px">${esc(D.video.channel||'')}</div></div></div><img src="${IMG}tv.webp" alt=""></div></div>`;
+$('cam').innerHTML=at(0,0,dossier)
+ +events.map((e,i)=>at(e.a,e.e||0,`<div class="pan float card ev" data-open="ev" data-i="${i}" tabindex="0" role="button" style="animation-delay:-${i*1.3}s"><img class="cls" src="${IMG}stamp-classified.webp" alt="Classified"><div class="img">${e.pic?`<img src="${IMG}${e.pic}" alt="" style="max-width:100%;max-height:170px">`:`<div><b>${esc(e.w)}</b>${esc(e.hook)}</div>`}</div><div class="t"><div class="yr">${esc(e.y)}</div><h3>${esc(e.t)}</h3></div></div>`)).join('')
+ +at(180,-18,tv)
+ +[30,90,150,-150,-90,-30].map(a=>at(a,0,`<div class="pan arr"><span>›</span><span>›</span><span>›</span></div>`)).join('')+at(0,-34,`<div class="pan arr v"><span>▲</span><small>LOOK UP</small></div>`)+at(0,34,`<div class="pan arr v"><small>LOOK DOWN</small><span>▼</span></div>`)
+ +eggs.map((e,i)=>at(e.a,-34,`<div class="pan egg" data-open="egg" data-i="${i}" tabindex="0" role="button" aria-label="Hidden object">${esc(e.t)}</div>`)).join('');
+$('eggs').textContent=`0/${eggs.length} found`;
+
+
+/* camera */
+let yaw=0,pitch=0,P=650;
+const cam=$('cam'),stage=$('stage');
+function fit(){P=Math.min((innerWidth/2)/Math.tan(26*RAD),(innerHeight/2)/Math.tan(30*RAD));stage.style.perspective=P+'px';draw()}
+function draw(){pitch=Math.max(-85,Math.min(85,pitch));cam.style.transform=`translateZ(${P}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;scan()}
+let slots=null,t0=Date.now(),lastScan=0;
+function scan(){const now=Date.now();if(now-lastScan<120)return;lastScan=now;
+ slots=slots||[...document.querySelectorAll('.slot')].map(el=>({el,a:+el.dataset.a,e:+el.dataset.e,c:el.querySelector('.card,.tv'),g:el.querySelector('.egg')}));
+ const off=o=>Math.hypot(((o.a-yaw)%360+540)%360-180,-o.e-pitch);
+ let best=null,bd=99;for(const o of slots){if(!o.c)continue;const d=off(o);o.c.classList.remove('focus');if(d<bd){bd=d;best=o}}
+ if(best&&bd<16)best.c.classList.add('focus');
+ const ptr=document.getElementById('eggptr');if(!ptr)return;
+ let eb=null,ed=999;for(const o of slots){if(!o.g||o.g.classList.contains('got'))continue;const d=off(o);if(d<ed){ed=d;eb=o}}
+ if(!eb||ed<22||now-t0<15000){ptr.hidden=true;return}
+ const dx=((eb.a-yaw)%360+540)%360-180,dy=-eb.e-pitch;ptr.hidden=false;ptr.querySelector('b').style.rotate=Math.atan2(-dy,dx)+'rad'}
+addEventListener('resize',fit);fit();
+
+let down=null,moved=0;
+stage.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};moved=0});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved+=Math.abs(dx)+Math.abs(dy);down={x:e.clientX,y:e.clientY};yaw+=dx*.3;pitch+=dy*.3;pitch=Math.max(-85,Math.min(85,pitch));ty=yaw;tp=pitch;a0=null;draw();hideTip()});
+addEventListener('pointerup',()=>{down=null});
+const tip=$('tip');let tipT;function hideTip(){clearTimeout(tipT);tipT=setTimeout(()=>tip.style.opacity=0,1800)}
+function say(t){tip.textContent=t;tip.style.opacity=1;hideTip()}
+
+/* AR: rear camera + phone motion (live site, https) */
+let a0=null,ty=0,tp=0,gyro=false;
+const wrap=x=>((x%360)+540)%360-180;
+/* camera direction from the full phone rotation (stable when the phone is held upright) */
+function look(e){const a=e.alpha*RAD,b=e.beta*RAD,g=(e.gamma||0)*RAD,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+ const vx=-(ca*sg+cg*sa*sb),vy=-(sa*sg-ca*cg*sb),vz=-(cb*cg);
+ return [Math.atan2(vx,vy)/RAD,Math.asin(Math.max(-1,Math.min(1,vz)))/RAD]}
+function onOri(e){if(e.alpha==null||e.beta==null||down||(()=>false)())return;const [h,el]=look(e);if(a0===null)a0=h-ty;
+ const ny=wrap(h-a0);if(Math.abs(wrap(ny-ty))>.3)ty=ny;if(Math.abs(el-tp)>.3)tp=el;
+ if(!gyro){gyro=true;requestAnimationFrame(loop)}}
+function loop(){yaw+=wrap(ty-yaw)*.12;pitch+=(tp-pitch)*.12;draw();if(gyro)requestAnimationFrame(loop)}
+function center(){yaw=ty=0;a0=null;if(!gyro){pitch=tp=0}draw()}
+async function startAR(){
+ $('intro').hidden=true;
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){await DeviceOrientationEvent.requestPermission()}addEventListener('deviceorientation',onOri)}catch(_){}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});const v=$('bg');v.srcObject=s;await v.play();say('Follow the arrows · look up and down')}
+ catch(_){say('AR needs the back camera of a phone. Here: drag with your finger.')}
+ center();
+}
+$('go').onclick=startAR;$('ctr').onclick=center;
+$('nocam').onclick=()=>{$('intro').hidden=true;say('Drag to look around · look up for hidden things')};
+
+/* reader + zoom */
+const sheet=$('sheet'),docin=$('docin'),doc=$('doc');let z=1;
+function setZ(v){z=Math.max(1,Math.min(3,v));docin.style.zoom=z}
+$('zi').onclick=()=>setZ(z+.25);$('zo').onclick=()=>setZ(z-.25);
+const pts=new Map();let d0=0,z0=1;
+doc.addEventListener('pointerdown',e=>{pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z}});
+doc.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size===2&&d0){const[a,b]=[...pts.values()];setZ(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0)}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>doc.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0}));
+function open(html){docin.innerHTML=html;setZ(1);sheet.hidden=false;doc.scrollTop=0;$('close').focus()}
+$('close').onclick=()=>{sheet.hidden=true;docin.innerHTML=''};
+$('back').onclick=()=>{if(!sheet.hidden){sheet.hidden=true;return}if(history.length>1)history.back()};
+addEventListener('keydown',e=>{if(e.key==='Escape')sheet.hidden=true;if(!sheet.hidden)return;const m={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];if(m){yaw+=m[0];pitch+=m[1];draw()}if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.open||'red' in e.target.dataset)){moved=0;e.target.click()}});
+
+const bio=`<div class="stamp">TOP SECRET</div><p class="tw" style="color:var(--mute)">FILE No. ${esc(D.code)} · CENTRAL ARCHIVE</p><h2>${esc(D.name)}</h2><p style="color:#c9d3de;font-weight:600;margin-top:4px">${esc(D.subtitle)}</p>
+${D.photo?`<img src="${IMG}${esc(D.photo)}" alt="${esc(D.name)}" style="width:100%;max-width:420px;border-radius:8px;margin:16px 0">`:`<div class="ph">Portrait coming soon</div>`}
+<h3>File</h3><dl class="facts tw">${facts}</dl>
+<h3>Profile</h3>${(D.profile||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
+<h3>Timeline</h3><ol>${(D.timeline||[]).map(t=>`<li><b>${esc(t.year)}</b><span>${esc(t.text)}</span></li>`).join('')}</ol>
+${(D.read_more||[]).length?`<h3>Read more</h3>${D.read_more.map(r=>`<p><a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:#9ab6d6">${esc(r.title)} ↗</a></p>`).join('')}`:''}
+<h3>Sources</h3><p style="font-size:14px;color:var(--mute)">${(D.sources||[]).map(r=>esc(r.title)).join(' · ')}</p>`;
+
+const WHO=D.name;
+const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
+const found=new Set();
+document.addEventListener('click',e=>{
+ if(moved>8){moved=0;return}
+ const r=e.target.closest('[data-red]');if(r){r.classList.toggle('on');return}
+ const t=e.target.closest('[data-open]');if(!t)return;
+ const k=t.dataset.open,i=+t.dataset.i;
+ if(k==='bio')open(bio);
+ if(k==='ev'){const v=events[i];open(`<div class="stamp">CLASSIFIED</div><p style="color:var(--red);font:700 18px Oswald">${esc(v.y)}</p><h2>${esc(v.t)}</h2><p style="color:#c9d3de;font-style:italic;margin:6px 0 0">${esc(v.hook)}</p>${v.pic?`<img src="${IMG}${v.pic}" alt="" style="width:100%;max-height:340px;object-fit:contain;margin:18px 0">`:`<div class="ph">${esc(v.img)}</div>`}<ul>${v.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`)}
+ if(k==='egg'){found.add(i);t.classList.add('got');$('eggs').textContent=`${found.size}/${eggs.length} found`;open(`<h2>Declassified ${found.size}/${eggs.length}</h2><p style="font-size:18px;margin-top:18px">${esc(eggs[i].f)}</p>${found.size===eggs.length?DONE():''}`)}
+ if(k==='tv'){open(`<h2>${esc(D.video.title||'Video')}</h2><p style="color:var(--mute);margin:6px 0 14px">${esc(D.video.channel||'')}</p><div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/${VID}?playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" title="Video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="color:#ddd;margin-top:14px">Press ▶ to play. When you finish, tap <b>← Back</b> (top left) to return.</p><details style="margin-top:18px;color:var(--mute)"><summary style="cursor:pointer">Video not playing?</summary><p>Open it in YouTube: <a class="ytb" style="margin-top:8px" href="https://www.youtube.com/watch?v=${VID}" target="_blank" rel="noopener">▶ Open in YouTube</a></p><p>To come back: on iPhone tap <b>◀ Safari</b> at the very top left of the screen; on Android use the back button.</p></details>`)}
+});
+}
+</script>
+</body>
+</html>
