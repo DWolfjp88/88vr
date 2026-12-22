@@ -33,6 +33,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-off
 .red{background:#000;color:transparent;border-bottom:2px solid var(--red);cursor:pointer;border-radius:2px;transition:color .3s,background .3s;padding:0 2px}
 .red.on{background:#2a0a0e;color:var(--ink)}
 </style>
+<style>
+.fly{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:orbit 70s linear infinite}
+@keyframes orbit{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
+.fly .pl{position:absolute;left:0;top:0;transform:rotateX(-22deg) translateZ(-700px) translate(-50%,-50%);cursor:pointer}
+.fly .pl img{width:360px;display:block;animation:bank 7s ease-in-out infinite;filter:drop-shadow(0 20px 30px #000a)}
+@keyframes bank{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-22px)}}
+</style>
 <video id="bg" playsinline muted autoplay></video>
 <div id="stage" aria-label="Cards floating around you. Turn your phone or drag to look around.">
  <div id="cam"></div>
@@ -181,6 +188,7 @@ $('cam').innerHTML=at(0,0,dossier)
  +at(180,-18,tv)
  +[30,90,150,-150,-90,-30].map(a=>at(a,0,`<div class="pan arr"><span>›</span><span>›</span><span>›</span></div>`)).join('')+at(0,-34,`<div class="pan arr v"><span>▲</span><small>LOOK UP</small></div>`)+at(0,34,`<div class="pan arr v"><small>LOOK DOWN</small><span>▼</span></div>`)
  +gal.map((g,i)=>at(g.a,40,`<div class="pan float card ev" data-open="gal" data-i="${i}" tabindex="0" role="button" style="width:300px;animation-delay:-${i*0.9}s"><div class="img" style="height:300px">${g.pic?`<img src="${IMG}${g.pic}" alt="" style="max-width:100%;max-height:280px">`:`<div><b>${esc(g.t.split(' ')[0].toUpperCase())}</b>Poster coming soon</div>`}</div><div class="t"><div class="yr">${esc(g.y)}</div><h3 style="font-size:24px">${esc(g.t)}</h3></div></div>`)).join('')
+ +(D.flyer?`<div class="fly"><div class="pl" data-open="fly" tabindex="0" role="button" aria-label="${esc(D.flyer.title)}"><img src="${IMG}${D.flyer.pic}" alt=""></div></div>`:'')
  +eggs.map((e,i)=>at(e.a,-34,`<div class="pan egg" data-open="egg" data-i="${i}" tabindex="0" role="button" aria-label="Hidden object">${e.ic?`<img src="${IMG}${e.ic}" alt="" style="width:74%;height:74%;object-fit:contain;pointer-events:none">`:esc(e.t)}</div>`)).join('');
 $('eggs').textContent=`0/${eggs.length} found`;
 
@@ -263,6 +271,7 @@ document.addEventListener('click',e=>{
  if(k==='bio')open(bio);
  if(k==='ev'){const v=events[i];open(`<div class="stamp">文化</div><p style="color:var(--red);font:700 18px Oswald">${esc(v.y)}</p><h2>${esc(v.t)}</h2><p style="color:#c9d3de;font-style:italic;margin:6px 0 0">${esc(v.hook)}</p>${v.pic?`<img src="${IMG}${v.pic}" alt="" style="width:100%;max-height:340px;object-fit:contain;margin:18px 0">`:`<div class="ph">${esc(v.img)}</div>`}<ul>${v.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`)}
  if(k==='gal'){const g=gal[i];open(`<div class="stamp">文化</div><p style="color:var(--red);font:700 18px Oswald">${esc(g.y)}</p><h2>${esc(g.t)}</h2>${g.pic?`<img src="${IMG}${g.pic}" alt="" style="width:100%;max-height:420px;object-fit:contain;margin:18px 0">`:`<div class="ph">Poster coming soon</div>`}<p style="font-size:18px">${esc(g.x)}</p>`)}
+ if(k==='fly'){const f=D.flyer;open(`<img src="${IMG}${f.pic}" alt="" style="width:100%;max-width:460px;display:block;margin:0 auto 10px"><h2>${esc(f.title)}</h2>${f.sections.map(x=>`<h3 style="margin-top:22px;color:var(--red)">${esc(x.h)}</h3>${x.p.map(t=>`<p style="font-size:17px">${esc(t)}</p>`).join('')}`).join('')}`)}
  if(k==='egg'){found.add(i);t.classList.add('got');$('eggs').textContent=`${found.size}/${eggs.length} found`;open(`${eggs[i].ic?`<img src="${IMG}${eggs[i].ic}" alt="" style="width:160px;display:block;margin:0 auto 16px">`:''}<p style="color:var(--red);font:700 16px Oswald;letter-spacing:.08em">SECRET ${found.size}/${eggs.length}</p><h2>${esc(eggs[i].t)}</h2><p style="font-size:18px;margin-top:18px">${esc(eggs[i].f)}</p>${found.size===eggs.length?DONE():''}`)}
  if(k==='tv'){open(`<h2>${esc(D.video.title||'Video')}</h2><p style="color:var(--mute);margin:6px 0 14px">${esc(D.video.channel||'')}</p><div style="position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden"><iframe src="https://www.youtube-nocookie.com/embed/${VID}?playsinline=1&rel=0&modestbranding=1&origin=${encodeURIComponent(location.origin)}" referrerpolicy="strict-origin-when-cross-origin" title="Video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><p style="color:#ddd;margin-top:14px">Press ▶ to play. When you finish, tap <b>← Back</b> (top left) to return.</p><details style="margin-top:18px;color:var(--mute)"><summary style="cursor:pointer">Video not playing?</summary><p>Open it in YouTube: <a class="ytb" style="margin-top:8px" href="https://www.youtube.com/watch?v=${VID}" target="_blank" rel="noopener">▶ Open in YouTube</a></p><p>To come back: on iPhone tap <b>◀ Safari</b> at the very top left of the screen; on Android use the back button.</p></details>`)}
 });
