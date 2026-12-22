@@ -34,10 +34,9 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-off
 .red.on{background:#2a0a0e;color:var(--ink)}
 </style>
 <style>
-.fly{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:orbit 70s linear infinite}
-@keyframes orbit{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
-.fly .pl{position:absolute;left:0;top:0;transform:rotateX(-27deg) translateZ(-700px) translate(-50%,-50%);cursor:pointer}
-.fly .pl .pw{position:relative;width:420px;animation:bank 7s ease-in-out infinite}
+.fly{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.fly .pl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);cursor:pointer}
+.fly .pl .pw{position:relative;width:420px}
 .fly .pl img{width:100%;display:block;scale:-1 1;filter:drop-shadow(0 20px 30px #000a)}
 .fly .pl img.sd{position:absolute;left:0;top:50%;translate:0 -50%;opacity:0;animation:swap 16s ease-in-out infinite}
 .fly .pl img.tq{animation:swap2 16s ease-in-out infinite}
@@ -193,7 +192,7 @@ $('cam').innerHTML=at(0,0,dossier)
  +at(180,-18,tv)
  +[30,90,150,-150,-90,-30].map(a=>at(a,0,`<div class="pan arr"><span>›</span><span>›</span><span>›</span></div>`)).join('')+at(0,-34,`<div class="pan arr v"><span>▲</span><small>LOOK UP</small></div>`)+at(0,34,`<div class="pan arr v"><small>LOOK DOWN</small><span>▼</span></div>`)
  +gal.map((g,i)=>at(g.a,40,`<div class="pan float card ev" data-open="gal" data-i="${i}" tabindex="0" role="button" style="width:300px;animation-delay:-${i*0.9}s"><div class="img" style="height:300px">${g.pic?`<img src="${IMG}${g.pic}" alt="" style="max-width:100%;max-height:280px">`:`<div><b>${esc(g.t.split(' ')[0].toUpperCase())}</b>Poster coming soon</div>`}</div><div class="t"><div class="yr">${esc(g.y)}</div><h3 style="font-size:24px">${esc(g.t)}</h3></div></div>`)).join('')
- +(D.flyer?`<div class="fly"><div class="pl" data-open="fly" tabindex="0" role="button" aria-label="${esc(D.flyer.title)}"><div class="pw"><img class="tq" src="${IMG}${D.flyer.pic}" alt="">${D.flyer.side?`<img class="sd" src="${IMG}${D.flyer.side}" alt="">`:''}</div></div></div>`:'')
+ +(D.flyer?`<div class="fly" id="zfly"><div class="pl" data-open="fly" tabindex="0" role="button" aria-label="${esc(D.flyer.title)}"><div class="pw"><img class="tq" src="${IMG}${D.flyer.pic}" alt="">${D.flyer.side?`<img class="sd" src="${IMG}${D.flyer.side}" alt="">`:''}</div></div></div>`:'')
  +eggs.map((e,i)=>at(e.a,-34,`<div class="pan egg" data-open="egg" data-i="${i}" tabindex="0" role="button" aria-label="Hidden object">${e.ic?`<img src="${IMG}${e.ic}" alt="" style="width:74%;height:74%;object-fit:contain;pointer-events:none">`:esc(e.t)}</div>`)).join('');
 $('eggs').textContent=`0/${eggs.length} found`;
 
@@ -265,6 +264,22 @@ ${D.photo?`<img src="${IMG}${esc(D.photo)}" alt="${esc(D.name)}" style="width:10
 ${(D.read_more||[]).length?`<h3>Read more</h3>${D.read_more.map(r=>`<p><a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:#9ab6d6">${esc(r.title)} ↗</a></p>`).join('')}`:''}
 <h3>Sources</h3><p style="font-size:14px;color:var(--mute)">${(D.sources||[]).map(r=>esc(r.title)).join(' · ')}</p>`;
 
+
+/* flying plane + engine sound (culture template) */
+if(D.flyer){const fl=document.getElementById('zfly'),pw=fl.querySelector('.pw'),T0=performance.now();let ac=null,mg=null,pan=null,on=true;
+function pos(t){return{a:20+12*t-18*Math.cos(.33*t)-6*Math.cos(.9*t),e:-8+18*Math.sin(.27*t)+8*Math.sin(.71*t+1),d:640+40*Math.sin(.5*t)}}
+function step(){const t=(performance.now()-T0)/1000,p=pos(t),q=pos(t+.15),roll=Math.max(-28,Math.min(28,(q.e-p.e)*14));
+fl.style.transform=`rotateY(${-p.a}deg) rotateX(${p.e}deg) translateZ(-${p.d}px)`;pw.style.transform=`rotate(${roll}deg)`;
+if(ac){const rel=((p.a-yaw)%360+540)%360-180,near=Math.cos(Math.min(Math.abs(rel),180)*RAD/2);pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,rel/70)),ac.currentTime,.2);
+const sh=document.getElementById('sheet'),vid=sh&&!sh.hidden&&sh.querySelector('iframe');mg.gain.setTargetAtTime(on&&!vid?.012+.05*near*near:0,ac.currentTime,.25)}
+requestAnimationFrame(step)}requestAnimationFrame(step);
+function engine(){if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=0;pan=ac.createStereoPanner();
+const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;const chop=ac.createGain();chop.gain.value=.6;const lfo=ac.createOscillator();lfo.frequency.value=21;const ld=ac.createGain();ld.gain.value=.4;lfo.connect(ld).connect(chop.gain);
+[[58,'sawtooth',.5],[116,'square',.18],[29,'sine',.6]].forEach(([f,ty,g])=>{const o=ac.createOscillator();o.type=ty;o.frequency.value=f;const gg=ac.createGain();gg.gain.value=g;o.connect(gg).connect(lp);o.start()});
+const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),dd=nb.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;const ns=ac.createBufferSource();ns.buffer=nb;ns.loop=true;const nf=ac.createBiquadFilter();nf.type='bandpass';nf.frequency.value=300;const ng=ac.createGain();ng.gain.value=.35;ns.connect(nf).connect(ng).connect(lp);ns.start();
+lp.connect(chop).connect(pan).connect(mg).connect(ac.destination);lfo.start()}catch(e){ac=null}}
+['pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{engine();if(ac&&ac.state==='suspended')ac.resume()},{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(ac){document.hidden?ac.suspend():ac.resume()}})}
 const WHO=D.name;
 const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
 const found=new Set();
