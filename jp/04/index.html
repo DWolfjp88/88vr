@@ -63,8 +63,6 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-off
 <style>
 #gsky{position:absolute;left:0;top:0;transform-style:preserve-3d}
 #gsky .sk{position:absolute;left:0;top:0;width:166px;height:166px;background-size:600% 600%;transform-origin:0 0;backface-visibility:hidden}
-body.cammode #gsky{display:none}
-#skyb{position:fixed;right:12px;top:74px;z-index:4;min-height:38px;padding:6px 12px;font-size:14px;background:#000a}
 </style>
 <video id="bg" playsinline muted autoplay></video>
 <div id="stage" aria-label="Cards floating around you. Turn your phone or drag to look around.">
@@ -259,7 +257,7 @@ function center(){yaw=ty=0;a0=null;if(!gyro){pitch=tp=0}draw()}
 async function startAR(){
  $('intro').hidden=true;
  try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){await DeviceOrientationEvent.requestPermission()}addEventListener('deviceorientation',onOri)}catch(_){}
- try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});const v=$('bg');v.srcObject=s;await v.play();say('Follow the arrows · look up and down')}
+ if(D.pano){say('Move your phone to look around · look up and down')}else try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});const v=$('bg');v.srcObject=s;await v.play();say('Follow the arrows · look up and down')}
  catch(_){say('AR needs the back camera of a phone. Here: drag with your finger.')}
  center();
 }
@@ -343,6 +341,11 @@ if(D.drifters){const sh=document.getElementById('sheet');let was=sh.hidden,busy=
  new MutationObserver(()=>{const open=!sh.hidden;if(open&&was&&!busy&&!sh.querySelector('iframe')){busy=true;setTimeout(()=>{if(sh.hidden){busy=false;return}
   const y=18+Math.random()*30;const a=fly(pick('crane'),y);const b=new Promise(ok=>setTimeout(()=>{if(sh.hidden){ok();return}fly(pick('koi'),Math.min(70,y+18+Math.random()*12)).then(ok)},1800));
   Promise.all([a,b]).then(()=>busy=false)},900)}was=!open}).observe(sh,{attributes:true,attributeFilter:['hidden']})}
+
+/* 360 sky (always on when the card has a panorama) */
+if(D.pano){const sk=document.createElement('div');sk.id='gsky';const n=6,F=3000,w=F/n,hd=F/2;
+ sk.innerHTML=[['F',`translateZ(-${hd}px)`],['R',`rotateY(-90deg) translateZ(-${hd}px)`],['B',`rotateY(180deg) translateZ(-${hd}px)`],['L',`rotateY(90deg) translateZ(-${hd}px)`],['U',`rotateX(-90deg) translateZ(-${hd}px)`],['D',`rotateX(90deg) translateZ(-${hd}px)`]].map(([k,t])=>{let h='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)h+=`<div class="sk" style="background-image:url(${IMG}${D.pano}-${k}.webp);background-position:${i*100/(n-1)}% ${j*100/(n-1)}%;transform:${t} translate(${-hd+i*w-2}px,${-hd+j*w-2}px) scale(3.06)"></div>`;return h}).join('');
+ $('cam').prepend(sk)}
 const WHO=D.name;
 const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
 const found=new Set();
