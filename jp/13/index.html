@@ -271,10 +271,10 @@ const L=v=>Math.hypot(v[0],v[1],v[2]),ang=d=>((d%360)+540)%360-180,sm=(a,b,x)=>{
 const pt=(a,e,r)=>[r*Math.cos(e*RAD)*Math.sin(a*RAD),r*Math.sin(e*RAD),-r*Math.cos(e*RAD)*Math.cos(a*RAD)];
 let ac=null,mg=null,pn=null,oscs=[],VOL=[.9,.45,.18],LB=['🔊 Normal','🔉 Medium','🔈 Low'],vm=0;try{vm=+(localStorage.getItem('zvol')||0)%3}catch(e){}
 function newPass(t){const x=Math.random(),dir=Math.random()<.5?1:-1,o=R(-20,20);let A,B,dur;
- if(x<.34){const e1=R(-4,18);A=pt(anc+o-dir*58,e1,630);B=pt(anc+o+dir*58,e1+R(-10,10),630);dur=R(2,2.5)}
- else if(x<.5){A=pt(anc+o-dir*55,-2,640);B=pt(anc+o+dir*25,58,560);dur=R(2.3,2.7)}
- else if(x<.68){A=pt(anc+o,R(2,10),690);B=pt(anc+o+180+R(-25,25),R(30,45),620);dur=R(2.3,2.8)}
- else if(x<.84){A=pt(anc+o+180+R(-25,25),R(30,45),620);B=pt(anc+o,R(2,10),690);dur=R(2.6,3.1)}
+ if(x<.22){const e1=R(-4,18);A=pt(anc+o-dir*58,e1,630);B=pt(anc+o+dir*58,e1+R(-10,10),630);dur=R(2,2.5)}
+ else if(x<.34){A=pt(anc+o-dir*55,-2,640);B=pt(anc+o+dir*25,58,560);dur=R(2.3,2.7)}
+ else if(x<.62){A=pt(anc+o,R(2,10),690);B=pt(anc+o+180+R(-25,25),R(30,45),620);dur=R(2.3,2.8)}
+ else if(x<.88){A=pt(anc+o+180+R(-25,25),R(30,45),620);B=pt(anc+o,R(2,10),690);dur=R(2.6,3.1)}
  else{A=pt(anc+o-dir*45,R(0,10),680);B=pt(anc+o+dir*125,R(20,35),560);dur=R(2.3,2.8)}
  ps={A,B,t0:t,dur}}
 function step(){const t=performance.now()/1000,dt=Math.min(.05,t-lastT);lastT=t;anc+=ang(yaw-anc)*Math.min(1,dt*.5);
