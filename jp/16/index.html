@@ -182,6 +182,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outl
 .prize h2{font-size:34px!important;margin:14px 0 6px}.prize .pz2{color:#f3d27a;font-weight:600}.prize .pz3{color:#999;font-size:14px;margin-top:8px}
 .eggsign{width:460px;text-align:center;color:#fff;text-shadow:0 0 12px #000,0 0 4px #000,0 2px 2px #000;pointer-events:none}.eggsign h3{font:700 40px Oswald;letter-spacing:.06em;margin:0 0 4px}.eggsign p{margin:4px 0 0;font:600 19px/1.35 Inter}.eggsign b{color:#f3d27a}
 .fm{position:absolute;left:-100px;top:-100px;width:200px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font:700 22px Oswald;letter-spacing:.04em;text-align:center;opacity:.22;transition:opacity .6s;cursor:pointer;text-shadow:0 0 8px #000}
+.fm:not(.next){opacity:0!important;pointer-events:none}
 .fm b{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;border:3px solid #fff;background:#0009;font-size:54px}
 .fm.next{opacity:.95}.fm.next b{border-color:#f3d27a;color:#f3d27a;box-shadow:0 0 14px #f3d27a55}
 .fm.done{opacity:.1}
@@ -301,11 +302,12 @@ const tvCard=`<div class="fp tv" data-open="tv" tabindex="0" role="button" aria-
 const gateCard=`<div class="fp float card gate" data-go="gallery" tabindex="0" role="button"><div class="mini"><i></i><i></i></div><div class="t"><div class="yr">6 moments · 1868 – 1905</div><h3>Back into the house</h3><p>‹ Walk the gallery again</p></div></div>`;
 const titleCard=`<div class="fp title"><div class="big k">明治</div><h1>THE MEIJI ERA</h1><q>Knowledge shall be sought throughout the world so as to strengthen the foundations of imperial rule.</q><small>Charter Oath, article 5 · 1868</small></div>`;
 const arrow=(t,dir)=>`<div class="fp arr">${dir<0?'<span>‹</span>':''}${t}${dir>0?'<span>›</span>':''}</div>`;
-const eggAt=[[-150,-30],[-30,32],[28,-38],[80,40]];
+const eggAt=[[-57,-34],[-132,14],[50,9],[-112,3]];
+const eggSt=['width:46px;opacity:.5','width:70px;opacity:.45','width:48px;opacity:.45','width:120px;opacity:.7;filter:invert(1) sepia(.4)'];
 function patio(){return at(180,-6,titleCard)+at(0,6,`<div class="fp eggsign"><h3>Easter egg hunt</h3><p>An <b>easter egg</b> is a secret hidden in a game, film or app.</p><p><b>${eggs.length}</b> are hidden in this garden. Look up and around!</p><p>Find all ${eggs.length} to win a point.</p></div>`)
  +at(150,34,`<div class="fp fm next pfm" data-go="gallery" tabindex="0" role="button"><b>▲</b><span>Back inside</span></div>`)
  
- +eggs.map((e,i)=>at(eggAt[i][0],eggAt[i][1],`<img class="fp eggimg" src="${e.img}" alt="Hidden object" style="width:${e.w}px" data-open="egg" data-i="${i}" tabindex="0" role="button">`)).join('')}
+ +eggs.map((e,i)=>at(eggAt[i][0],eggAt[i][1],`<img class="fp eggimg" src="${e.img}" alt="Hidden object" style="${eggSt[i]}" data-open="egg" data-i="${i}" tabindex="0" role="button">`)).join('')}
 
 /* the gallery: a corridor you walk through, Street View style */
 const SEG=900,GL=SEG*(events.length+1);
@@ -323,7 +325,7 @@ function buildGallery(){
  h+=`<div class="gw" style="transform:translate3d(0,-20px,${SEG}px) scale(3);backface-visibility:visible;background:#0c0907"></div><div class="slot" style="transform:translate3d(0,-10px,${SEG-20}px) rotateY(180deg)">${bioCard}</div>`;
  h+=`<div class="slot" style="transform:translate3d(-470px,10px,${SEG-380}px) rotateY(141deg)">${tvCard}</div>`;
  h+=`<div class="slot" style="transform:translate3d(0,330px,${SEG-260}px) rotateY(180deg)"><div class="fp arr turn" data-turn="0" tabindex="0" role="button"><span>↻</span>Tap here to turn around</div></div>`;
- h+=stops.slice(1).map((st,j)=>`<div class="fm" data-k="${j+1}" tabindex="0" role="button" style="transform:translate3d(0,476px,${stops[j].z-680}px) rotateX(90deg) scale(1.8)"><b>▲</b><span data-t="${esc(st.t||'The garden')}">${esc(st.t||'The garden')}</span></div>`).join('');
+ h+=stops.slice(1).map((st,j)=>`<div class="fm" data-k="${j+1}" tabindex="0" role="button" style="transform:translate3d(0,476px,${stops[j+1].z+40}px) rotateX(90deg) scale(1.8)"><b>▲</b><span data-t="${esc(st.t||'The garden')}">${esc(st.t||'The garden')}</span></div>`).join('');
  h+=`<div class="slot" style="transform:translate3d(0,-120px,-1250px)"><div class="fp card welcome"><div class="k big">ようこそ</div><h2>WELCOME</h2><p>Mutsuhito · The Meiji Gallery</p><p style="color:#f3d27a;font-size:13px;margin-top:4px">4 easter eggs hide in the garden</p><div class="go">Tap the arrows on the floor</div></div></div>`;
  return h}
 $('gal').innerHTML=buildGallery();
