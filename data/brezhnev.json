@@ -1,0 +1,192 @@
+{
+  "id": "brezhnev",
+  "group": "cold-war-ussr",
+  "name": "LEONID BREZHNEV",
+  "native_name": "Леонид Ильич Брежнев",
+  "subtitle": "Soviet party leader, 1964–1982",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "19 Dec 1906, Kamianske, Ukraine"
+    },
+    {
+      "label": "Died",
+      "value": "10 Nov 1982, Moscow (75)"
+    },
+    {
+      "label": "Party",
+      "value": "Soviet Communist Party"
+    },
+    {
+      "label": "Party leadership",
+      "value": "1964–1982"
+    },
+    {
+      "label": "Head of state",
+      "value": "1960–1964; 1977–1982"
+    },
+    {
+      "label": "Training",
+      "value": "Metallurgical engineering"
+    }
+  ],
+  "intro": "Brezhnev combined superpower diplomacy with Soviet dominance in Eastern Europe. Détente brought major agreements, but repression, economic stagnation and Afghanistan weakened his legacy.",
+  "profile": [
+    "A technical specialist turned party official, Brezhnev rose through regional administration and wartime political service. He helped remove Khrushchev in 1964 and initially shared authority with other leaders. His administration emphasized political stability, military parity and predictable management over disruptive reforms.",
+    "Many citizens benefited from improved material security, but shortages, bureaucratic inertia and limits on dissent persisted. Abroad, the Kremlin negotiated détente with the United States while restricting reform in allied countries. The intervention in Afghanistan exposed the limits of détente and helped renew superpower hostility."
+  ],
+  "timeline": [
+    {
+      "year": "1960",
+      "text": "Became chairman of the Supreme Soviet Presidium."
+    },
+    {
+      "year": "1964",
+      "text": "Replaced Khrushchev as First Secretary."
+    },
+    {
+      "year": "1966",
+      "text": "Party leadership title changed to General Secretary."
+    },
+    {
+      "year": "1968",
+      "text": "Warsaw Pact intervention ended the Prague Spring."
+    },
+    {
+      "year": "1972",
+      "text": "SALT I and Anti-Ballistic Missile Treaty signed."
+    },
+    {
+      "year": "1975",
+      "text": "Signed Helsinki Final Act."
+    },
+    {
+      "year": "1977",
+      "text": "New Soviet constitution adopted; became head of state again."
+    },
+    {
+      "year": "1979",
+      "text": "SALT II signed; Soviet Union intervened in Afghanistan."
+    },
+    {
+      "year": "1982",
+      "text": "Died in office; Andropov succeeded him."
+    }
+  ],
+  "events": [
+    {
+      "id": "brezhnev-prague",
+      "date": "August 1968",
+      "title": "Prague Spring",
+      "hook": "Could socialism coexist with free expression?",
+      "points": [
+        "Alexander Dubček’s reform program in Czechoslovakia expanded space for political and cultural freedom.",
+        "Soviet leaders and allies feared reforms would undermine communist authority across the bloc.",
+        "Warsaw Pact intervention stopped the reform movement and restricted national autonomy.",
+        "The subsequent Brezhnev Doctrine justified intervention to defend socialist rule, limiting sovereignty within the bloc."
+      ],
+      "image_idea": "Simple Prague skyline with an open newspaper."
+    },
+    {
+      "id": "brezhnev-salt-i",
+      "date": "May 1972",
+      "title": "SALT I",
+      "hook": "Could rival superpowers agree on limits?",
+      "points": [
+        "Brezhnev and Nixon pursued strategic stability after years of escalating competition.",
+        "The agreements included the Anti-Ballistic Missile Treaty and an interim limit on certain strategic arms.",
+        "Neither agreement ended nuclear competition or eliminated existing arsenals.",
+        "SALT I established a framework for negotiated arms control during détente."
+      ],
+      "image_idea": "Public-domain Nixon and Brezhnev handshake photograph."
+    },
+    {
+      "id": "brezhnev-helsinki",
+      "date": "August 1975",
+      "title": "Helsinki Final Act",
+      "hook": "Can diplomacy strengthen human rights?",
+      "points": [
+        "Thirty-five states agreed to principles covering European security, cooperation and human rights.",
+        "Soviet leaders valued recognition of the postwar European territorial settlement.",
+        "Rights commitments gave dissidents and monitoring groups a language for challenging state repression.",
+        "Helsinki illustrates how diplomatic agreements can create political consequences beyond their immediate goals."
+      ],
+      "image_idea": "Simple Helsinki document icon with an open lock."
+    },
+    {
+      "id": "brezhnev-stagnation",
+      "date": "1970s",
+      "title": "The Era of Stagnation",
+      "hook": "When does stability become stagnation?",
+      "points": [
+        "Economic management favored centralized production targets and established institutions.",
+        "Growth slowed as productivity problems and shortages became harder to address.",
+        "Social guarantees coexisted with censorship, restricted dissent and limited consumer choice.",
+        "Weakening economic performance complicated the USSR’s capacity to sustain its global commitments."
+      ],
+      "image_idea": "Simple declining line chart beside a factory."
+    },
+    {
+      "id": "brezhnev-afghanistan",
+      "date": "December 1979",
+      "title": "Afghanistan Intervention",
+      "hook": "Why did détente unravel?",
+      "points": [
+        "Soviet leaders intervened to preserve an allied government facing internal unrest.",
+        "The decision internationalized Afghanistan’s conflict and generated strong international opposition.",
+        "Washington responded with sanctions and other measures, worsening relations with Moscow.",
+        "A prolonged war burdened the USSR and damaged its political legitimacy."
+      ],
+      "image_idea": "Simple Afghanistan map with a diplomatic document."
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Engineer first",
+      "fact": "Before his rise to the Kremlin, Brezhnev received technical training and worked in industrial administration.",
+      "icon_idea": "Gear and drafting compass"
+    }
+  ],
+  "video": {
+    "title": "\"Brezhnev's Visit\" - Signing Agreements",
+    "channel": "Richard Nixon Presidential Library",
+    "url": "https://www.youtube.com/watch?v=fBAo2Aky74Y"
+  },
+  "read_more": [
+    {
+      "title": "U.S. Office of the Historian — SALT I and II",
+      "url": "https://history.state.gov/milestones/1969-1976/salt"
+    },
+    {
+      "title": "U.S. Office of the Historian — Soviet intervention in Afghanistan",
+      "url": "https://history.state.gov/milestones/1977-1980/soviet-invasion-afghanistan"
+    }
+  ],
+  "watermark_idea": "Helsinki document",
+  "redacted": [
+    "Brezhnev privately pressured Dubček in recorded telephone conversations.",
+    "A small group secretly approved the 1979 Afghanistan intervention."
+  ],
+  "sources": [
+    {
+      "title": "Canadian Institute of Ukrainian Studies — Brezhnev",
+      "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CB%5CR%5CBrezhnevLeonid.htm"
+    },
+    {
+      "title": "Library of Congress — Soviet Union: A Country Study",
+      "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/so/sovietunioncount00zick/sovietunioncount00zick.pdf#page=144"
+    },
+    {
+      "title": "National Security Archive — Brezhnev-Dubček telephone conversation",
+      "url": "https://nsarchive.gwu.edu/sites/default/files/pages/doc_81.pdf"
+    },
+    {
+      "title": "National Security Archive — Politburo resolution on Afghanistan, 1979",
+      "url": "https://nsarchive.gwu.edu/document/18119-document-6-situation-december-12-1979"
+    },
+    {
+      "title": "U.S. Office of the Historian — Helsinki Final Act",
+      "url": "https://history.state.gov/milestones/1969-1976/helsinki"
+    }
+  ]
+}

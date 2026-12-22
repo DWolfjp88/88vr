@@ -1,0 +1,38 @@
+{
+ "cold-war": {
+  "truman": "06",
+  "eisenhower": "13",
+  "kennedy": "02",
+  "johnson": "09",
+  "nixon": "03",
+  "ford": "16",
+  "carter": "10",
+  "reagan": "01",
+  "bush": "08",
+  "stalin": "14",
+  "khrushchev": "11",
+  "brezhnev": "12",
+  "andropov": "05",
+  "chernenko": "04",
+  "gorbachev": "15",
+  "castro": "07"
+ },
+ "meiji-japan": {
+  "mutsuhito": "16",
+  "okubo": "09",
+  "ito": "15",
+  "fukuzawa": "11",
+  "yamagata": "01",
+  "taisho": "10",
+  "yoshinobu": "06",
+  "saigo": "07",
+  "kurosawa": "04",
+  "mifune": "14",
+  "kobayashi": "03",
+  "akutagawa": "05",
+  "mishima": "13",
+  "tanizaki": "02",
+  "kawabata": "12",
+  "ghibli": "08"
+ }
+}

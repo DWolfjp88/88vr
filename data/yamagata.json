@@ -1,0 +1,181 @@
+{
+ "id": "yamagata",
+ "group": "meiji-japan-history",
+ "name": "YAMAGATA ARITOMO",
+ "native_name": "山県 有朋",
+ "subtitle": "Army architect and elder statesman (1838–1922)",
+ "facts": [
+  {
+   "label": "Born",
+   "value": "14 Jun 1838, Yamaguchi"
+  },
+  {
+   "label": "Died",
+   "value": "1 Feb 1922 (83)"
+  },
+  {
+   "label": "Domain",
+   "value": "Chōshū"
+  },
+  {
+   "label": "Office",
+   "value": "Prime Minister, 1889–1891; 1898–1900"
+  },
+  {
+   "label": "Army role",
+   "value": "Chief of General Staff"
+  },
+  {
+   "label": "Political role",
+   "value": "Genrō (elder statesman)"
+  }
+ ],
+ "intro": "Yamagata helped create Japan’s conscript army and centralized political institutions. His career shows how national integration and military expansion could strengthen the state while limiting civilian accountability.",
+ "profile": [
+  "A samurai from Chōshū, Yamagata served in an irregular militia and fought in the Boshin War. He became a leading organizer of the new imperial army and supported national conscription. This reduced the former samurai’s monopoly over military service and fostered common institutions.",
+  "As Home Minister and prime minister, he promoted centralized administration and resisted movements demanding wider political rights. Military institutions were organized around a direct relationship with the emperor. Regulations in 1900 strengthened the military’s leverage over civilian cabinets by limiting eligibility for army and navy ministers.",
+  "Yamagata held senior command responsibilities during the wars against Qing China and Russia. He subsequently exercised influence as an unofficial elder statesman through political and military networks. His actions help explain why the Meiji state combined constitutional institutions with powerful unelected authorities."
+ ],
+ "timeline": [
+  {
+   "year": "1868–1869",
+   "text": "Fought in the Boshin War."
+  },
+  {
+   "year": "1873",
+   "text": "Became War Minister; promoted national conscription."
+  },
+  {
+   "year": "1878",
+   "text": "Became chief of the General Staff."
+  },
+  {
+   "year": "1883",
+   "text": "Became Home Minister."
+  },
+  {
+   "year": "1889",
+   "text": "Formed his first cabinet."
+  },
+  {
+   "year": "1894–1895",
+   "text": "Commanded Japan’s First Army against Qing China."
+  },
+  {
+   "year": "1900",
+   "text": "Active-duty military minister regulations introduced."
+  },
+  {
+   "year": "1904–1905",
+   "text": "Served as chief of General Staff during war."
+  }
+ ],
+ "events": [
+  {
+   "id": "yamagata-general-staff",
+   "date": "1878–1889",
+   "title": "Military Autonomy",
+   "hook": "Who should control a modern army?",
+   "points": [
+    "Japan established an autonomous General Staff in 1878.",
+    "Yamagata became its chief and promoted professional military organization.",
+    "The 1882 Imperial Rescript emphasized military loyalty to the emperor.",
+    "Constitutional arrangements reinforced the military’s separate relationship with imperial authority."
+   ],
+   "image_idea": "White-line organizational chart and chrysanthemum icon"
+  },
+  {
+   "id": "yamagata-active-duty",
+   "date": "1900",
+   "title": "Military Minister Regulations",
+   "hook": "Could military appointments constrain civilian governments?",
+   "points": [
+    "Imperial ordinances restricted army and navy ministerial posts to active-duty senior officers.",
+    "Military institutions gained leverage by controlling the availability of eligible ministers.",
+    "This could obstruct cabinet formation or survival when military and civilian priorities conflicted.",
+    "The arrangements weakened parliamentary control despite Japan’s constitutional institutions."
+   ],
+   "image_idea": "White-line cabinet seat and padlock icon"
+  },
+  {
+   "id": "yamagata-local-government",
+   "date": "1883–1891",
+   "title": "Centralized Local Government",
+   "hook": "Could participation coexist with strong central control?",
+   "points": [
+    "Yamagata served as Home Minister and pursued administrative centralization.",
+    "He supported local government institutions under strong national oversight.",
+    "His administration restrained movements demanding increased political rights.",
+    "The reforms improved administrative capacity while limiting independent political organization."
+   ],
+   "image_idea": "White-line municipal building and network diagram icon"
+  },
+  {
+   "id": "yamagata-conscription",
+   "date": "1873",
+   "title": "National Conscription",
+   "hook": "Why replace hereditary military service?",
+   "points": [
+    "Yamagata promoted compulsory military service as part of Meiji army-building.",
+    "Recruitment extended military obligations beyond the former samurai class.",
+    "A national army strengthened the government’s capacity to enforce its policies.",
+    "Conscription also generated resistance and connected ordinary households to the state."
+   ],
+   "image_idea": "White-line uniform button and enrollment register icon"
+  },
+  {
+   "id": "yamagata-military-expansion",
+   "date": "1894–1905",
+   "title": "Imperial Military Expansion",
+   "hook": "How did army reform enable overseas expansion?",
+   "points": [
+    "Yamagata held senior positions during Japan’s wars with China and Russia.",
+    "Japan sought strategic influence over Korea and continental East Asia.",
+    "Military successes increased the international prestige and political influence of the armed forces.",
+    "Expansion also reduced neighboring peoples’ sovereignty and imposed substantial human and economic costs."
+   ],
+   "image_idea": "White-line East Asia outline and compass icon"
+  }
+ ],
+ "easter_eggs": [
+  {
+   "title": "Garden patron",
+   "fact": "Yamagata created the Murin-an villa in Kyoto between 1894 and 1896, with a celebrated garden, a tearoom and a Western-style building.",
+   "icon_idea": "Garden stepping stones"
+  }
+ ],
+ "video": {
+  "title": "End of the Samurai - The Imperial Army - Japanese History - Extra History - Part 4",
+  "channel": "Extra History",
+  "url": "https://www.youtube.com/watch?v=_IyXdZi_6yg"
+ },
+ "read_more": [
+  {
+   "title": "National Diet Library — 1912 dispute over army expansion",
+   "url": "https://www.ndl.go.jp/modern/e/cha3/description01.html"
+  },
+  {
+   "title": "Kyoto City Tourism Association — Murin-an historical garden",
+   "url": "https://kyoto.travel/en/destinations/murinan/"
+  }
+ ],
+ "watermark_idea": "Garden stepping stones",
+ "redacted": [
+  "The 1900 ordinances gave military officers leverage over cabinet formation.",
+  "His political network linked officials and officers to unelected elder statesmen."
+ ],
+ "sources": [
+  {
+   "title": "National Diet Library — Yamagata Aritomo",
+   "url": "https://www.ndl.go.jp/portrait/e/datas/208/"
+  },
+  {
+   "title": "International Encyclopedia of the First World War — Civilian and Military Power (Japan)",
+   "url": "https://encyclopedia.1914-1918-online.net/wp-content/uploads/2023/01/ams/960023/pdf/1914-1918-Online-civilian_and_military_power_japan-2016-10-14.pdf"
+  },
+  {
+   "title": "Columbia University — Meiji Restoration and Modernization",
+   "url": "https://afe.easia.columbia.edu/special/japan_1750_meiji.htm"
+  }
+ ]
+}

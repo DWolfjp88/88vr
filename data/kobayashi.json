@@ -1,0 +1,182 @@
+{
+  "id": "kobayashi",
+  "group": "meiji-japan-culture",
+  "name": "MASAKI KOBAYASHI",
+  "native_name": "小林 正樹",
+  "subtitle": "Film director and screenwriter (1916–1996)",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "14 Feb 1916, Otaru"
+    },
+    {
+      "label": "Died",
+      "value": "4 Oct 1996 (80)"
+    },
+    {
+      "label": "Early studio",
+      "value": "Shochiku"
+    },
+    {
+      "label": "Major epic",
+      "value": "The Human Condition"
+    },
+    {
+      "label": "Recurring theme",
+      "value": "Individual conscience versus authority"
+    },
+    {
+      "label": "Key collaborator",
+      "value": "Tatsuya Nakadai"
+    }
+  ],
+  "intro": "Masaki Kobayashi used historical drama and modern social realism to question authority. His films connect Japan’s wartime experience and social hierarchy with broader problems of conformity and individual responsibility.",
+  "profile": [
+    "Kobayashi entered Shochiku as an assistant director before being conscripted during the Second World War. His experiences in the military and as a prisoner of war shaped his distrust of coercive institutions. He returned to film after the war and confronted subjects that were difficult for studios and audiences.",
+    "The Human Condition brought his antiwar perspective to a vast narrative about Japanese imperialism and moral resistance. Harakiri and Samurai Rebellion used Tokugawa-era stories to investigate the distance between official ideals and individual suffering. His historical dramas function as interpretations of power rather than straightforward records of the past.",
+    "Kobayashi also experimented with style, sound and color, most visibly in Kwaidan. He collaborated with actor Tatsuya Nakadai and composer Tōru Takemitsu. His work illustrates how postwar filmmakers challenged accepted narratives about Japan’s military and feudal traditions."
+  ],
+  "timeline": [
+    {
+      "year": "1941",
+      "text": "Joined Shochiku as an assistant director."
+    },
+    {
+      "year": "1942–1945",
+      "text": "Served in Japan’s wartime military."
+    },
+    {
+      "year": "1946",
+      "text": "Returned to Shochiku after imprisonment."
+    },
+    {
+      "year": "1957",
+      "text": "Directed Black River."
+    },
+    {
+      "year": "1959–1961",
+      "text": "Released The Human Condition trilogy."
+    },
+    {
+      "year": "1962",
+      "text": "Directed Harakiri."
+    },
+    {
+      "year": "1964",
+      "text": "Released Kwaidan in Japan."
+    },
+    {
+      "year": "1967",
+      "text": "Directed Samurai Rebellion."
+    }
+  ],
+  "events": [
+    {
+      "id": "kobayashi-samurai-rebellion",
+      "date": "1967",
+      "title": "Samurai Rebellion",
+      "hook": "When should personal conscience outweigh loyalty?",
+      "points": [
+        "A samurai household confronts demands imposed by a feudal lord.",
+        "A marriage becomes the focus of conflict between family responsibilities and political obedience.",
+        "The story challenges the idea that loyalty automatically produces moral conduct.",
+        "It uses Tokugawa hierarchy to examine human dignity under authoritarian systems."
+      ],
+      "image_idea": "White-line family crest and fractured seal icon"
+    },
+    {
+      "id": "kobayashi-harakiri",
+      "date": "1962",
+      "title": "Harakiri",
+      "hook": "Do official codes guarantee justice?",
+      "points": [
+        "A struggling masterless samurai confronts the officials of a powerful household.",
+        "His story reveals the human costs of rigid rules and institutional hypocrisy.",
+        "The film questions romantic portrayals of feudal honor.",
+        "Its early Tokugawa setting provides an allegory for authoritarian institutions in modern Japan."
+      ],
+      "image_idea": "White-line cracked clan crest icon"
+    },
+    {
+      "id": "kobayashi-black-river",
+      "date": "1957",
+      "title": "Black River",
+      "hook": "Who profits from postwar insecurity?",
+      "points": [
+        "The film explores life near an American military base in postwar Japan.",
+        "Residents experience exploitation, corruption and economic hardship.",
+        "The story questions structures of power rather than blaming poverty on individuals.",
+        "It invites discussion of unequal relationships surrounding American bases after the occupation."
+      ],
+      "image_idea": "White-line base perimeter and storefront icon"
+    },
+    {
+      "id": "kobayashi-kwaidan",
+      "date": "1964",
+      "title": "Kwaidan",
+      "hook": "What can ghost stories reveal about society?",
+      "points": [
+        "Four supernatural tales are adapted from stories collected by Lafcadio Hearn.",
+        "Highly stylized color and sound create unsettling worlds of memory and obligation.",
+        "The film explores the consequences of broken promises and neglected duties.",
+        "It preserves and reinterprets aspects of Japanese folklore through modern cinematic art."
+      ],
+      "image_idea": "White-line paper lantern and snowflake icon"
+    },
+    {
+      "id": "kobayashi-human-condition",
+      "date": "1959–1961",
+      "title": "The Human Condition",
+      "hook": "Can conscience survive an authoritarian system?",
+      "points": [
+        "Kaji struggles to maintain humane principles within institutions of imperial Japan.",
+        "His experiences reveal the exploitation of labor and the pressures of military hierarchy.",
+        "Kobayashi challenges heroic portrayals of wartime service.",
+        "The trilogy examines Japan’s occupation of Manchuria and the human costs of imperial war."
+      ],
+      "image_idea": "White-line broken chain and ledger icon"
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Cinema marathon",
+      "fact": "The Human Condition was released in three installments and lasts roughly nine and a half hours in total.",
+      "icon_idea": "Clock and film reel"
+    },
+    {
+      "title": "Painted worlds",
+      "fact": "Kwaidan is celebrated for its elaborate artificial landscapes and expressive color rather than naturalistic scenery.",
+      "icon_idea": "Painted moon"
+    }
+  ],
+  "video": {
+    "title": "KWAIDAN - Official 4K Restoration Trailer",
+    "channel": "JANUS",
+    "url": "https://www.youtube.com/watch?v=CWcyccePme4"
+  },
+  "read_more": [
+    {
+      "title": "Festival de Cannes — Masaki Kobayashi",
+      "url": "https://www.festival-cannes.com/en/p/masaki-kobayashi/"
+    }
+  ],
+  "watermark_idea": "cracked clan seal",
+  "redacted": [
+    "Kobayashi’s wartime experiences informed his later criticism of authoritarian power.",
+    "The historical settings of Harakiri and Samurai Rebellion also address contemporary power."
+  ],
+  "sources": [
+    {
+      "title": "Japan Foundation — Masaki Kobayashi, Japanese Film Database",
+      "url": "https://jfdb.jp/en/person/11958"
+    },
+    {
+      "title": "Queensland Art Gallery — Masaki Kobayashi retrospective",
+      "url": "https://www.qagoma.qld.gov.au/cinema/program/masaki-kobayashi"
+    },
+    {
+      "title": "ACMI — Masaki Kobayashi",
+      "url": "https://www.acmi.net.au/creators/30311--masaki-kobayashi/"
+    }
+  ]
+}

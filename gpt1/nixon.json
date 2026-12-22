@@ -1,0 +1,180 @@
+{
+  "id": "nixon",
+  "group": "cold-war-usa",
+  "name": "RICHARD NIXON",
+  "native_name": "",
+  "subtitle": "37th President of the United States",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "9 Jan 1913, Yorba Linda, California"
+    },
+    {
+      "label": "Died",
+      "value": "22 Apr 1994 (81)"
+    },
+    {
+      "label": "Party",
+      "value": "Republican"
+    },
+    {
+      "label": "Presidency",
+      "value": "1969–1974"
+    },
+    {
+      "label": "Previous role",
+      "value": "Vice President, 1953–1961"
+    }
+  ],
+  "intro": "Nixon changed the structure of the Cold War through détente and dialogue with China. His presidency ended in the Watergate scandal, revealing the dangers of unchecked authority.",
+  "profile": [
+    "A California lawyer, congressman, senator and vice president under Eisenhower, Nixon returned from electoral defeat to win the presidency in 1968. With Henry Kissinger, he pursued a pragmatic foreign policy, using tensions between China and the Soviet Union to expand American diplomatic leverage.",
+    "His administration negotiated arms limits and American withdrawal from Vietnam, while extending military action into Cambodia and Laos. Critics questioned the human costs and secrecy of these choices. Watergate exposed abuses of presidential power, forcing Nixon to become the first American president to resign."
+  ],
+  "timeline": [
+    {
+      "year": "1953",
+      "text": "Became Eisenhower’s vice president."
+    },
+    {
+      "year": "1959",
+      "text": "Debated Khrushchev at an American exhibition in Moscow."
+    },
+    {
+      "year": "1968",
+      "text": "Won the presidential election."
+    },
+    {
+      "year": "1969",
+      "text": "Announced troop withdrawals and Vietnamization."
+    },
+    {
+      "year": "1971",
+      "text": "Kissinger secretly visited China."
+    },
+    {
+      "year": "1972",
+      "text": "Visited Beijing and Moscow; signed SALT I agreements."
+    },
+    {
+      "year": "1973",
+      "text": "Paris Peace Accords; U.S. combat withdrawal completed."
+    },
+    {
+      "year": "1974",
+      "text": "Resigned amid the Watergate scandal."
+    }
+  ],
+  "events": [
+    {
+      "id": "vietnamization",
+      "date": "1969–1973",
+      "title": "Vietnamization",
+      "hook": "Could South Vietnam defend itself?",
+      "points": [
+        "Nixon sought to reduce American ground involvement while maintaining support for South Vietnam.",
+        "Vietnamization transferred increasing military responsibility to South Vietnamese forces.",
+        "Withdrawals coincided with continued warfare and expansion of operations into Cambodia and Laos.",
+        "The strategy reduced American deployment but did not secure South Vietnam’s long-term survival."
+      ],
+      "image_idea": "Simple icon of a map with a returning troop transport."
+    },
+    {
+      "id": "china-opening",
+      "date": "February 1972",
+      "title": "Opening To China",
+      "hook": "Why approach a communist rival?",
+      "points": [
+        "Nixon exploited the widening Sino-Soviet split to improve Washington’s strategic position.",
+        "Kissinger’s secret 1971 diplomacy prepared Nixon’s visit to Beijing.",
+        "The Shanghai Communiqué acknowledged differences, including Taiwan, while establishing common interests.",
+        "The opening reduced international isolation and reshaped triangular diplomacy; full diplomatic recognition came under Carter."
+      ],
+      "image_idea": "Public-domain photograph of Nixon meeting Mao Zedong."
+    },
+    {
+      "id": "salt-i",
+      "date": "May 1972",
+      "title": "SALT I Agreements",
+      "hook": "Could arms limits coexist with rivalry?",
+      "points": [
+        "Nixon and Brezhnev negotiated during a period of improving superpower relations.",
+        "The ABM Treaty limited anti-ballistic missile systems; an interim agreement constrained certain strategic launchers.",
+        "The agreements established mutual limits without ending the wider nuclear competition.",
+        "Détente demonstrated the possibility of diplomacy between ideological rivals with shared security interests."
+      ],
+      "image_idea": "Public-domain image of Nixon and Brezhnev at the Moscow signing."
+    },
+    {
+      "id": "paris-accords",
+      "date": "January 1973",
+      "title": "Paris Peace Accords",
+      "hook": "Did American withdrawal mean peace?",
+      "points": [
+        "The United States, North Vietnam, South Vietnam and the Provisional Revolutionary Government signed agreements.",
+        "They provided for American military withdrawal, prisoner exchanges and a ceasefire.",
+        "Fighting continued between Vietnamese forces despite the agreement.",
+        "Washington ended its direct combat commitment, but South Vietnam fell in 1975."
+      ],
+      "image_idea": "Simple signed-document icon with a Vietnam map."
+    },
+    {
+      "id": "watergate",
+      "date": "1972–1974",
+      "title": "Watergate Scandal",
+      "hook": "Who checks presidential power?",
+      "points": [
+        "A burglary connected to Nixon’s reelection campaign led investigators toward a wider cover-up.",
+        "Congress, journalists, courts and prosecutors uncovered evidence of executive abuses.",
+        "The Supreme Court ordered the release of subpoenaed White House recordings.",
+        "Facing likely impeachment, Nixon resigned in August 1974; the scandal accelerated demands for oversight."
+      ],
+      "image_idea": "Public-domain photograph of Nixon departing the White House."
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Kitchen debate",
+      "fact": "As vice president, Nixon debated Khrushchev in a model American kitchen in Moscow in 1959, turning consumer appliances into symbols of ideological competition.",
+      "icon_idea": "Kitchen refrigerator"
+    }
+  ],
+  "video": {
+    "title": "Richard Nixon | 60-Second Presidents | PBS",
+    "channel": "PBS Presidents",
+    "url": "https://www.youtube.com/watch?v=jOdg3fo_Yo8"
+  },
+  "read_more": [
+    {
+      "title": "Office of the Historian — Rapprochement with China",
+      "url": "https://history.state.gov/milestones/1969-1976/rapprochement-china"
+    }
+  ],
+  "watermark_idea": "Reel-to-reel tape recorder",
+  "redacted": [
+    "Kissinger travelled secretly to Beijing in 1971.",
+    "Nixon secretly authorized bombing in Cambodia."
+  ],
+  "sources": [
+    {
+      "title": "Miller Center — Richard Nixon",
+      "url": "https://millercenter.org/president/nixon"
+    },
+    {
+      "title": "Miller Center — Life Before the Presidency",
+      "url": "https://millercenter.org/president/nixon/life-before-the-presidency"
+    },
+    {
+      "title": "Miller Center — Foreign Affairs",
+      "url": "https://millercenter.org/president/nixon/foreign-affairs"
+    },
+    {
+      "title": "Miller Center — Key Events",
+      "url": "https://millercenter.org/president/nixon/key-events"
+    },
+    {
+      "title": "National Security Archive — Henry Kissinger’s Documented Legacy",
+      "url": "https://nsarchive.gwu.edu/briefing-book/cold-war-henry-kissinger/2023-05-25/henry-kissingers-documented-legacy"
+    }
+  ]
+}

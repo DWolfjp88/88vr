@@ -1,0 +1,184 @@
+{
+  "id": "carter",
+  "group": "cold-war-usa",
+  "name": "JIMMY CARTER",
+  "native_name": "",
+  "subtitle": "39th President of the United States",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "1 Oct 1924, Plains, Georgia"
+    },
+    {
+      "label": "Died",
+      "value": "29 Dec 2024 (100)"
+    },
+    {
+      "label": "Party",
+      "value": "Democratic"
+    },
+    {
+      "label": "Presidency",
+      "value": "1977–1981"
+    },
+    {
+      "label": "Previous role",
+      "value": "Governor of Georgia"
+    }
+  ],
+  "intro": "Carter linked American foreign policy to human rights and international negotiation. His presidency also saw the collapse of détente, the Iranian hostage crisis and renewed Cold War confrontation.",
+  "profile": [
+    "A Georgia farmer, naval officer and governor, Carter won the presidency after Watergate. He promised a more ethical and transparent approach to foreign affairs. His administration championed arms control, negotiated the Panama Canal treaties and attempted to advance human rights across ideological blocs.",
+    "The Camp David Accords and recognition of the People’s Republic of China were major diplomatic achievements. Yet strategic priorities sometimes conflicted with human rights commitments. The Iranian Revolution and Soviet intervention in Afghanistan forced a tougher policy. After office, Carter pursued humanitarian work and won the 2002 Nobel Peace Prize."
+  ],
+  "timeline": [
+    {
+      "year": "1971",
+      "text": "Became governor of Georgia."
+    },
+    {
+      "year": "1977",
+      "text": "Took office; Panama Canal treaties signed."
+    },
+    {
+      "year": "1978",
+      "text": "Brokered Camp David Accords."
+    },
+    {
+      "year": "1979",
+      "text": "Recognized the People’s Republic of China; signed SALT II."
+    },
+    {
+      "year": "1979",
+      "text": "Iranian hostage crisis began; Soviet forces entered Afghanistan."
+    },
+    {
+      "year": "1980",
+      "text": "Announced Carter Doctrine; U.S. boycotted Moscow Olympics."
+    },
+    {
+      "year": "1981",
+      "text": "Left office; American hostages in Iran were released."
+    },
+    {
+      "year": "2002",
+      "text": "Received the Nobel Peace Prize."
+    }
+  ],
+  "events": [
+    {
+      "id": "human-rights-policy",
+      "date": "1977–1981",
+      "title": "Human Rights Policy",
+      "hook": "Can morality guide foreign policy?",
+      "points": [
+        "Carter made human rights a prominent principle of American diplomacy.",
+        "His administration criticized abuses and applied diplomatic pressure in several countries.",
+        "Strategic relationships, including ties with Iran before its revolution, complicated consistent implementation.",
+        "The policy widened attention to individual rights but exposed the tension between ethical commitments and security interests."
+      ],
+      "image_idea": "Simple icon of a human rights declaration."
+    },
+    {
+      "id": "camp-david",
+      "date": "September 1978",
+      "title": "Camp David Accords",
+      "hook": "Could negotiation end decades of hostility?",
+      "points": [
+        "Carter brought Egyptian President Anwar Sadat and Israeli Prime Minister Menachem Begin together.",
+        "The negotiations produced frameworks for Egyptian-Israeli peace and broader regional discussion.",
+        "Egypt and Israel signed a peace treaty in March 1979.",
+        "The breakthrough strengthened American diplomatic influence, but did not resolve Palestinian self-determination or the wider regional conflict."
+      ],
+      "image_idea": "Public-domain photograph of the three leaders at Camp David."
+    },
+    {
+      "id": "china-recognition",
+      "date": "January 1979",
+      "title": "China Diplomatic Recognition",
+      "hook": "What changed after Nixon’s opening?",
+      "points": [
+        "Carter built on Nixon’s rapprochement with China.",
+        "Washington formally established diplomatic relations with the People’s Republic of China and ended official recognition of Taipei.",
+        "The United States maintained unofficial ties with Taiwan; Congress later passed the Taiwan Relations Act.",
+        "Normalization transformed strategic diplomacy in Asia while leaving the Taiwan question unresolved."
+      ],
+      "image_idea": "Public-domain photograph of Carter meeting Deng Xiaoping."
+    },
+    {
+      "id": "salt-ii",
+      "date": "June 1979",
+      "title": "SALT II",
+      "hook": "Why did an agreement stall?",
+      "points": [
+        "Carter and Brezhnev signed SALT II in Vienna to restrain strategic nuclear forces.",
+        "The agreement built upon negotiations begun under Nixon and Ford.",
+        "After the Soviet intervention in Afghanistan, Carter asked the Senate to postpone consideration.",
+        "The treaty never received Senate consent to ratification, revealing how regional conflict could undermine arms control."
+      ],
+      "image_idea": "Public-domain photograph of Carter and Brezhnev signing SALT II."
+    },
+    {
+      "id": "soviet-afghanistan",
+      "date": "December 1979–1980",
+      "title": "Afghanistan And Détente",
+      "hook": "How did a regional war revive rivalry?",
+      "points": [
+        "The Soviet Union intervened militarily in Afghanistan, installing a new leadership.",
+        "Carter condemned the intervention, imposed economic measures and supported a boycott of the Moscow Olympics.",
+        "Washington expanded covert support for Afghan resistance, working through regional partners.",
+        "The crisis accelerated renewed Cold War confrontation; Afghan political struggles cannot be reduced to superpower rivalry alone."
+      ],
+      "image_idea": "Simple map of Afghanistan and neighboring countries."
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Nuclear navy",
+      "fact": "Before managing his family’s peanut business, Carter served in submarines and worked under Admiral Hyman Rickover on the Navy’s nuclear propulsion program.",
+      "icon_idea": "Submarine silhouette"
+    }
+  ],
+  "video": {
+    "title": "Jimmy Carter | 60-Second Presidents | PBS",
+    "channel": "PBS Presidents",
+    "url": "https://www.youtube.com/watch?v=TmSO9pMWQjA"
+  },
+  "read_more": [
+    {
+      "title": "Office of the Historian — FRUS Afghanistan volume introduction",
+      "url": "https://history.state.gov/historicaldocuments/frus1977-80v12/preface"
+    },
+    {
+      "title": "Norwegian Nobel Committee — Jimmy Carter, Peace Prize 2002",
+      "url": "https://www.nobelpeaceprize.org/laureates/2002"
+    }
+  ],
+  "watermark_idea": "Olive branch and treaty",
+  "redacted": [
+    "Carter approved covert nonmilitary assistance to Afghan insurgents in 1979.",
+    "Carter authorized a secret operation to rescue American hostages in Iran."
+  ],
+  "sources": [
+    {
+      "title": "Miller Center — Jimmy Carter",
+      "url": "https://millercenter.org/president/carter"
+    },
+    {
+      "title": "Miller Center — Life Before the Presidency",
+      "url": "https://millercenter.org/president/carter/life-before-the-presidency"
+    },
+    {
+      "title": "Miller Center — Foreign Affairs",
+      "url": "https://millercenter.org/president/carter/foreign-affairs"
+    },
+    {
+      "title": "Miller Center — Key Events",
+      "url": "https://millercenter.org/president/carter/key-events"
+    },
+    {
+      "title": "Office of the Historian — FRUS, Afghanistan, Document 76",
+      "url": "https://history.state.gov/historicaldocuments/frus1977-80v12/d76"
+    }
+  ]
+}

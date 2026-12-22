@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>88 VR · Akutagawa</title>
+<meta name="claude:search" content="An augmented-reality style culture card about the Japanese writer Ryunosuke Akutagawa: the phone camera shows the real world and black Japanese-style cards float around you. A biography card with vertical kanji and a red seal, cards for his stories (Rashomon, The Nose, The Spider's Thread, In a Grove, Kappa), the Akutagawa Prize, a floating TV and hidden easter eggs above.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a24a;--red:#c8102e;--ink:#f4f1ea;--mute:#a8a39a;--card:#0b0b0b;--line:#2a2a2a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+.k{font-family:"Shippori Mincho",serif}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.02em;margin:0;line-height:1.05}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:#111;border:1px solid #444;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:radial-gradient(ellipse at 50% 30%,#2a1e14,#070504 75%)}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#cam{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.slot{position:absolute;left:0;top:0;transform-style:preserve-3d;backface-visibility:hidden}
+.pan{position:absolute;left:0;top:0;transform:translate(-50%,-50%);backface-visibility:hidden}
+.float{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px #000c;cursor:pointer;position:relative}
+.seal{display:grid;place-items:center;width:70px;height:70px;background:var(--red);color:#fff;border-radius:8px;font:800 30px/1 "Shippori Mincho",serif;rotate:-6deg}
+</style>
+<video id="bg" playsinline muted autoplay></video>
+<div id="stage" aria-label="Cards floating around you. Turn your phone or drag to look around.">
+ <div id="cam"></div>
+</div>
+
+<style>
+.dos{width:560px;padding:36px 40px 32px;overflow:hidden}
+.dos .vk{position:absolute;right:30px;top:34px;writing-mode:vertical-rl;font-size:40px;font-weight:800;letter-spacing:.1em}
+.dos .seal{position:absolute;right:28px;bottom:28px}
+.dos h2{font-size:46px;max-width:420px}
+.sub{color:var(--gold);font:600 17px Inter;margin:8px 0 20px;max-width:400px}
+.facts{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:16px;max-width:400px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0}
+.dos .note{margin-top:18px;color:#d9d4ca;max-width:400px}
+.hint{margin-top:16px;font-size:14px;color:var(--gold)}
+.ev{width:420px;overflow:hidden}
+.ev .img{height:190px;display:grid;place-items:center;background:linear-gradient(160deg,#1b1512,#0b0b0b);border-bottom:1px solid var(--line);color:var(--mute);text-align:center;padding:16px;font-size:14px}
+.ev .img b{display:block;font:800 60px "Shippori Mincho",serif;color:var(--gold);opacity:.85}
+.ev .t{padding:18px 22px 22px}
+.ev .yr{color:var(--red);font:700 17px Oswald;letter-spacing:.05em}
+.ev h3{font-size:30px;margin-top:4px}
+.ev .hook{color:#cfc9bd;margin-top:8px;font-size:16px}
+.tv{width:600px;cursor:pointer}
+.tvf{position:relative}.tvf>img{display:block;width:100%;position:relative;pointer-events:none}
+.tvf .scr{position:absolute;left:23.5%;top:39%;width:44.5%;height:44%;aspect-ratio:auto;border-radius:16px}
+.ant{display:block;margin:0 auto -4px;width:180px;height:80px}
+.box{background:linear-gradient(#1c1c1c,#0a0a0a);border:1px solid #333;border-radius:30px;padding:22px 104px 22px 22px;position:relative;box-shadow:0 40px 80px #000c}
+.scr{aspect-ratio:4/3;border-radius:24px/20px;background:radial-gradient(ellipse at 50% 40%,#2b1d14,#050505 80%);overflow:hidden;display:grid;place-items:center;text-align:center;box-shadow:inset 0 0 50px #000;padding:20px}
+.knobs{position:absolute;right:26px;top:36px;display:grid;gap:18px}
+.knobs span{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555,#111);border:2px solid #000}
+.tvcap{text-align:center;margin-top:14px;font-size:15px;color:#d9d4ca}
+.egg{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;border:2px solid #c9a24a66;background:#000b;font:800 46px "Shippori Mincho",serif;color:var(--gold);cursor:pointer;opacity:.8;transition:scale .3s,opacity .3s}
+.egg:hover,.egg.got{opacity:1;scale:1.1;border-color:var(--gold)}
+.arr{display:flex;align-items:center;gap:6px;font:700 64px/1 Oswald;color:#fff;text-shadow:0 0 18px #000,0 0 4px #000;pointer-events:none}
+.arr span{animation:sweep 1.6s infinite;opacity:.2}.arr span:nth-child(2){animation-delay:.2s}.arr span:nth-child(3){animation-delay:.4s}
+.arr small{white-space:nowrap;font:600 18px Inter;letter-spacing:.04em;margin-left:10px}
+.arr.v{flex-direction:column;gap:0}.arr.v small{margin:6px 0 0}
+@keyframes sweep{0%,100%{opacity:.2}40%{opacity:1}}
+.slot .card,.slot .tv{transition:scale .4s,filter .4s;filter:brightness(.8)}
+.slot .focus{scale:1.07;filter:brightness(1.05)}
+.egg{width:170px;height:170px;box-shadow:0 0 0 0 #fff8;animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #ffffff99}70%{box-shadow:0 0 0 34px #fff0}100%{box-shadow:0 0 0 0 #fff0}}
+#eggptr{position:fixed;left:50%;bottom:86px;translate:-50% 0;z-index:2;display:flex;align-items:center;gap:10px;background:#000c;border:1px solid #555;border-radius:999px;padding:8px 16px;font:600 14px Inter;color:#fff;pointer-events:none}
+#eggptr[hidden]{display:none}
+#eggptr b{display:inline-block;font-size:22px;line-height:1}
+.prize{margin-top:26px;border:2px solid var(--gold,#c9a24a);border-radius:16px;padding:22px;text-align:center;background:#0b0b0b}
+.prize .pz1{display:inline-block;background:#c8102e;color:#fff;font:700 18px Oswald;letter-spacing:.08em;padding:6px 14px;border-radius:6px;rotate:-3deg}
+.prize h2{font-size:34px!important;margin:14px 0 6px}.prize .pz2{color:#f3d27a;font-weight:600}.prize .pz3{color:#999;font-size:14px;margin-top:8px}
+.eggsign{width:430px;padding:20px 24px;text-align:left}.eggsign h3{font-size:26px;margin:0 0 6px}.eggsign p{margin:6px 0 0;color:#ddd;font-size:16px}.eggsign b{color:#f3d27a}
+</style>
+
+<style>
+#hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(#000c,#0000);pointer-events:none;z-index:2}
+#hud>*{pointer-events:auto}
+#hud .brand{font:700 17px Oswald;letter-spacing:.06em;margin-right:auto}
+#hud .brand span{color:var(--gold)}
+#eggs{font-size:14px;color:var(--gold);white-space:nowrap}
+#tip{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:#000c;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:14px;color:#ddd;pointer-events:none;transition:opacity .6s;text-align:center;max-width:92vw;z-index:2}
+#intro{position:fixed;inset:0;z-index:6;display:grid;place-items:center;background:#000e;text-align:center;padding:24px}
+#intro[hidden]{display:none}
+#intro .seal{margin:0 auto 18px}
+#intro h1{font-size:42px}
+#intro p{color:#d9d4ca;max-width:420px;margin:12px auto 22px}
+#intro button{background:var(--red);border-color:var(--red);font-size:17px;padding:12px 26px}
+#intro .alt{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline}
+</style>
+<div id="hud">
+ <button id="back" type="button">← Back</button>
+ <div class="brand">88 <span>VIRTUAL REALITY</span></div>
+ <span id="eggs">0/3 found</span>
+ <button id="ctr" type="button" aria-label="Center the view">Center</button>
+</div>
+<div id="eggptr" hidden><b>➜</b>Easter egg this way</div>
+<div id="tip">Follow the arrows · look up and down</div>
+<div id="intro">
+ <div>
+  <div class="seal k">龍</div>
+  <h1>RYŪNOSUKE AKUTAGAWA</h1>
+  <p>Point your phone around you. His stories are floating in the room where you are standing.</p>
+  <p style="font-size:15px;color:#f3d27a;margin-top:-8px">Find the 3 hidden easter eggs (little secrets hidden around you) to win a point!</p>
+  <button id="go" type="button">Open the stories</button>
+  <button id="nocam" class="alt" type="button">No camera: use my finger</button>
+ </div>
+</div>
+
+<style>
+#sheet{position:fixed;inset:0;background:#000;display:flex;flex-direction:column;z-index:5}
+#sheet[hidden]{display:none}
+#sheet header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #222}
+#sheet header .sp{margin-right:auto;color:var(--mute);font-size:14px}
+#doc{flex:1;overflow:auto;touch-action:pan-x pan-y}
+#docin{max-width:720px;margin:0 auto;padding:28px 22px 60px;position:relative}
+#docin h2{font-size:42px;max-width:560px}
+#docin h3{font-size:22px;color:var(--gold);margin:28px 0 10px}
+#docin p,#docin li{color:#ddd8cf}
+#docin ol{list-style:none;padding:0;margin:0}
+#docin ol li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid #1f1f1f}
+#docin ol li b{color:var(--red);font:700 16px Oswald}
+#docin .seal{position:absolute;right:22px;top:28px}
+#docin .ph{height:220px;border:1px dashed #444;border-radius:12px;display:grid;place-items:center;color:var(--mute);margin:16px 0;text-align:center;padding:12px}
+</style>
+<div id="sheet" hidden role="dialog" aria-modal="true">
+ <header>
+  <button id="close" type="button">← Back</button>
+  <span class="sp">Pinch to zoom</span>
+  <button id="zo" type="button" aria-label="Zoom out">−</button>
+  <button id="zi" type="button" aria-label="Zoom in">+</button>
+ </header>
+ <div id="doc"><div id="docin"></div></div>
+</div>
+
+<script>
+{
+const RAD=Math.PI/180,D=800,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const events=[
+ {a:60,e:-10,y:'1915',k:'羅生門',t:'Rashōmon',read:'https://www.gutenberg.org/ebooks/78105',hook:'Is it wrong to do evil just to survive?',img:'Image: a ruined city gate in the rain',pts:[
+  'Kyoto, long ago, in a time of famine. A servant who has just lost his job shelters under the ruined Rashōmon gate.',
+  'Upstairs he finds an old woman pulling hair from the dead to make wigs and sell them.',
+  'She says she does it only to survive. The servant uses her own reasoning against her.',
+  'Published while Akutagawa was still a university student.']},
+ {a:120,e:10,y:'1916',k:'鼻',t:'The Nose',read:'https://www.gutenberg.org/ebooks/78105',hook:'Why do we laugh at other people\'s luck?',img:'Image: a Buddhist monk with a very long nose',pts:[
+  'A Buddhist monk is secretly ashamed of his enormous nose, which hangs down past his chin.',
+  'When he finally manages to shorten it, people laugh at him even more.',
+  'A funny story about vanity and how people enjoy others\' misfortune.',
+  'The great novelist Natsume Sōseki praised it, and Akutagawa became famous.']},
+ {a:-60,e:10,y:'1918',k:'蜘蛛の糸',t:'The Spider\'s Thread',read:'https://www.gutenberg.org/ebooks/78105',hook:'One good deed, one last chance.',img:'Image: a silver spider thread above a lotus pond',pts:[
+  'The Buddha looks down into Hell and sees Kandata, a robber who once spared the life of a spider.',
+  'As a reward, he lowers a single spider thread for Kandata to climb.',
+  'Other sinners climb up behind him. Kandata shouts that the thread is his alone, and it snaps.',
+  'Written for a children\'s magazine, it is still read in Japanese schools.']},
+ {a:-120,e:-10,y:'1922',k:'藪の中',t:'In a Grove',hook:'Seven witnesses. Seven truths.',img:'Image: a dark bamboo grove',pts:[
+  'A samurai is found dead in a bamboo grove.',
+  'Witnesses tell what happened: a woodcutter, a bandit, the samurai\'s wife, and even the dead man, speaking through a medium.',
+  'Every version is different. Akutagawa never tells us which is true.',
+  'Kurosawa used it as the story of his film Rashomon (1950). Today we speak of the "Rashomon effect".']},
+ {a:180,e:52,y:'1927',k:'河童',t:'Kappa',hook:'A world turned upside down.',img:'Image: a kappa, the Japanese water creature',pts:[
+  'A man falls into the land of the kappa, mischievous water creatures from Japanese folklore.',
+  'Their society is a mirror of Japan, turned upside down: a sharp satire.',
+  'Akutagawa loved drawing kappa himself.',
+  'The anniversary of his death is still remembered in Japan as "Kappa-ki", the Kappa Day.']},
+ {a:0,e:55,y:'Since 1935',k:'芥川賞',t:'The Akutagawa Prize',hook:'Japan\'s most famous prize for new writers.',img:'Image: the Akutagawa Prize ceremony',pts:[
+  'Created in 1935 by his close friend, the writer Kikuchi Kan.',
+  'It is given twice a year to new and rising writers.',
+  'Winning it can change a young writer\'s life overnight.',
+  'Every year, Japan waits for the winner\'s name on the news.']}
+];
+const eggs=[
+ {a:30,k:'門',f:'The gate: Kurosawa\'s film Rashomon (1950) took its setting from "Rashōmon" and its story from "In a Grove". Look for Kurosawa\'s card!'},
+ {a:150,k:'谷',f:'The great argument: Akutagawa had a famous public debate with Jun\'ichirō Tanizaki. Which matters more in a story: its structure or its beauty? Find Tanizaki\'s card!'},
+ {a:-90,k:'百',f:'A short life, many stories: Akutagawa wrote about 150 short stories before he died at only 35.'}
+];
+
+const at=(a,x,html)=>`<div class="slot" data-a="${a}" data-e="${x}" style="transform:rotateY(${-a}deg) rotateX(${x}deg) translateZ(-${D}px)">${html}</div>`;
+const dossier=`<div class="pan float card dos" data-open="bio" tabindex="0" role="button" aria-label="Open the biography">
+ <div class="vk k">芥川龍之介</div>
+ <h2>RYŪNOSUKE AKUTAGAWA</h2><div class="sub">Writer · "Father of the Japanese short story"</div>
+ <dl class="facts"><dt>Born</dt><dd>1 Mar 1892, Tokyo</dd><dt>Died</dt><dd>24 Jul 1927, Tokyo (35)</dd><dt>Studied</dt><dd>English literature, Tokyo Imperial University</dd><dt>Wrote</dt><dd>About 150 short stories</dd><dt>Style</dt><dd>Modernism</dd></dl>
+ <p class="note">Two of his stories became Kurosawa\'s film Rashomon (1950).</p>
+ <div class="hint">Tap to read the full file · pinch to zoom</div>
+ <div class="seal k">龍</div></div>`;
+const tv=`<div class="pan float tv"><div class="tvf"><div class="scr"><div><div class="k" style="font-size:64px;color:var(--gold)">映</div><h3 style="font-size:26px;margin-top:8px">Mini documentary</h3><div style="color:var(--mute);font-size:15px;margin-top:6px">Coming soon</div></div></div><img src="img/tv.webp" alt=""></div>
+ <div class="tvcap">88 VR original</div></div>`;
+
+$('cam').innerHTML=at(0,0,dossier)
+ +events.map((e,i)=>at(e.a,e.e||0,`<div class="pan float card ev" data-open="ev" data-i="${i}" tabindex="0" role="button" style="animation-delay:-${i*1.3}s"><div class="img"><div><b>${e.k}</b>${esc(e.img)}</div></div><div class="t"><div class="yr">${esc(e.y)}</div><h3>${esc(e.t)}</h3><div class="hook">${esc(e.hook)}</div></div></div>`)).join('')
+ +at(180,-18,tv)
+ +[30,90,150,-150,-90,-30].map(a=>at(a,0,`<div class="pan arr"><span>›</span><span>›</span><span>›</span></div>`)).join('')+at(0,-24,`<div class="pan arr v"><span>▲</span><small>LOOK UP</small></div>`)+at(0,26,`<div class="pan arr v"><small>LOOK DOWN</small><span>▼</span></div>`)
+ +eggs.map((e,i)=>at(e.a,-34,`<div class="pan egg k" data-open="egg" data-i="${i}" tabindex="0" role="button" aria-label="Hidden object">${e.k}</div>`)).join('');
+/* camera */
+let yaw=0,pitch=0,P=650;
+const cam=$('cam'),stage=$('stage');
+function fit(){P=Math.min((innerWidth/2)/Math.tan(26*RAD),(innerHeight/2)/Math.tan(30*RAD));stage.style.perspective=P+'px';draw()}
+function draw(){pitch=Math.max(-85,Math.min(85,pitch));cam.style.transform=`translateZ(${P}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;scan()}
+let slots=null,t0=Date.now(),lastScan=0;
+function scan(){const now=Date.now();if(now-lastScan<120)return;lastScan=now;
+ slots=slots||[...document.querySelectorAll('.slot')].map(el=>({el,a:+el.dataset.a,e:+el.dataset.e,c:el.querySelector('.card,.tv'),g:el.querySelector('.egg')}));
+ const off=o=>Math.hypot(((o.a-yaw)%360+540)%360-180,-o.e-pitch);
+ let best=null,bd=99;for(const o of slots){if(!o.c)continue;const d=off(o);o.c.classList.remove('focus');if(d<bd){bd=d;best=o}}
+ if(best&&bd<16)best.c.classList.add('focus');
+ const ptr=document.getElementById('eggptr');if(!ptr)return;
+ let eb=null,ed=999;for(const o of slots){if(!o.g||o.g.classList.contains('got'))continue;const d=off(o);if(d<ed){ed=d;eb=o}}
+ if(!eb||ed<22||now-t0<15000){ptr.hidden=true;return}
+ const dx=((eb.a-yaw)%360+540)%360-180,dy=-eb.e-pitch;ptr.hidden=false;ptr.querySelector('b').style.rotate=Math.atan2(-dy,dx)+'rad'}
+addEventListener('resize',fit);fit();
+
+let down=null,moved=0;
+stage.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};moved=0});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved+=Math.abs(dx)+Math.abs(dy);down={x:e.clientX,y:e.clientY};yaw+=dx*.3;pitch+=dy*.3;pitch=Math.max(-85,Math.min(85,pitch));ty=yaw;tp=pitch;a0=null;draw();hideTip()});
+addEventListener('pointerup',()=>{down=null});
+const tip=$('tip');let tipT;function hideTip(){clearTimeout(tipT);tipT=setTimeout(()=>tip.style.opacity=0,1800)}
+function say(t){tip.textContent=t;tip.style.opacity=1;hideTip()}
+
+/* AR: rear camera + phone motion (live site, https) */
+let a0=null,ty=0,tp=0,gyro=false;
+const wrap=x=>((x%360)+540)%360-180;
+/* camera direction from the full phone rotation (stable when the phone is held upright) */
+function look(e){const a=e.alpha*RAD,b=e.beta*RAD,g=(e.gamma||0)*RAD,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cg=Math.cos(g),sg=Math.sin(g);
+ const vx=-(ca*sg+cg*sa*sb),vy=-(sa*sg-ca*cg*sb),vz=-(cb*cg);
+ return [Math.atan2(vx,vy)/RAD,Math.asin(Math.max(-1,Math.min(1,vz)))/RAD]}
+function onOri(e){if(e.alpha==null||e.beta==null||down||(()=>false)())return;const [h,el]=look(e);if(a0===null)a0=h-ty;
+ const ny=wrap(h-a0);if(Math.abs(wrap(ny-ty))>.3)ty=ny;if(Math.abs(el-tp)>.3)tp=el;
+ if(!gyro){gyro=true;requestAnimationFrame(loop)}}
+function loop(){yaw+=wrap(ty-yaw)*.12;pitch+=(tp-pitch)*.12;draw();if(gyro)requestAnimationFrame(loop)}
+function center(){yaw=ty=0;a0=null;if(!gyro){pitch=tp=0}draw()}
+async function startAR(){
+ $('intro').hidden=true;
+ try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){await DeviceOrientationEvent.requestPermission()}addEventListener('deviceorientation',onOri)}catch(_){}
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});const v=$('bg');v.srcObject=s;await v.play();say('Follow the arrows · look up and down')}
+ catch(_){say('AR needs the back camera of a phone. Here: drag with your finger.')}
+ center();
+}
+$('go').onclick=startAR;$('ctr').onclick=center;
+$('nocam').onclick=()=>{$('intro').hidden=true;say('Drag to look around · look up for hidden things')};
+
+/* reader + zoom */
+const sheet=$('sheet'),docin=$('docin'),doc=$('doc');let z=1;
+function setZ(v){z=Math.max(1,Math.min(3,v));docin.style.zoom=z}
+$('zi').onclick=()=>setZ(z+.25);$('zo').onclick=()=>setZ(z-.25);
+const pts=new Map();let d0=0,z0=1;
+doc.addEventListener('pointerdown',e=>{pts.set(e.pointerId,e);if(pts.size===2){const[a,b]=[...pts.values()];d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);z0=z}});
+doc.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,e);if(pts.size===2&&d0){const[a,b]=[...pts.values()];setZ(z0*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/d0)}});
+['pointerup','pointercancel','pointerleave'].forEach(t=>doc.addEventListener(t,e=>{pts.delete(e.pointerId);if(pts.size<2)d0=0}));
+function open(html){docin.innerHTML=html;setZ(1);sheet.hidden=false;doc.scrollTop=0;$('close').focus()}
+$('close').onclick=()=>{sheet.hidden=true;docin.innerHTML=''};
+$('back').onclick=()=>{if(!sheet.hidden){sheet.hidden=true;return}if(history.length>1)history.back()};
+addEventListener('keydown',e=>{if(e.key==='Escape')sheet.hidden=true;if(!sheet.hidden)return;const m={ArrowLeft:[10,0],ArrowRight:[-10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];if(m){yaw+=m[0];pitch+=m[1];draw()}if(e.key==='Enter'&&e.target.dataset&&(e.target.dataset.open||false)){moved=0;e.target.click()}});
+
+const bio=`<div class="seal k">龍</div><h2>RYŪNOSUKE AKUTAGAWA</h2><p style="color:var(--gold);font-weight:600;margin-top:4px">芥川龍之介 · "Father of the Japanese short story"</p>
+<div class="ph">Portrait: your image here</div>
+<h3>File</h3><dl class="facts" style="max-width:none"><dt>Born</dt><dd>1 March 1892, Kyōbashi, Tokyo</dd><dt>Died</dt><dd>24 July 1927, Tokyo, aged 35</dd><dt>Studied</dt><dd>English literature, Tokyo Imperial University</dd><dt>Mentor</dt><dd>Natsume Sōseki</dd><dt>Wrote</dt><dd>About 150 short stories</dd><dt>Style</dt><dd>Modernism</dd></dl>
+<h3>Profile</h3><p>Akutagawa took old tales from Japan\'s past, especially the Heian and Edo periods, and retold them with a modern, psychological eye. His favourite themes were human selfishness, the weakness of the truth and the value of art.</p><p>He was famous before he was 25 and became one of the first modern Japanese writers read around the world. He died in 1927, at only 35.</p>
+<h3>Timeline</h3><ol>${[
+['1892','Born in Tokyo'],['1913','Enters Tokyo Imperial University (English literature)'],['1915','"Rashōmon"'],['1916','"The Nose", praised by Natsume Sōseki'],['1918','"The Spider\'s Thread"'],['1922','"In a Grove"'],['1927','"Kappa"; dies in Tokyo, aged 35'],['1935','His friend Kikuchi Kan creates the Akutagawa Prize'],['1950','Kurosawa\'s film Rashomon wins at Venice']
+].map(([y,t])=>`<li><b>${y}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
+
+const WHO='RYŪNOSUKE AKUTAGAWA';
+const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
+const found=new Set();
+document.addEventListener('click',e=>{
+ if(moved>8){moved=0;return}
+ const t=e.target.closest('[data-open]');if(!t)return;
+ const k=t.dataset.open,i=+t.dataset.i;
+ if(k==='bio')open(bio);
+ if(k==='ev'){const v=events[i];open(`<div class="seal k">龍</div><p style="color:var(--red);font:700 18px Oswald">${esc(v.y)}</p><h2>${esc(v.t)}</h2><p class="k" style="font-size:28px;color:var(--gold);margin:6px 0 0">${v.k}</p><div class="ph">${esc(v.img)}</div><ul>${v.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${v.read?`<p style="margin-top:24px"><a href="${v.read}" rel="noopener" style="display:inline-block;background:var(--red);color:#fff;text-decoration:none;font:600 16px Inter;padding:12px 20px;border-radius:999px">Read the story (free, in English) ↗</a></p><p style="color:var(--mute);font-size:14px">Project Gutenberg · translated by Glenn W. Shaw (1930). Use your phone's back arrow to return.</p>`:''}`)}
+ if(k==='egg'){found.add(i);t.classList.add('got');$('eggs').textContent=`${found.size}/${eggs.length} found`;open(`<h2>Easter egg ${found.size}/${eggs.length}</h2><p style="font-size:18px;margin-top:18px">${esc(eggs[i].f)}</p>${found.size===eggs.length?DONE():''}`)}
+});
+}
+</script>
+</body>
+</html>

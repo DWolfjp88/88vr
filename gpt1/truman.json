@@ -1,0 +1,184 @@
+{
+  "id": "truman",
+  "group": "cold-war-usa",
+  "name": "HARRY S. TRUMAN",
+  "native_name": "",
+  "subtitle": "33rd President of the United States",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "8 May 1884, Lamar, Missouri"
+    },
+    {
+      "label": "Died",
+      "value": "26 Dec 1972 (88)"
+    },
+    {
+      "label": "Party",
+      "value": "Democratic"
+    },
+    {
+      "label": "Presidency",
+      "value": "1945–1953"
+    },
+    {
+      "label": "Previous role",
+      "value": "Vice President"
+    }
+  ],
+  "intro": "From wartime succession to containment, Truman transformed the United States into a permanent global power. His decisions framed the early Cold War and the conflict in Korea.",
+  "profile": [
+    "A Missouri farmer, World War I veteran and senator, Truman succeeded Franklin D. Roosevelt in April 1945. He inherited a world at war and a fragile alliance with Stalin. His administration helped build the United Nations and accepted a long-term American role in European security.",
+    "Truman combined economic assistance and collective defense with military intervention. Supporters credit containment with protecting Western Europe; critics point to the militarization of rivalry and support for unequal political systems. At home, his 1948 order challenged segregation in the armed forces."
+  ],
+  "timeline": [
+    {
+      "year": "1934",
+      "text": "Elected to the Senate from Missouri."
+    },
+    {
+      "year": "1945",
+      "text": "Succeeded Roosevelt; attended Potsdam; atomic bombings of Japan; war ended."
+    },
+    {
+      "year": "1947",
+      "text": "Announced the Truman Doctrine and backed Marshall aid."
+    },
+    {
+      "year": "1948",
+      "text": "Berlin Airlift began; ordered military desegregation."
+    },
+    {
+      "year": "1949",
+      "text": "NATO formed; Soviet Union tested its first atomic bomb."
+    },
+    {
+      "year": "1950",
+      "text": "North Korea invaded South Korea; Truman committed U.S. forces."
+    },
+    {
+      "year": "1951",
+      "text": "Dismissed General Douglas MacArthur over Korean War policy."
+    },
+    {
+      "year": "1953",
+      "text": "Left office; Eisenhower inherited the Korean conflict."
+    }
+  ],
+  "events": [
+    {
+      "id": "potsdam",
+      "date": "July–August 1945",
+      "title": "Potsdam Conference",
+      "hook": "Could the wartime allies agree on peace?",
+      "points": [
+        "Truman met Stalin and British leaders to negotiate the postwar settlement.",
+        "Germany remained under Allied occupation; Truman also learned of a successful American atomic test.",
+        "Disagreement over Eastern Europe and German policy exposed conflicting security priorities.",
+        "The meeting illustrates the transition from wartime cooperation to postwar rivalry."
+      ],
+      "image_idea": "Public-domain photograph of the Allied leaders at Potsdam."
+    },
+    {
+      "id": "truman-doctrine",
+      "date": "March 1947",
+      "title": "Truman Doctrine",
+      "hook": "Why did Greece and Turkey matter?",
+      "points": [
+        "Britain announced it could no longer sustain aid to Greece and Turkey.",
+        "Truman asked Congress to support both countries, framing the issue as resistance to coercion.",
+        "Congress approved assistance, expanding American commitments beyond traditional regional concerns.",
+        "Supporters saw containment as defensive; critics saw a broad interventionist precedent."
+      ],
+      "image_idea": "Simple map icon highlighting Greece and Turkey."
+    },
+    {
+      "id": "marshall-plan",
+      "date": "April 1948",
+      "title": "Marshall Plan",
+      "hook": "Can economic recovery contain communism?",
+      "points": [
+        "Secretary of State George Marshall proposed European reconstruction aid in June 1947.",
+        "Truman signed the Economic Cooperation Act in April 1948.",
+        "Western European governments used aid to support recovery and cooperation; Moscow rejected participation.",
+        "Economic stability became a central instrument of containment, alongside strategic interests."
+      ],
+      "image_idea": "Public-domain Marshall Plan poster or wheat-and-gear icon."
+    },
+    {
+      "id": "berlin-airlift",
+      "date": "June 1948–May 1949",
+      "title": "Berlin Airlift",
+      "hook": "How could West Berlin survive isolation?",
+      "points": [
+        "The Soviet Union blocked land and water access to Western sectors of Berlin.",
+        "The Western powers supplied the city by air rather than abandon it or risk direct war.",
+        "The blockade ended in May 1949; German political division nevertheless deepened.",
+        "The crisis demonstrated how logistical power and restraint could sustain containment."
+      ],
+      "image_idea": "Public-domain photograph of aircraft delivering supplies to Berlin."
+    },
+    {
+      "id": "korean-war",
+      "date": "June 1950–1953",
+      "title": "Korean War",
+      "hook": "When did containment become a war?",
+      "points": [
+        "North Korea invaded South Korea in June 1950.",
+        "Truman committed American forces under United Nations authority; China later entered the conflict.",
+        "He dismissed MacArthur in 1951 after sharp disagreements over widening the war.",
+        "The stalemate exposed containment’s costs; the armistice was signed under Eisenhower."
+      ],
+      "image_idea": "Simple map of the Korean peninsula with the 38th parallel."
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Piano player",
+      "fact": "Truman practiced piano seriously as a young man and briefly considered a career as a concert pianist.",
+      "icon_idea": "Piano keys"
+    }
+  ],
+  "video": {
+    "title": "Harry S. Truman | 60-Second Presidents | PBS",
+    "channel": "PBS Presidents",
+    "url": "https://www.youtube.com/watch?v=NN7B-2lXofo"
+  },
+  "read_more": [
+    {
+      "title": "Read the NSC-68 historical overview",
+      "url": "https://history.state.gov/milestones/1945-1952/NSC68"
+    },
+    {
+      "title": "Truman Library — John W. Snyder oral history",
+      "url": "https://www.trumanlibrary.gov/library/oral-histories/snyder40"
+    }
+  ],
+  "watermark_idea": "Airlift aircraft",
+  "redacted": [
+    "NSC-68 was classified top secret until 1975.",
+    "Truman received a full Manhattan Project briefing only after taking office."
+  ],
+  "sources": [
+    {
+      "title": "Miller Center — Harry S. Truman",
+      "url": "https://millercenter.org/president/truman"
+    },
+    {
+      "title": "Miller Center — Life Before the Presidency",
+      "url": "https://millercenter.org/president/truman/life-before-the-presidency"
+    },
+    {
+      "title": "Miller Center — Foreign Affairs",
+      "url": "https://millercenter.org/president/truman/foreign-affairs"
+    },
+    {
+      "title": "Miller Center — Key Events",
+      "url": "https://millercenter.org/president/truman/key-events"
+    },
+    {
+      "title": "Office of the Historian — NSC-68, 1950",
+      "url": "https://history.state.gov/milestones/1945-1952/NSC68"
+    }
+  ]
+}

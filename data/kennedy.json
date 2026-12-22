@@ -1,0 +1,172 @@
+{
+  "id": "kennedy",
+  "group": "cold-war-usa",
+  "name": "JOHN F. KENNEDY",
+  "native_name": "",
+  "subtitle": "35th President of the United States",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "29 May 1917, Brookline, Massachusetts"
+    },
+    {
+      "label": "Died",
+      "value": "22 Nov 1963 (46)"
+    },
+    {
+      "label": "Party",
+      "value": "Democratic"
+    },
+    {
+      "label": "Presidency",
+      "value": "1961–1963"
+    },
+    {
+      "label": "Previous role",
+      "value": "Senator from Massachusetts"
+    }
+  ],
+  "intro": "Kennedy confronted Cold War emergencies in Cuba, Berlin and Vietnam. His administration mixed military preparedness with diplomacy that helped avert nuclear war.",
+  "profile": [
+    "A naval veteran and Massachusetts congressman and senator, Kennedy won the 1960 election. His promise of a New Frontier combined idealism about public service with concern about Soviet technological advances and international influence. He expanded options for responding to crises without immediate reliance on nuclear escalation.",
+    "Kennedy’s record is contradictory: the Bay of Pigs failed, military involvement in Vietnam increased, and confrontation over Berlin continued. The Cuban Missile Crisis demonstrated the danger of miscalculation and the value of compromise. A limited nuclear test ban followed before his assassination in 1963."
+  ],
+  "timeline": [
+    {
+      "year": "1957",
+      "text": "Profiles in Courage received the Pulitzer Prize for biography."
+    },
+    {
+      "year": "1960",
+      "text": "Won the presidential election against Nixon."
+    },
+    {
+      "year": "1961",
+      "text": "Took office; Bay of Pigs failed; Berlin Wall built."
+    },
+    {
+      "year": "1962",
+      "text": "Cuban Missile Crisis brought superpowers close to nuclear war."
+    },
+    {
+      "year": "1963",
+      "text": "Delivered Berlin speech and supported nuclear test-ban agreement."
+    },
+    {
+      "year": "1963",
+      "text": "South Vietnamese President Diem was overthrown; Kennedy was assassinated."
+    }
+  ],
+  "events": [
+    {
+      "id": "bay-of-pigs",
+      "date": "April 1961",
+      "title": "Bay of Pigs",
+      "hook": "Why did a covert intervention fail?",
+      "points": [
+        "Kennedy inherited a CIA plan to overthrow Fidel Castro with Cuban exiles.",
+        "He approved the intervention but limited overt American involvement.",
+        "The operation failed, embarrassing Washington and strengthening Castro’s position.",
+        "It revealed the risks of faulty intelligence and assumptions about popular support."
+      ],
+      "image_idea": "Simple Cuba silhouette with an intelligence-folder icon."
+    },
+    {
+      "id": "berlin-wall",
+      "date": "August 1961",
+      "title": "Berlin Wall",
+      "hook": "Why was Berlin split by concrete?",
+      "points": [
+        "East German authorities built a barrier across Berlin to stop mass emigration.",
+        "The wall cemented the political division between East and West Berlin.",
+        "Kennedy defended Western access and commitments but avoided military action to remove the wall.",
+        "The barrier became a visible symbol of Cold War division and restricted freedom."
+      ],
+      "image_idea": "Public-domain photograph of Berlin residents near the wall."
+    },
+    {
+      "id": "cuban-missile-crisis",
+      "date": "October 1962",
+      "title": "Cuban Missile Crisis",
+      "hook": "How did leaders step back?",
+      "points": [
+        "American intelligence discovered Soviet nuclear deployments in Cuba.",
+        "Kennedy imposed a naval quarantine while advisers debated military and diplomatic responses.",
+        "Khrushchev accepted withdrawal in exchange for a non-invasion pledge and a private U.S. concession.",
+        "The episode shows how deterrence, communication and compromise interacted under extreme pressure."
+      ],
+      "image_idea": "Public-domain photograph of Kennedy meeting his advisers."
+    },
+    {
+      "id": "vietnam-advisers",
+      "date": "1961–1963",
+      "title": "Vietnam Advisory Expansion",
+      "hook": "When does assistance become intervention?",
+      "points": [
+        "Kennedy increased the American advisory and military support mission in South Vietnam.",
+        "Washington framed the conflict mainly through containment and the domino theory.",
+        "Diem’s government faced major legitimacy problems; American officials signalled acceptance of a coup.",
+        "The deeper commitment and subsequent political instability constrained Johnson’s choices."
+      ],
+      "image_idea": "Simple Vietnam map with an adviser’s notebook."
+    },
+    {
+      "id": "partial-test-ban",
+      "date": "August 1963",
+      "title": "Limited Test Ban",
+      "hook": "Could rivals limit the arms race?",
+      "points": [
+        "The missile crisis strengthened interest in preventing nuclear escalation.",
+        "The United States, Soviet Union and Britain signed a test ban treaty in Moscow.",
+        "It prohibited nuclear tests in the atmosphere, outer space and underwater, but not underground.",
+        "The treaty was an important diplomatic breakthrough, although the arms race continued."
+      ],
+      "image_idea": "Icon of a globe with a treaty and crossed-out test symbol."
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Pulitzer winner",
+      "fact": "Kennedy received the 1957 Pulitzer Prize for biography for Profiles in Courage, a book developed with assistance from Theodore Sorensen.",
+      "icon_idea": "Book and medal"
+    }
+  ],
+  "video": {
+    "title": "John F. Kennedy | 60-Second Presidents | PBS",
+    "channel": "PBS Presidents",
+    "url": "https://www.youtube.com/watch?v=6bE0e4Qf_GA"
+  },
+  "read_more": [
+    {
+      "title": "Kennedy Library — Missile crisis documents and chronology",
+      "url": "https://microsites.jfklibrary.org/cmc/oct27/"
+    }
+  ],
+  "watermark_idea": "Berlin Wall silhouette",
+  "redacted": [
+    "Kennedy secretly agreed to remove American nuclear missiles from Turkey.",
+    "Kennedy secretly recorded White House meetings during the missile crisis."
+  ],
+  "sources": [
+    {
+      "title": "Miller Center — John F. Kennedy",
+      "url": "https://millercenter.org/president/kennedy"
+    },
+    {
+      "title": "Miller Center — Life Before the Presidency",
+      "url": "https://millercenter.org/president/kennedy/life-before-the-presidency"
+    },
+    {
+      "title": "Miller Center — Foreign Affairs",
+      "url": "https://millercenter.org/president/kennedy/foreign-affairs"
+    },
+    {
+      "title": "Miller Center — Key Events",
+      "url": "https://millercenter.org/president/kennedy/key-events"
+    },
+    {
+      "title": "John F. Kennedy Presidential Library — Cuban Missile Crisis, October 27",
+      "url": "https://microsites.jfklibrary.org/cmc/oct27/"
+    }
+  ]
+}

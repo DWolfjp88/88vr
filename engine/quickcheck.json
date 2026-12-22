@@ -1,0 +1,98 @@
+{
+"truman":[
+{"q":"Why did Truman ask Congress for aid to Greece and Turkey in 1947?","options":["Britain could no longer sustain its aid","The UN had requested American troops","Stalin had invaded Turkey"],"answer":0,"why":"Britain announced it could not continue, so Truman framed aid as resisting coercion: the Truman Doctrine."},
+{"q":"How did the Western powers respond to the Berlin Blockade?","options":["They sent tanks to break through","They supplied the city by air","They withdrew from West Berlin"],"answer":1,"why":"The airlift avoided both abandoning Berlin and risking direct war."}],
+"eisenhower":[
+{"q":"What did the Korean Armistice of July 1953 achieve?","options":["A formal peace treaty","The reunification of Korea","A halt to major fighting without a peace treaty"],"answer":2,"why":"It stopped the fighting, but Korea stayed divided and no peace treaty was signed."},
+{"q":"How did Eisenhower respond to the Anglo-French-Israeli attack on Egypt in 1956?","options":["He opposed it and pressured them to withdraw","He sent American troops to help","He stayed completely neutral"],"answer":0,"why":"He used diplomatic and economic pressure to force a withdrawal during the Suez Crisis."}],
+"kennedy":[
+{"q":"What did Khrushchev receive for withdrawing missiles from Cuba?","options":["Control of West Berlin","A US non-invasion pledge and a private concession","The end of the Cold War"],"answer":1,"why":"Kennedy pledged not to invade Cuba and privately agreed to remove missiles from Turkey."},
+{"q":"Which nuclear tests did the 1963 Limited Test Ban Treaty still allow?","options":["Atmospheric tests","Tests in outer space","Underground tests"],"answer":2,"why":"It banned tests in the atmosphere, space and underwater, but not underground."}],
+"johnson":[
+{"q":"What did the Gulf of Tonkin Resolution give Johnson?","options":["Broad authority for military action without declaring war","A formal declaration of war on North Vietnam","Permission to bomb China"],"answer":0,"why":"Congress authorized broad military action, a key step in escalating the Vietnam War."},
+{"q":"Why was the 1968 Tet Offensive so important politically?","options":["Communist forces captured Saigon permanently","It contradicted official optimism about the war","It ended American involvement immediately"],"answer":1,"why":"Although repelled militarily, it undermined public trust in claims that the war was being won."}],
+"nixon":[
+{"q":"What did 'Vietnamization' mean?","options":["Sending more American ground troops","Bombing only military targets","Transferring military responsibility to South Vietnamese forces"],"answer":2,"why":"Nixon reduced US ground involvement while South Vietnam took over more of the fighting."},
+{"q":"Which rivalry did Nixon exploit by opening relations with China in 1972?","options":["The Sino-Soviet split","The Korean conflict","The Indo-Pakistani war"],"answer":0,"why":"Tension between China and the USSR let Washington improve its strategic position."}],
+"ford":[
+{"q":"Why was Ford's pardon of Nixon controversial?","options":["Nixon had not resigned yet","Critics said it weakened accountability","Congress had already convicted Nixon"],"answer":1,"why":"Ford wanted the country to move on, but critics felt it undermined confidence in government."},
+{"q":"What did the 1975 Helsinki Final Act include?","options":["The reunification of Germany","A ban on nuclear weapons","Principles on borders, cooperation and human rights"],"answer":2,"why":"It affirmed territorial integrity and human rights; critics feared it legitimized Soviet control in the East."}],
+"carter":[
+{"q":"Which leaders did Carter bring together at Camp David in 1978?","options":["Sadat of Egypt and Begin of Israel","Brezhnev and Deng Xiaoping","The Shah of Iran and Saddam Hussein"],"answer":0,"why":"The talks produced frameworks that led to the 1979 Egypt-Israel peace treaty."},
+{"q":"Why was SALT II never ratified by the US Senate?","options":["Brezhnev refused to sign it","Carter lost the 1976 election","The Soviet intervention in Afghanistan"],"answer":2,"why":"After the invasion of Afghanistan, Carter asked the Senate to postpone it."}],
+"reagan":[
+{"q":"What did the 1987 INF Treaty do?","options":["Created a missile shield in space","Eliminated a whole category of ground-launched missiles","Ended all nuclear testing"],"answer":1,"why":"Reagan and Gorbachev agreed to eliminate intermediate-range missiles, with verification."},
+{"q":"What made the Iran-Contra Affair a scandal?","options":["Secret arms sales to Iran funded the Contras despite congressional limits","Reagan invaded Nicaragua","The CIA overthrew Iran's government"],"answer":0,"why":"Officials broke publicly stated policy and congressional restrictions."}],
+"bush":[
+{"q":"Under whose authorization did Bush's coalition expel Iraq from Kuwait?","options":["NATO","The Warsaw Pact","The United Nations"],"answer":2,"why":"Bush built a multinational coalition with UN authorization after sanctions failed."},
+{"q":"Within which alliance did Bush support a reunified Germany?","options":["The Warsaw Pact","NATO","The European Coal and Steel Community"],"answer":1,"why":"Germany reunified in 1990 inside NATO, after negotiations that eased Soviet concerns."}],
+"stalin":[
+{"q":"What did the secret protocol of the 1939 Nazi-Soviet Pact do?","options":["Divided Eastern Europe into spheres of influence","Created a military alliance against Britain","Promised Soviet oil to Japan"],"answer":0,"why":"It allowed the partition of Poland and postponed war between Germany and the USSR."},
+{"q":"What was one major consequence of forced collectivization?","options":["A boom in food exports","Catastrophic famine","The end of the Communist Party"],"answer":1,"why":"Collectivization disrupted agriculture and contributed to famine, alongside purges and forced labor."}],
+"khrushchev":[
+{"q":"What did Khrushchev condemn in his 1956 Secret Speech?","options":["The United States and NATO","Lenin's revolution","Stalin's cult of personality and abuses"],"answer":2,"why":"He criticized Stalinist methods without rejecting Communist Party rule."},
+{"q":"Why was the launch of Sputnik in 1957 so significant?","options":["It was the first artificial Earth satellite","It carried the first human to space","It was the first nuclear missile"],"answer":0,"why":"It signaled Soviet technological power and spurred US investment in science and space."}],
+"brezhnev":[
+{"q":"What happened to the Prague Spring in August 1968?","options":["It spread to Poland and Hungary","It was stopped by Warsaw Pact intervention","It ended with Czechoslovakia joining NATO"],"answer":1,"why":"Soviet leaders feared reforms would weaken communist authority across the bloc."},
+{"q":"Why is the 1970s Brezhnev period called the 'Era of Stagnation'?","options":["The Soviet Union lost a major war","It ended all censorship","Economic growth slowed amid shortages and rigidity"],"answer":2,"why":"Centralized targets and productivity problems slowed growth while dissent stayed restricted."}],
+"andropov":[
+{"q":"Which Soviet agency did Andropov lead from 1967 to 1982?","options":["The KGB","The Red Army","The Soviet space program"],"answer":0,"why":"As KGB chairman he oversaw intelligence and the repression of dissidents."},
+{"q":"What did Andropov's leadership (1982–1984) mainly promote?","options":["Free elections","Workplace discipline and anti-corruption investigations","Leaving the Warsaw Pact"],"answer":1,"why":"He pushed limited change within the existing system and promoted younger officials."}],
+"chernenko":[
+{"q":"Which event did the Soviet Union boycott in 1984?","options":["The Helsinki Conference","The UN General Assembly","The Los Angeles Summer Olympics"],"answer":2,"why":"The boycott was widely seen as retaliation for the 1980 boycott of the Moscow Olympics."},
+{"q":"Who succeeded Chernenko in March 1985, marking a generational change?","options":["Mikhail Gorbachev","Leonid Brezhnev","Boris Yeltsin"],"answer":0,"why":"The party elected the much younger Gorbachev after Chernenko died."}],
+"gorbachev":[
+{"q":"What did 'glasnost' allow?","options":["A return to Stalinist planning","Greater public criticism and openness","The invasion of Afghanistan"],"answer":1,"why":"Glasnost exposed earlier crimes and current failures, alongside perestroika's restructuring."},
+{"q":"How did Gorbachev's approach to Eastern Europe differ from the Brezhnev Doctrine?","options":["He sent tanks to Berlin","He banned all reform movements","He accepted greater autonomy for Soviet allies"],"answer":2,"why":"He did not enforce Soviet control, and communist regimes fell across Eastern Europe in 1989."}],
+"castro":[
+{"q":"How did the failed Bay of Pigs invasion affect Castro?","options":["It strengthened his position","It forced him into exile","It ended his alliance with the USSR"],"answer":0,"why":"The US-backed invasion failed, and Castro publicly declared the revolution socialist."},
+{"q":"Where did Cuba send forces between 1975 and 1991?","options":["Vietnam","Angola","Afghanistan"],"answer":1,"why":"Cuba supported Angola's MPLA, showing it could pursue its own revolutionary agenda abroad."}],
+"mutsuhito":[
+{"q":"What did Japan achieve during Mutsuhito's reign (1867–1912)?","options":["It became a feudal shogunate again","It closed itself completely to foreigners","It went from feudal and closed to an industrial power"],"answer":2,"why":"The Meiji era transformed Japan into a modern industrial and imperial state in one generation."},
+{"q":"What type of government did the 1889 Meiji Constitution create?","options":["A constitutional monarchy with the emperor at its center","A republic with a president","A military dictatorship without an emperor"],"answer":0,"why":"It placed sovereignty in the emperor while creating a parliament with limited voting rights."}],
+"okubo":[
+{"q":"Why did Ōkubo oppose Saigō's proposed mission to Korea in 1873?","options":["He wanted to invade China instead","He argued domestic reforms came first","He feared the emperor's anger"],"answer":1,"why":"The government postponed the mission, and Saigō and his allies resigned."},
+{"q":"What replaced the old feudal domains in 1871?","options":["Samurai councils","Shogunate provinces","Prefectures run by appointed officials"],"answer":2,"why":"Abolishing the domains weakened local lords and strengthened central authority."}],
+"ito":[
+{"q":"What did Itō experience as one of the 'Chōshū Five'?","options":["He studied secretly in Britain","He fought in the Boshin War","He governed Taiwan"],"answer":0,"why":"British institutions and industry changed his views on excluding foreign influence."},
+{"q":"Which countries' constitutions mainly inspired Itō's 1889 constitution?","options":["The United States and France","German-speaking states","Britain and Russia"],"answer":1,"why":"He studied German-speaking models, which kept strong power for the monarch."}],
+"fukuzawa":[
+{"q":"What did Fukuzawa argue in 'Encouragement of Learning'?","options":["Only samurai should be educated","Japan should reject foreign knowledge","Opportunity should not depend on inherited rank"],"answer":2,"why":"He linked education and independent judgment to individual and national progress."},
+{"q":"Which school did Fukuzawa found, starting in 1858?","options":["Keio Gijuku","Tokyo Imperial University","The Naval Academy"],"answer":0,"why":"It emphasized practical and Western studies and became a lasting center of independent learning."}],
+"yamagata":[
+{"q":"What did national conscription (1873) change?","options":["It made the army a samurai-only force","It extended military service beyond the samurai class","It abolished the army"],"answer":1,"why":"A national army of conscripts strengthened the government's power to enforce its policies."},
+{"q":"Why did the 1900 military minister regulations matter?","options":["They gave women the right to vote","They ended military influence in politics","They let the military obstruct cabinet formation"],"answer":2,"why":"Only active-duty officers could be ministers, so the army and navy gained leverage over governments."}],
+"taisho":[
+{"q":"How did Japan justify entering World War I in 1914?","options":["By invoking the Anglo-Japanese Alliance","By defending Russia","By protecting the USA"],"answer":0,"why":"Japan saw the war as a chance to expand its influence in East Asia and the Pacific."},
+{"q":"Why was Crown Prince Hirohito made regent in 1921?","options":["Taishō had abdicated","Taishō's illness limited his duties","The constitution required it"],"answer":1,"why":"The regent performed imperial functions while Taishō remained emperor."}],
+"yoshinobu":[
+{"q":"What did Yoshinobu do in November 1867?","options":["He declared war on the emperor","He fled to Europe","He returned political authority to the imperial court"],"answer":2,"why":"He hoped the Tokugawa family would keep influence in a new council, but the restoration went further."},
+{"q":"Which war followed the 1868 imperial restoration?","options":["The Boshin War","The Satsuma Rebellion","The Russo-Japanese War"],"answer":0,"why":"Supporters of the former regime resisted the new imperial government."}],
+"saigo":[
+{"q":"How did Saigō help avoid a battle for Edo in 1868?","options":["He burned the castle","He negotiated its peaceful surrender with Katsu Kaishū","He made Edo the new capital"],"answer":1,"why":"Their agreement transferred Edo Castle largely without fighting."},
+{"q":"What was the outcome of the 1877 Satsuma Rebellion?","options":["Saigō became prime minister","The samurai regained their privileges","The government's national army defeated it"],"answer":2,"why":"The defeat ended the last major samurai challenge to the Meiji state."}],
+"kurosawa":[
+{"q":"Which Shakespeare play did Kurosawa adapt in 'Ran'?","options":["King Lear","Macbeth","Hamlet"],"answer":0,"why":"An aging warlord divides his land among three sons, with destructive results."},
+{"q":"What makes 'Rashōmon' (1950) so influential?","options":["It was the first colour film in Japan","Contradictory accounts question testimony and memory","It was a silent film"],"answer":1,"why":"Its structure, based on Akutagawa's stories, challenges the reliability of witnesses."}],
+"mifune":[
+{"q":"What was 'Red Beard' (1965) in Mifune's career?","options":["His first film","His only comedy","His last of 16 films with Kurosawa"],"answer":2,"why":"It ended one of cinema's most famous actor-director partnerships."},
+{"q":"Whom does Mifune play in 'Seven Samurai'?","options":["Kikuchiyo, who presents himself as a samurai","The leader of the bandits","A village farmer"],"answer":0,"why":"His character exposes tension between farmers and warriors."}],
+"kobayashi":[
+{"q":"What does 'Harakiri' (1962) criticize?","options":["Western influence in Japan","Rigid rules and the hypocrisy behind feudal 'honor'","Modern city life"],"answer":1,"why":"It questions romantic portrayals of samurai honor."},
+{"q":"What does 'The Human Condition' trilogy examine?","options":["Samurai legends","Life in modern Tokyo","Humanity inside imperial Japan's wartime institutions"],"answer":2,"why":"Kaji struggles to stay humane amid exploitation and military hierarchy."}],
+"akutagawa":[
+{"q":"What is special about the structure of 'In a Grove'?","options":["Witnesses give incompatible accounts of a crime","It has no characters","It is told backwards"],"answer":0,"why":"No single true version is established; Kurosawa later used it for 'Rashōmon'."},
+{"q":"What does 'The Spider's Thread' show?","options":["The power of science","The consequences of selfishness","The beauty of nature"],"answer":1,"why":"Kandata's indifference to others ruins his chance of escaping suffering."}],
+"mishima":[
+{"q":"Which real event inspired 'The Temple of the Golden Pavilion'?","options":["The bombing of Hiroshima","The Great Kantō earthquake","The burning of Kyoto's Golden Pavilion in 1950"],"answer":2,"why":"Mishima explores the gap between idealized beauty and lived experience."},
+{"q":"What links the characters of 'The Sea of Fertility'?","options":["Reincarnation","A family business","A war"],"answer":0,"why":"Four linked novels follow a man who believes people are connected through rebirth."}],
+"tanizaki":[
+{"q":"What does Tanizaki praise in 'In Praise of Shadows'?","options":["Bright electric lighting","Subtle shadows of traditional interiors","Western skyscrapers"],"answer":1,"why":"He contrasts traditional materials and soft light with modern brightness."},
+{"q":"In 'Naomi', what does the main character associate with the young woman?","options":["Old samurai values","Rural village life","Western modernity"],"answer":2,"why":"Tanizaki satirizes the pursuit of a fashionable imported ideal."}],
+"kawabata":[
+{"q":"What emotional role do tea ceremony objects play in 'Thousand Cranes'?","options":["They carry memory and desire","They are sold for profit","They are destroyed in a fire"],"answer":0,"why":"Inherited relationships and objects shape the characters' lives."},
+{"q":"Where does 'Snow Country' take place?","options":["Downtown Tokyo","A remote mountain hot-spring resort","A fishing island"],"answer":1,"why":"A Tokyo visitor befriends a geisha there; the novel stresses distance and impermanence."}],
+"ghibli":[
+{"q":"Which Ghibli film won the Academy Award for Best Animated Feature?","options":["Kiki's Delivery Service","My Neighbor Totoro","Spirited Away"],"answer":2,"why":"Spirited Away won the Oscar in 2003."},
+{"q":"Whose life inspired 'The Wind Rises'?","options":["Jiro Horikoshi, designer of the Zero","Hayao Miyazaki's grandfather","A kamikaze pilot"],"answer":0,"why":"Miyazaki's father ran a company that made parts for the Zero, making the story personal."}]
+}

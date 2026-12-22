@@ -1,0 +1,182 @@
+{
+  "id": "saigo",
+  "group": "meiji-japan-history",
+  "name": "SAIGŌ TAKAMORI",
+  "native_name": "西郷 隆盛",
+  "subtitle": "Meiji Restoration leader and Satsuma rebel (1828–1877)",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "23 Jan 1828, Kagoshima"
+    },
+    {
+      "label": "Died",
+      "value": "24 Sep 1877 (49)"
+    },
+    {
+      "label": "Domain",
+      "value": "Satsuma"
+    },
+    {
+      "label": "Meiji office",
+      "value": "Government councillor"
+    },
+    {
+      "label": "Political rupture",
+      "value": "Korea debate, 1873"
+    },
+    {
+      "label": "Final conflict",
+      "value": "Satsuma Rebellion, 1877"
+    }
+  ],
+  "intro": "Saigō helped establish the Meiji government but later became the leading figure in resistance to it. His career reveals the contradictions between imperial loyalty, modernization and the position of former samurai.",
+  "profile": [
+    "Saigō emerged from Satsuma domain politics and became an influential supporter of imperial restoration. He cooperated with Chōshū and helped negotiate the surrender of Edo Castle. His political and military roles contributed to the destruction of the shogunate.",
+    "As a councillor in the imperial government, Saigō participated in state-building rather than simply rejecting modernization. He disagreed with colleagues over policy toward Korea in 1873 and resigned. His return to Kagoshima strengthened ties with former samurai who were dissatisfied with government reforms.",
+    "Saigō became the central figure in the Satsuma Rebellion of 1877. The conflict involved grievances over the loss of status and power as well as broader disagreements over policy. His defeat demonstrated the strength of the new national army and the divisions within the restoration coalition."
+  ],
+  "timeline": [
+    {
+      "year": "1864",
+      "text": "Returned to political and military service."
+    },
+    {
+      "year": "1866",
+      "text": "Helped establish Satsuma–Chōshū Alliance."
+    },
+    {
+      "year": "1868",
+      "text": "Negotiated Edo Castle’s surrender with Katsu Kaishū."
+    },
+    {
+      "year": "1871",
+      "text": "Served as councillor in Meiji government."
+    },
+    {
+      "year": "1873",
+      "text": "Resigned after Korea debate."
+    },
+    {
+      "year": "1873–1877",
+      "text": "Developed private schools in Kagoshima."
+    },
+    {
+      "year": "1877",
+      "text": "Led Satsuma Rebellion; defeated and died."
+    }
+  ],
+  "events": [
+    {
+      "id": "saigo-reform",
+      "date": "1871–1873",
+      "title": "Meiji State Building",
+      "hook": "Why was Saigō both reformer and rebel?",
+      "points": [
+        "Saigō served as a councillor in the new imperial government.",
+        "He participated in reforms intended to strengthen national administration.",
+        "The coalition contained different visions of military organization, foreign policy and social change.",
+        "His role contradicts the image of a samurai who opposed every aspect of modernization."
+      ],
+      "image_idea": "White-line imperial crest and government ledger icon"
+    },
+    {
+      "id": "saigo-satsuma-choshu",
+      "date": "1866",
+      "title": "Satsuma–Chōshū Alliance",
+      "hook": "Why did rival domains cooperate?",
+      "points": [
+        "Saigō helped negotiate cooperation between Satsuma and Chōshū.",
+        "Both domains increasingly opposed the political dominance of the Tokugawa shogunate.",
+        "Collaboration strengthened the imperial restoration movement.",
+        "The alliance was a strategic coalition rather than a guarantee of agreement over future reforms."
+      ],
+      "image_idea": "White-line interlocking domain crests icon"
+    },
+    {
+      "id": "saigo-satsuma-rebellion",
+      "date": "1877",
+      "title": "Satsuma Rebellion",
+      "hook": "Why did former samurai oppose their government?",
+      "points": [
+        "Former samurai in Kagoshima resisted the erosion of privileges and influence.",
+        "Saigō became the leading symbolic and military figure of the rebellion.",
+        "The imperial government defeated the uprising with its national army.",
+        "The defeat consolidated central authority but revealed the social costs of the restoration."
+      ],
+      "image_idea": "White-line broken domain crest icon"
+    },
+    {
+      "id": "saigo-edo-surrender",
+      "date": "1868",
+      "title": "Surrender of Edo",
+      "hook": "How could negotiation prevent destruction?",
+      "points": [
+        "Saigō negotiated with Tokugawa representative Katsu Kaishū over Edo Castle.",
+        "Their agreement allowed a largely peaceful transfer of control of the castle.",
+        "The settlement protected Edo from a major immediate battle.",
+        "It demonstrated the role of negotiation alongside warfare in the Meiji Restoration."
+      ],
+      "image_idea": "White-line castle gate and handshake icon"
+    },
+    {
+      "id": "saigo-korea-debate",
+      "date": "1873",
+      "title": "Korea Policy Debate",
+      "hook": "What divided the restoration leadership?",
+      "points": [
+        "Saigō advocated a diplomatic mission to Korea amid strained relations.",
+        "His proposal became associated with a wider debate over possible military intervention.",
+        "Ōkubo and other leaders prioritized domestic reforms and opposed the mission.",
+        "The government postponed the proposal, and Saigō resigned with other dissatisfied councillors."
+      ],
+      "image_idea": "White-line two diplomatic envelopes icon"
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "A faithful dog",
+      "fact": "The famous bronze monument in Ueno Park depicts Saigō accompanied by a dog, rather than in ceremonial military dress.",
+      "icon_idea": "Dog paw"
+    },
+    {
+      "title": "Poet samurai",
+      "fact": "Saigō also wrote poetry using the name Nanshū. His legacy extends beyond politics and warfare.",
+      "icon_idea": "Ink brush"
+    }
+  ],
+  "video": {
+    "title": "The Meiji Restoration",
+    "channel": "Stanford Program on International and Cross-Cultural Education (SPICE)",
+    "url": "https://www.youtube.com/watch?v=ZS5qB4yZlIs"
+  },
+  "read_more": [
+    {
+      "title": "National Diet Library — Satsuma Rebellion",
+      "url": "https://www.ndl.go.jp/modern/e/cha1/description11.html"
+    },
+    {
+      "title": "Tokyo Metropolitan Government official visitor guide — Saigō monument",
+      "url": "https://www.gotokyo.org/en/spot/542/index.html"
+    }
+  ],
+  "watermark_idea": "Dog paw",
+  "redacted": [
+    "Saigō had initially worked with the shogunate before opposing it.",
+    "Saigō proposed personally traveling as envoy, despite the risk of war."
+  ],
+  "sources": [
+    {
+      "title": "National Diet Library — Saigō Takamori",
+      "url": "https://www.ndl.go.jp/portrait/e/datas/85/"
+    },
+    {
+      "title": "National Diet Library — Autograph manuscripts of Meiji Restoration leaders",
+      "url": "https://www.ndl.go.jp/en/jikihitsu/part2/s1_2"
+    },
+    {
+      "title": "National Diet Library — Ōkubo’s Opinion on Constitutional Government and the Korea Debate",
+      "url": "https://www.ndl.go.jp/modern/e/cha1/description08.html"
+    }
+  ]
+}

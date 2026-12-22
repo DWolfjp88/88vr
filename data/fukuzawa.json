@@ -1,0 +1,186 @@
+{
+  "id": "fukuzawa",
+  "group": "meiji-japan-history",
+  "name": "FUKUZAWA YUKICHI",
+  "native_name": "福澤 諭吉",
+  "subtitle": "Educator, author and founder of Keio (1835–1901)",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "10 Jan 1835, Osaka"
+    },
+    {
+      "label": "Died",
+      "value": "3 Feb 1901 (66)"
+    },
+    {
+      "label": "Domain",
+      "value": "Nakatsu"
+    },
+    {
+      "label": "Institution",
+      "value": "Keio school, founded 1858"
+    },
+    {
+      "label": "Major work",
+      "value": "An Encouragement of Learning"
+    },
+    {
+      "label": "Occupation",
+      "value": "Educator and public intellectual"
+    }
+  ],
+  "intro": "Fukuzawa argued that education and independent thinking were essential to Japan’s modernization. His legacy also raises questions about the relationship between enlightenment, nationalism and imperialism.",
+  "profile": [
+    "Fukuzawa grew up in a lower-ranking samurai family associated with Nakatsu. He studied Western knowledge through Dutch and later learned English. His journeys to the United States and Europe during the shogunate’s final years exposed him to institutions and ideas beyond Japan.",
+    "His school developed into Keio University, and his publications introduced new approaches to education, government and society. He emphasized practical knowledge and personal independence rather than inherited status. For Fukuzawa, educated individuals could contribute to the independence of Japan itself.",
+    "His thinking was not simply an endorsement of everything Western. He treated civilization as a developing process, but his newspaper also became associated with controversial arguments about Asian modernization. Historians dispute whether he personally authored the unsigned 1885 editorial commonly called On Leaving Asia."
+  ],
+  "timeline": [
+    {
+      "year": "1858",
+      "text": "Founded the school that became Keio University."
+    },
+    {
+      "year": "1860",
+      "text": "Visited the United States."
+    },
+    {
+      "year": "1862",
+      "text": "Traveled to Europe with shogunate mission."
+    },
+    {
+      "year": "1867",
+      "text": "Returned to the United States."
+    },
+    {
+      "year": "1868",
+      "text": "School took name Keio Gijuku."
+    },
+    {
+      "year": "1872",
+      "text": "Began publishing An Encouragement of Learning."
+    },
+    {
+      "year": "1875",
+      "text": "Published An Outline of a Theory of Civilization."
+    },
+    {
+      "year": "1885",
+      "text": "Unsigned On Leaving Asia appeared in his newspaper."
+    }
+  ],
+  "events": [
+    {
+      "id": "fukuzawa-datsua",
+      "date": "March 1885",
+      "title": "On Leaving Asia",
+      "hook": "Can national independence justify imperial attitudes?",
+      "points": [
+        "An unsigned editorial in Fukuzawa’s newspaper advocated distancing Japan from conservative governments in China and Korea.",
+        "It favored alignment with Western civilization.",
+        "The article is commonly attributed to Fukuzawa, but its authorship and contemporary significance are disputed.",
+        "Its reception invites scrutiny of how later interpretations reshape intellectual legacies."
+      ],
+      "image_idea": "White-line newspaper and question mark icon"
+    },
+    {
+      "id": "fukuzawa-learning",
+      "date": "1872 onward",
+      "title": "Encouragement of Learning",
+      "hook": "Why connect knowledge with personal independence?",
+      "points": [
+        "Fukuzawa published essays advocating education and practical knowledge.",
+        "He argued that opportunity should not depend on inherited social rank.",
+        "Learning could help individuals make judgments and act independently.",
+        "The argument linked individual capacities to the independence and advancement of Japan."
+      ],
+      "image_idea": "White-line open book and lamp icon"
+    },
+    {
+      "id": "fukuzawa-overseas-study",
+      "date": "1860–1867",
+      "title": "Learning Abroad",
+      "hook": "What could travel teach that books could not?",
+      "points": [
+        "Fukuzawa traveled to the United States and Europe with shogunate missions.",
+        "He examined institutions, technology and daily life beyond Japan.",
+        "His publications explained unfamiliar practices to Japanese readers.",
+        "He argued that learning foreign methods could help Japan maintain independence."
+      ],
+      "image_idea": "White-line steamship and dictionary icon"
+    },
+    {
+      "id": "fukuzawa-civilization",
+      "date": "1875",
+      "title": "Theory of Civilization",
+      "hook": "Is civilization something a society can learn?",
+      "points": [
+        "Fukuzawa examined civilization as a process involving knowledge, institutions and social conditions.",
+        "He treated material progress alone as insufficient for national development.",
+        "Intellectual independence was central to his understanding of progress.",
+        "His framework illustrates both the attraction and limits of Western models."
+      ],
+      "image_idea": "White-line globe and open book icon"
+    },
+    {
+      "id": "fukuzawa-keio",
+      "date": "1858–1868",
+      "title": "Keio Gijuku",
+      "hook": "Can education change a social hierarchy?",
+      "points": [
+        "Fukuzawa established a private school in 1858, later named Keio Gijuku.",
+        "The institution emphasized practical subjects and Western studies.",
+        "Its approach challenged the privilege attached to inherited social status.",
+        "The school became a lasting center of independent education and intellectual exchange."
+      ],
+      "image_idea": "White-line open book and schoolhouse icon"
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Banknote legacy",
+      "fact": "Fukuzawa appeared on older ¥10,000 banknotes, which remain valid even after new designs were introduced in 2024.",
+      "icon_idea": "Banknote outline"
+    },
+    {
+      "title": "No government post",
+      "fact": "Although he profoundly influenced modern Japan, Fukuzawa held no public office during the Meiji era.",
+      "icon_idea": "Empty official seal"
+    }
+  ],
+  "video": {
+    "title": "Yukichi Fukuzawa and the Founding of Keio University(Subtitles in Japanese and English)（日・英字幕あり）",
+    "channel": "慶應義塾 Keio University",
+    "url": "https://www.youtube.com/watch?v=IrwHfGHb2po"
+  },
+  "read_more": [
+    {
+      "title": "Bank of Japan — Valid Bank of Japan Notes",
+      "url": "https://www.boj.or.jp/en/note_tfjgs/note/valid/issue.htm"
+    },
+    {
+      "title": "Pekka Korhonen — The Meaning of Datsu-A and Japan’s Modern History",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/97A8F279247562591B2F1EFEA3BDE2BC/S1557466013036607a.pdf/leaving_asia_the_meaning_of_datsua_and_japans_modern_history.pdf"
+    }
+  ],
+  "watermark_idea": "Open book",
+  "redacted": [
+    "The famous On Leaving Asia editorial was published anonymously.",
+    "Fukuzawa’s influence came primarily through education and publication, not government office."
+  ],
+  "sources": [
+    {
+      "title": "National Diet Library — Fukuzawa Yukichi",
+      "url": "https://www.ndl.go.jp/portrait/e/datas/185/"
+    },
+    {
+      "title": "Keio University — Life of Yukichi Fukuzawa",
+      "url": "https://www.keio.ac.jp/en/about/philosophy/fukuzawa-en/"
+    },
+    {
+      "title": "Association for Asian Studies — On Leaving Asia, primary source translation",
+      "url": "https://www.educationaboutasia.org/article/id/1384/"
+    }
+  ]
+}

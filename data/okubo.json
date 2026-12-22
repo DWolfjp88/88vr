@@ -1,0 +1,181 @@
+{
+  "id": "okubo",
+  "group": "meiji-japan-history",
+  "name": "ŌKUBO TOSHIMICHI",
+  "native_name": "大久保 利通",
+  "subtitle": "Meiji reformer and Home Minister (1873–1878)",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "26 Sep 1830, Kagoshima"
+    },
+    {
+      "label": "Died",
+      "value": "14 May 1878 (47)"
+    },
+    {
+      "label": "Domain",
+      "value": "Satsuma"
+    },
+    {
+      "label": "Office",
+      "value": "Home Minister, 1873–1878"
+    },
+    {
+      "label": "Mission",
+      "value": "Iwakura Mission deputy envoy"
+    },
+    {
+      "label": "Priority",
+      "value": "Centralization and industrial development"
+    }
+  ],
+  "intro": "Ōkubo helped overthrow the Tokugawa shogunate and establish a centralized Meiji state. His reforms accelerated modernization while strengthening the authority of a narrow political elite.",
+  "profile": [
+    "Raised in Satsuma, Ōkubo advanced through domain politics alongside Saigō Takamori. He initially favored cooperation between the imperial court and shogunate, but shifted toward ending Tokugawa rule. His alliance-building and work with Iwakura Tomomi helped establish the imperial government in 1868.",
+    "Ōkubo supported the elimination of feudal domains and the creation of centrally governed prefectures. His experiences on the Iwakura Mission reinforced the importance of domestic institutional development. As Home Minister, he promoted industrial growth and helped administer major fiscal and social reforms.",
+    "His vision of national strength required resources and political control. He opposed a proposed mission to Korea in 1873, prioritizing internal reform rather than renouncing expansion altogether. The defeat of former samurai uprisings revealed the coercive side of state-building, and he was assassinated in 1878."
+  ],
+  "timeline": [
+    {
+      "year": "1866",
+      "text": "Supported the Satsuma–Chōshū Alliance."
+    },
+    {
+      "year": "1868",
+      "text": "Helped establish imperial government."
+    },
+    {
+      "year": "1869",
+      "text": "Supported return of domain lands and people."
+    },
+    {
+      "year": "1871",
+      "text": "Supported abolition of domains; joined Iwakura Mission."
+    },
+    {
+      "year": "1873",
+      "text": "Returned to Japan; opposed Korea proposal."
+    },
+    {
+      "year": "1873",
+      "text": "Became Home Minister; advanced domestic reforms."
+    },
+    {
+      "year": "1877",
+      "text": "Government suppressed Satsuma Rebellion."
+    },
+    {
+      "year": "1878",
+      "text": "Assassinated by discontented former samurai."
+    }
+  ],
+  "events": [
+    {
+      "id": "okubo-iwakura",
+      "date": "1871–1873",
+      "title": "Iwakura Mission",
+      "hook": "Why study foreign institutions?",
+      "points": [
+        "Ōkubo traveled with Iwakura Tomomi as a deputy envoy.",
+        "The mission studied Western administration, industry, education and culture.",
+        "It sought treaty revision but did not achieve immediate renegotiation.",
+        "Comparative observation encouraged selective adaptation rather than wholesale imitation."
+      ],
+      "image_idea": "White-line steamship and open notebook icon"
+    },
+    {
+      "id": "okubo-state-building",
+      "date": "1873–1878",
+      "title": "Industrial State Building",
+      "hook": "Who paid for rapid modernization?",
+      "points": [
+        "Ōkubo became Home Minister and promoted government-backed industrial development.",
+        "Land tax reform strengthened public revenue and changed agricultural obligations.",
+        "Central authority supported infrastructure and new economic institutions.",
+        "The government also suppressed resistance, revealing conflicts over modernization’s costs."
+      ],
+      "image_idea": "White-line factory and tax ledger icon"
+    },
+    {
+      "id": "okubo-restoration",
+      "date": "1866–1868",
+      "title": "Restoration Coalition",
+      "hook": "Why did Satsuma abandon Tokugawa rule?",
+      "points": [
+        "Ōkubo shifted from cooperation with the shogunate toward imperial restoration.",
+        "Satsuma and Chōshū formed an alliance against shogunal authority.",
+        "He helped Iwakura organize the political transfer of power to the imperial court.",
+        "Victory created opportunities for new institutions, but did not immediately establish democracy."
+      ],
+      "image_idea": "White-line interlocking domain crests icon"
+    },
+    {
+      "id": "okubo-korea-debate",
+      "date": "1873",
+      "title": "Korea Debate",
+      "hook": "Why prioritize domestic reform over intervention?",
+      "points": [
+        "Saigō supported sending a diplomatic mission to Korea amid tensions.",
+        "Ōkubo opposed the proposal, arguing that domestic priorities demanded attention.",
+        "The government postponed the mission, prompting Saigō and allies to resign.",
+        "The division concerned timing and priorities, not a simple contrast between peace and aggression."
+      ],
+      "image_idea": "White-line two opposing speech bubbles icon"
+    },
+    {
+      "id": "okubo-prefectures",
+      "date": "1869–1871",
+      "title": "Abolition of Domains",
+      "hook": "How could Japan become a unified state?",
+      "points": [
+        "Meiji leaders secured the return of domain lands and subjects to imperial control.",
+        "Ōkubo helped replace domains with prefectures in 1871.",
+        "Appointed officials administered the new units under central authority.",
+        "The reforms weakened daimyo autonomy and increased the state’s capacity to govern."
+      ],
+      "image_idea": "White-line prefecture map divided into cells icon"
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Long letter",
+      "fact": "An archived letter Ōkubo wrote to Itō in February 1877 measures about 4.8 metres in length.",
+      "icon_idea": "Unrolled scroll"
+    }
+  ],
+  "video": {
+    "title": "Japan's Home Run: The Meiji Restoration",
+    "channel": "OER Project",
+    "url": "https://www.youtube.com/watch?v=tfyEGBJ1INA"
+  },
+  "read_more": [
+    {
+      "title": "National Diet Library — Iwakura Mission",
+      "url": "https://www.ndl.go.jp/modern/e/cha1/description07.html"
+    },
+    {
+      "title": "National Diet Library — Ōkubo’s Opinion on Constitutional Government and the Korea Debate",
+      "url": "https://www.ndl.go.jp/modern/e/cha1/description08.html"
+    }
+  ],
+  "watermark_idea": "Factory gear",
+  "redacted": [
+    "Ōkubo submitted a resignation letter during the 1873 Korea debate.",
+    "His constitutional proposals sought institutions adapted to Japanese traditions."
+  ],
+  "sources": [
+    {
+      "title": "National Diet Library — Ōkubo Toshimichi",
+      "url": "https://www.ndl.go.jp/portrait/e/datas/32/"
+    },
+    {
+      "title": "National Diet Library — Autograph manuscripts of Meiji Restoration leaders",
+      "url": "https://www.ndl.go.jp/en/jikihitsu/part2/s1_2"
+    },
+    {
+      "title": "Columbia University — Meiji Restoration and Modernization",
+      "url": "https://afe.easia.columbia.edu/special/japan_1750_meiji.htm"
+    }
+  ]
+}

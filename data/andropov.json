@@ -1,0 +1,188 @@
+{
+  "id": "andropov",
+  "group": "cold-war-ussr",
+  "name": "YURI ANDROPOV",
+  "native_name": "Юрий Владимирович Андропов",
+  "subtitle": "Soviet General Secretary, 1982–1984",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "15 Jun 1914, Stavropol region"
+    },
+    {
+      "label": "Died",
+      "value": "9 Feb 1984, Moscow (69)"
+    },
+    {
+      "label": "Party",
+      "value": "Soviet Communist Party"
+    },
+    {
+      "label": "General Secretary",
+      "value": "1982–1984"
+    },
+    {
+      "label": "KGB chairman",
+      "value": "1967–1982"
+    },
+    {
+      "label": "Diplomatic post",
+      "value": "Ambassador to Hungary"
+    }
+  ],
+  "intro": "Andropov brought intelligence experience to Soviet leadership. He sought greater economic discipline while defending one-party rule during a renewed period of Cold War confrontation.",
+  "profile": [
+    "Andropov advanced through the communist youth organization, party administration and diplomacy. As ambassador to Hungary during the 1956 revolution, he supported Soviet intervention. He later headed the KGB for fifteen years, overseeing intelligence work and measures against political dissent.",
+    "After Brezhnev’s death, Andropov attempted to improve economic performance, challenge corruption and tighten discipline. He promoted younger officials, including Gorbachev, but did not dismantle the political system. Relations with Washington deteriorated in 1983. Illness curtailed his ability to implement reforms, and he died after a short tenure."
+  ],
+  "timeline": [
+    {
+      "year": "1939",
+      "text": "Joined the Communist Party."
+    },
+    {
+      "year": "1954",
+      "text": "Became Soviet ambassador to Hungary."
+    },
+    {
+      "year": "1956",
+      "text": "Supported intervention against the Hungarian Revolution."
+    },
+    {
+      "year": "1967",
+      "text": "Appointed KGB chairman."
+    },
+    {
+      "year": "1979",
+      "text": "Backed Soviet intervention in Afghanistan."
+    },
+    {
+      "year": "1982",
+      "text": "Succeeded Brezhnev as General Secretary."
+    },
+    {
+      "year": "1983",
+      "text": "Pursued anti-corruption and labor-discipline campaigns."
+    },
+    {
+      "year": "1983",
+      "text": "Exchanged letters with American schoolgirl Samantha Smith."
+    },
+    {
+      "year": "1984",
+      "text": "Died in office; Chernenko succeeded him."
+    }
+  ],
+  "events": [
+    {
+      "id": "andropov-hungary",
+      "date": "1954–1957",
+      "title": "Ambassador in Hungary",
+      "hook": "How did diplomacy serve Soviet control?",
+      "points": [
+        "Andropov served as Soviet ambassador during Hungary’s 1956 revolution.",
+        "He reported developments to Moscow and supported intervention against the uprising.",
+        "The resulting Soviet-backed government preserved Hungary’s position in the Eastern bloc.",
+        "The episode reveals how diplomacy, ideology and coercion worked together within the Soviet alliance."
+      ],
+      "image_idea": "Simple embassy seal and Hungarian flag."
+    },
+    {
+      "id": "andropov-kgb",
+      "date": "1967–1982",
+      "title": "KGB Leadership",
+      "hook": "What happens when dissent becomes a security issue?",
+      "points": [
+        "Andropov became chairman of the Soviet state security agency in 1967.",
+        "The KGB pursued intelligence abroad and investigated opposition within the Soviet Union.",
+        "Dissidents experienced surveillance, imprisonment, exile and other forms of repression.",
+        "The security apparatus protected party authority while suppressing independent political life."
+      ],
+      "image_idea": "Simple stamped classified-file icon."
+    },
+    {
+      "id": "andropov-afghanistan-memo",
+      "date": "December 1979",
+      "title": "The Afghanistan Decision",
+      "hook": "Who influenced Brezhnev behind closed doors?",
+      "points": [
+        "The Soviet leadership faced instability in an allied Afghan government.",
+        "Andropov submitted a private memorandum advocating Soviet intervention.",
+        "A small circle of senior officials approved intervention with limited wider deliberation.",
+        "The episode illustrates how secret decision-making shaped a consequential Cold War commitment."
+      ],
+      "image_idea": "Simple sealed memorandum marked 1979."
+    },
+    {
+      "id": "andropov-economic-discipline",
+      "date": "1982–1984",
+      "title": "Discipline and Reform",
+      "hook": "Could bureaucracy reform itself?",
+      "points": [
+        "Andropov inherited a slowing economy and entrenched party networks.",
+        "His leadership promoted workplace discipline and investigations into corruption.",
+        "He encouraged some experimentation and advanced younger officials within the existing system.",
+        "The limited changes exposed structural problems that Gorbachev would later confront more radically."
+      ],
+      "image_idea": "Simple timecard and ledger icon."
+    },
+    {
+      "id": "andropov-renewed-rivalry",
+      "date": "1983",
+      "title": "Renewed Cold War Tension",
+      "hook": "Why did fear undermine negotiation?",
+      "points": [
+        "Relations with the United States worsened amid military competition and hostile rhetoric.",
+        "Soviet public statements framed American policies as a threat to security.",
+        "Soviet citizens expressed hopes for peace, even as official confrontation intensified.",
+        "The period illustrates the security dilemma: defensive claims on either side could increase mutual fear."
+      ],
+      "image_idea": "Simple two-sided diplomatic telephone icon."
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Pen pal",
+      "fact": "In 1983, Andropov replied to a letter from ten-year-old American Samantha Smith and invited her to visit the Soviet Union. She traveled there that summer.",
+      "icon_idea": "Handwritten envelope"
+    }
+  ],
+  "video": {
+    "title": "USA Presidential Elections B, The Death of President Andropov, US/Soviet Arms Talks",
+    "channel": "AP Archive",
+    "url": "https://www.youtube.com/watch?v=DP4VQa2RA_8"
+  },
+  "read_more": [
+    {
+      "title": "National Security Archive — Politburo resolution on Afghanistan, 1979",
+      "url": "https://nsarchive.gwu.edu/document/18119-document-6-situation-december-12-1979"
+    }
+  ],
+  "watermark_idea": "Sealed intelligence file",
+  "redacted": [
+    "Andropov privately advocated intervention in a memorandum to Brezhnev.",
+    "Secret Soviet reports recorded citizens’ fears of nuclear war."
+  ],
+  "sources": [
+    {
+      "title": "Spencer C. Tucker, ed. — Encyclopedia of the Cold War, Andropov",
+      "url": "https://www.sas.rochester.edu/his/sites/campus-history/History/The_Encyclopedia_of_The_Cold_War_A_Polit.pdf#page=118"
+    },
+    {
+      "title": "Library of Congress — Soviet Union: A Country Study",
+      "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/so/sovietunioncount00zick/sovietunioncount00zick.pdf#page=144"
+    },
+    {
+      "title": "National Security Archive — Andropov memorandum on Afghanistan",
+      "url": "https://nsarchive.gwu.edu/document/19777-national-security-archive-doc-12-personal"
+    },
+    {
+      "title": "National Security Archive — Secret report on reactions to Andropov, 1983",
+      "url": "https://nsarchive.gwu.edu/document/17315-document-14-central-committee-communist"
+    },
+    {
+      "title": "Maine State Museum — Samantha Smith",
+      "url": "https://mainestatemuseum.org/news-videos-and-stories/samantha-smith-americas-youngest-ambassador/"
+    }
+  ]
+}

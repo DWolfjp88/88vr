@@ -1,0 +1,188 @@
+{
+  "id": "johnson",
+  "group": "cold-war-usa",
+  "name": "LYNDON B. JOHNSON",
+  "native_name": "",
+  "subtitle": "36th President of the United States",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "27 Aug 1908, near Stonewall, Texas"
+    },
+    {
+      "label": "Died",
+      "value": "22 Jan 1973 (64)"
+    },
+    {
+      "label": "Party",
+      "value": "Democratic"
+    },
+    {
+      "label": "Presidency",
+      "value": "1963–1969"
+    },
+    {
+      "label": "Previous role",
+      "value": "Vice President"
+    }
+  ],
+  "intro": "Johnson transformed American social policy while escalating the Vietnam War. His presidency exposes the tension between ambitious domestic reform and costly global commitments.",
+  "profile": [
+    "A former teacher and powerful Senate majority leader from Texas, Johnson succeeded Kennedy in November 1963. He used legislative experience to extend civil rights protections and build the Great Society, including health and antipoverty programs. Political pressure from civil rights activists was central to these achievements.",
+    "Abroad, Johnson feared the consequences of abandoning South Vietnam and expanded American military involvement. The war increasingly strained his domestic agenda, public trust and international reputation. His legacy combines landmark reform with grave strategic errors, illustrating the challenges of managing domestic change during international conflict."
+  ],
+  "timeline": [
+    {
+      "year": "1937",
+      "text": "Entered the House of Representatives."
+    },
+    {
+      "year": "1955",
+      "text": "Became Senate majority leader."
+    },
+    {
+      "year": "1963",
+      "text": "Succeeded Kennedy as president."
+    },
+    {
+      "year": "1964",
+      "text": "Signed Civil Rights Act; Congress passed Tonkin Resolution."
+    },
+    {
+      "year": "1965",
+      "text": "Expanded Vietnam War; signed Voting Rights Act."
+    },
+    {
+      "year": "1967",
+      "text": "Met Soviet Premier Kosygin at Glassboro."
+    },
+    {
+      "year": "1968",
+      "text": "Tet Offensive; announced he would not seek another term."
+    },
+    {
+      "year": "1968",
+      "text": "Nuclear Non-Proliferation Treaty opened for signature."
+    },
+    {
+      "year": "1969",
+      "text": "Nixon inherited the Vietnam War."
+    }
+  ],
+  "events": [
+    {
+      "id": "civil-rights-act",
+      "date": "July 1964",
+      "title": "Civil Rights Act",
+      "hook": "How did racial injustice affect American credibility?",
+      "points": [
+        "Civil rights activists challenged segregation through sustained organizing and protest.",
+        "Johnson pushed Kennedy’s pending legislation through Congress and signed it into law.",
+        "The act outlawed discrimination in public accommodations and employment on specified grounds.",
+        "Racial inequality had undermined American claims to democratic leadership abroad; reform addressed, but did not eliminate, this contradiction."
+      ],
+      "image_idea": "Public-domain photograph of Johnson signing the Civil Rights Act."
+    },
+    {
+      "id": "gulf-of-tonkin",
+      "date": "August 1964",
+      "title": "Gulf of Tonkin",
+      "hook": "What happens when evidence is contested?",
+      "points": [
+        "Reports of naval incidents near North Vietnam prompted Johnson to request congressional authority.",
+        "A later NSA historical study concluded the reported second attack had not occurred.",
+        "Congress authorized broad military action without formally declaring war.",
+        "The resolution enabled escalation and remains a case study in intelligence, oversight and executive power."
+      ],
+      "image_idea": "Simple document icon marked Congressional Resolution."
+    },
+    {
+      "id": "rolling-thunder",
+      "date": "March 1965–1968",
+      "title": "Operation Rolling Thunder",
+      "hook": "Could military pressure force negotiation?",
+      "points": [
+        "Johnson approved a sustained bombing campaign against North Vietnam in 1965.",
+        "The administration aimed to weaken Hanoi’s ability and willingness to support the southern insurgency.",
+        "At the same time, American ground involvement grew substantially.",
+        "The campaign failed to compel Hanoi to accept Washington’s terms and deepened the war’s political and human costs."
+      ],
+      "image_idea": "A simple map of North and South Vietnam, without military detail."
+    },
+    {
+      "id": "tet-offensive",
+      "date": "January 1968",
+      "title": "Tet Offensive",
+      "hook": "Why did battlefield success damage credibility?",
+      "points": [
+        "Communist forces launched a major offensive across South Vietnam during Tet.",
+        "American and South Vietnamese forces repelled the main offensive, but the fighting contradicted official optimism.",
+        "Televised coverage and public skepticism intensified pressure for a change in strategy.",
+        "Johnson announced a partial bombing halt and withdrew from the presidential race that March."
+      ],
+      "image_idea": "Public-domain photograph of Johnson giving his March 1968 address."
+    },
+    {
+      "id": "npt",
+      "date": "July 1968",
+      "title": "Non-Proliferation Treaty",
+      "hook": "Can rivals cooperate during a war?",
+      "points": [
+        "The United States and Soviet Union supported a treaty limiting the further spread of nuclear weapons.",
+        "The treaty opened for signature in 1968 and entered into force in 1970.",
+        "It paired non-proliferation obligations with peaceful nuclear cooperation and commitments toward disarmament.",
+        "The agreement showed that superpower cooperation remained possible despite Vietnam and wider rivalry."
+      ],
+      "image_idea": "Simple treaty icon with a globe."
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Teacher first",
+      "fact": "Before entering national politics, Johnson taught at Welhausen School in Cotulla, Texas, where many pupils were Mexican American and lived in poverty.",
+      "icon_idea": "Chalkboard"
+    }
+  ],
+  "video": {
+    "title": "Lyndon B. Johnson | 60-Second Presidents | PBS",
+    "channel": "PBS Presidents",
+    "url": "https://www.youtube.com/watch?v=czXtHe6i5ww"
+  },
+  "read_more": [
+    {
+      "title": "Office of the Historian — Gulf of Tonkin Resolution",
+      "url": "https://history.state.gov/milestones/1961-1968/gulf-of-tonkin"
+    },
+    {
+      "title": "United Nations — Nuclear Non-Proliferation Treaty",
+      "url": "https://legal.un.org/avl/HA/tnpt/tnpt.html"
+    }
+  ],
+  "watermark_idea": "Oval Office telephone",
+  "redacted": [
+    "An NSA study concluded the reported second Tonkin attack never occurred.",
+    "Johnson privately recorded numerous White House telephone conversations."
+  ],
+  "sources": [
+    {
+      "title": "LBJ Presidential Library — A Full Life and Lasting Legacy",
+      "url": "https://www.lbjlibrary.org/life-and-legacy/timeline"
+    },
+    {
+      "title": "Miller Center — Life Before the Presidency",
+      "url": "https://millercenter.org/president/lbjohnson/life-before-the-presidency"
+    },
+    {
+      "title": "Miller Center — Foreign Affairs",
+      "url": "https://millercenter.org/president/lbjohnson/foreign-affairs"
+    },
+    {
+      "title": "Miller Center — Key Events",
+      "url": "https://millercenter.org/president/lbjohnson/key-events"
+    },
+    {
+      "title": "NSA — Robert Hanyok, The Gulf of Tonkin Mystery (declassified study)",
+      "url": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/gulf-of-tonkin/articles/release-1/rel1_skunks_bogies.pdf"
+    }
+  ]
+}

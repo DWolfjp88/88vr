@@ -1,0 +1,181 @@
+{
+ "id": "mishima",
+ "group": "meiji-japan-culture",
+ "name": "YUKIO MISHIMA",
+ "native_name": "三島 由紀夫",
+ "subtitle": "Novelist, playwright and essayist (1925–1970)",
+ "facts": [
+  {
+   "label": "Born",
+   "value": "14 Jan 1925, Tokyo"
+  },
+  {
+   "label": "Died",
+   "value": "25 Nov 1970 (45)"
+  },
+  {
+   "label": "Birth name",
+   "value": "Kimitake Hiraoka"
+  },
+  {
+   "label": "Education",
+   "value": "University of Tokyo, law"
+  },
+  {
+   "label": "Breakthrough",
+   "value": "Confessions of a Mask, 1949"
+  },
+  {
+   "label": "Final cycle",
+   "value": "The Sea of Fertility"
+  }
+ ],
+ "intro": "Yukio Mishima explored identity, beauty, social expectations and the tensions between tradition and modernization. His literature and controversial political commitments illuminate competing visions of Japan after the Second World War.",
+ "profile": [
+  "Born Kimitake Hiraoka, Mishima began writing young and published his first book during the war. He studied law and briefly worked in the Japanese finance ministry before becoming a full-time writer. Confessions of a Mask established him as a distinctive literary voice in 1949.",
+  "Mishima experimented across novels, essays, plays and film. His works repeatedly question identity, desire, social expectations and the relationship between beauty and power. They also portray a Japan whose older cultural traditions coexist uneasily with industrial society and international influences.",
+  "Mishima’s later nationalism and opposition to aspects of postwar Japan were controversial and did not represent a national consensus. He advocated a more central political role for the emperor, but failed to gain support for his demands. He died by suicide in November 1970; his final novel appeared posthumously."
+ ],
+ "timeline": [
+  {
+   "year": "1925",
+   "text": "Born in Tokyo as Kimitake Hiraoka."
+  },
+  {
+   "year": "1944",
+   "text": "Published The Forest in Full Bloom."
+  },
+  {
+   "year": "1947",
+   "text": "Graduated from Tokyo Imperial University."
+  },
+  {
+   "year": "1949",
+   "text": "Published Confessions of a Mask."
+  },
+  {
+   "year": "1954",
+   "text": "Published The Sound of Waves."
+  },
+  {
+   "year": "1956",
+   "text": "Published The Temple of the Golden Pavilion."
+  },
+  {
+   "year": "1960",
+   "text": "Published After the Banquet."
+  },
+  {
+   "year": "1970",
+   "text": "Died aged forty-five; final novel appeared in 1971."
+  }
+ ],
+ "events": [
+  {
+   "id": "mishima-after-banquet",
+   "date": "1960",
+   "title": "After the Banquet",
+   "hook": "What happens when private life meets politics?",
+   "points": [
+    "A successful restaurant owner marries a former diplomat and supports his political ambitions.",
+    "Their contrasting values create tension between business, family life and public reputation.",
+    "The novel examines agency, class and gender within political competition.",
+    "It also provoked a major legal controversy over personal privacy in Japan."
+   ],
+   "image_idea": "White-line ballot box and serving tray icon"
+  },
+  {
+   "id": "mishima-confessions",
+   "date": "1949",
+   "title": "Confessions of a Mask",
+   "hook": "Why might someone conceal their identity?",
+   "points": [
+    "A young narrator navigates same-sex attraction and the pressure to conform to social expectations.",
+    "He constructs a public identity that conceals parts of his private self.",
+    "The novel challenges assumptions about masculinity and belonging.",
+    "Published shortly after defeat, it reflects the uncertainties of a changing society."
+   ],
+   "image_idea": "White-line theatrical mask icon"
+  },
+  {
+   "id": "mishima-golden-pavilion",
+   "date": "1956",
+   "title": "The Golden Pavilion",
+   "hook": "Can admiration become a destructive obsession?",
+   "points": [
+    "In The Temple of the Golden Pavilion, a young acolyte becomes obsessed with a temple’s beauty.",
+    "The novel draws on the burning of Kyoto’s Golden Pavilion in 1950.",
+    "Mishima examines the gap between idealized beauty and lived experience.",
+    "The work raises questions about cultural heritage and the psychological pressures of postwar society."
+   ],
+   "image_idea": "White-line golden pavilion outline icon"
+  },
+  {
+   "id": "mishima-sea-fertility",
+   "date": "1965–1971",
+   "title": "The Sea of Fertility",
+   "hook": "Can one life illuminate a changing nation?",
+   "points": [
+    "Four linked novels follow a man who encounters people he believes are connected through reincarnation.",
+    "The narrative spans much of Japan’s twentieth-century transformation.",
+    "It examines aristocratic values, political radicalism, war and consumer society.",
+    "The cycle questions whether cultural continuity can survive large-scale social and political change."
+   ],
+   "image_idea": "White-line four linked circles icon"
+  },
+  {
+   "id": "mishima-sound-waves",
+   "date": "1954",
+   "title": "The Sound of Waves",
+   "hook": "Can community expectations shape personal freedom?",
+   "points": [
+    "A young fisherman falls in love with the daughter of a prosperous family.",
+    "Gossip and social expectations place their relationship under pressure.",
+    "The novel depicts a close-knit island community and the importance of work.",
+    "Its rural setting provides a contrast to rapidly urbanizing postwar Japan."
+   ],
+   "image_idea": "White-line wave and fishing boat icon"
+  }
+ ],
+ "easter_eggs": [
+  {
+   "title": "Many artistic roles",
+   "fact": "Mishima was not only a writer. He also acted and adapted the conventions of classical Nō theater into modern plays.",
+   "icon_idea": "Theater mask"
+  }
+ ],
+ "video": {
+  "title": "Yukio Mishima",
+  "channel": "equalityforum",
+  "url": "https://www.youtube.com/watch?v=kKwk9BOCfdU"
+ },
+ "read_more": [
+  {
+   "title": "Penguin Random House — The Sound of Waves, authorized English excerpt",
+   "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780307834348"
+  },
+  {
+   "title": "Yukio Mishima Literary Museum — Official collection",
+   "url": "https://www.mishimayukio.jp/en/"
+  }
+ ],
+ "watermark_idea": "theater mask",
+ "redacted": [
+  "Mishima supported himself briefly as a finance ministry official.",
+  "After the Banquet prompted a landmark privacy dispute."
+ ],
+ "sources": [
+  {
+   "title": "Encyclopaedia Britannica — Yukio Mishima",
+   "url": "https://www.britannica.com/biography/Yukio-Mishima"
+  },
+  {
+   "title": "Penguin Random House — Yukio Mishima, author biography",
+   "url": "https://www.penguinrandomhouse.com/authors/20849/yukio-mishima/"
+  },
+  {
+   "title": "Bunkyo University Repository — After the Banquet and Privacy (Japanese research article)",
+   "url": "https://bunkyo.repo.nii.ac.jp/record/3454/files/BKSJ180005.pdf"
+  }
+ ]
+}

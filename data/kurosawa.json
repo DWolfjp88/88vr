@@ -1,0 +1,182 @@
+{
+  "id": "kurosawa",
+  "group": "meiji-japan-culture",
+  "name": "AKIRA KUROSAWA",
+  "native_name": "黒澤 明",
+  "subtitle": "Film director and screenwriter (1910–1998)",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "23 Mar 1910, Tokyo"
+    },
+    {
+      "label": "Died",
+      "value": "6 Sep 1998 (88)"
+    },
+    {
+      "label": "Debut",
+      "value": "Sanshirō Sugata, 1943"
+    },
+    {
+      "label": "Major award",
+      "value": "Venice Golden Lion, 1951"
+    },
+    {
+      "label": "Frequent collaborator",
+      "value": "Toshirō Mifune"
+    },
+    {
+      "label": "Signature genre",
+      "value": "Historical drama and social cinema"
+    }
+  ],
+  "intro": "Akira Kurosawa transformed Japanese film through historical drama, social criticism and innovative storytelling. His films encourage historians to question authority, testimony and the ways the past is represented.",
+  "profile": [
+    "Kurosawa initially pursued painting before becoming an assistant director in 1936. He made his directorial debut in 1943 and gained prominence in the postwar era. He used films about contemporary society as well as historical settings to explore power and individual responsibility.",
+    "Rashōmon brought Japanese cinema greater international recognition after winning the Golden Lion in Venice in 1951. Kurosawa often collaborated with actor Toshirō Mifune, whose physical and emotional performances animated complex characters. Their historical films challenged simplistic images of heroic warriors.",
+    "His films adapted ideas from Japanese history and literature alongside Western theater and cinema. Kurosawa reworked Shakespeare in Throne of Blood and Ran, demonstrating that cultural influence could travel in both directions. His approach influenced directors internationally without erasing the particular character of Japanese cinema."
+  ],
+  "timeline": [
+    {
+      "year": "1936",
+      "text": "Began working as an assistant director."
+    },
+    {
+      "year": "1943",
+      "text": "Directed Sanshirō Sugata, his first feature."
+    },
+    {
+      "year": "1948",
+      "text": "Directed Drunken Angel with Toshirō Mifune."
+    },
+    {
+      "year": "1950",
+      "text": "Released Rashōmon to Japanese audiences."
+    },
+    {
+      "year": "1952",
+      "text": "Directed Ikiru, a study of ordinary civic life."
+    },
+    {
+      "year": "1954",
+      "text": "Released Seven Samurai."
+    },
+    {
+      "year": "1961",
+      "text": "Released Yojimbo."
+    },
+    {
+      "year": "1985",
+      "text": "Directed Ran, inspired by Shakespeare’s King Lear."
+    }
+  ],
+  "events": [
+    {
+      "id": "kurosawa-seven-samurai",
+      "date": "1954",
+      "title": "Seven Samurai",
+      "hook": "Who really holds power in a village?",
+      "points": [
+        "Farmers hire masterless warriors to defend their village from bandits.",
+        "The warriors and villagers depend on one another despite their unequal social positions.",
+        "The story complicates romantic ideas of samurai honor and heroism.",
+        "Its setting evokes the instability of Japan’s sixteenth-century civil wars."
+      ],
+      "image_idea": "White-line rice stalk and castle gate icon"
+    },
+    {
+      "id": "kurosawa-ran",
+      "date": "1985",
+      "title": "Ran",
+      "hook": "Why can a powerful family destroy itself?",
+      "points": [
+        "An aging warlord divides his territory among three sons.",
+        "Their rivalry undermines the order he hoped to preserve.",
+        "Kurosawa adapts Shakespeare’s King Lear into a Japanese historical setting.",
+        "The film explores warfare, succession and the destructive consequences of unchecked ambition."
+      ],
+      "image_idea": "White-line three torn banners icon"
+    },
+    {
+      "id": "kurosawa-rashomon",
+      "date": "1950",
+      "title": "Rashōmon",
+      "hook": "Can witnesses tell different truths?",
+      "points": [
+        "A crime is described through accounts that contradict each other.",
+        "The film adapts two stories by Ryūnosuke Akutagawa.",
+        "Its fragmented storytelling questions the reliability of testimony and memory.",
+        "It helped bring Japanese cinema to international audiences during postwar reconstruction."
+      ],
+      "image_idea": "White-line broken mirror and speech bubbles icon"
+    },
+    {
+      "id": "kurosawa-yojimbo",
+      "date": "1961",
+      "title": "Yojimbo",
+      "hook": "What happens when authority serves private interests?",
+      "points": [
+        "A wandering swordsman arrives in a town dominated by rival factions.",
+        "He manipulates competing groups for his own purposes.",
+        "The dark humor challenges the ideal of the selfless warrior.",
+        "The late Tokugawa setting invites questions about disorder, commerce and political legitimacy."
+      ],
+      "image_idea": "White-line two opposing banners icon"
+    },
+    {
+      "id": "kurosawa-ikiru",
+      "date": "1952",
+      "title": "Ikiru",
+      "hook": "Can one official make a difference?",
+      "points": [
+        "A civil servant confronting mortality tries to accomplish something meaningful.",
+        "He works to convert a neglected space into a playground.",
+        "The film examines bureaucracy and the responsibilities of ordinary citizens.",
+        "It offers a perspective on public institutions in postwar Japan."
+      ],
+      "image_idea": "White-line swing and office ledger icon"
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "From canvas",
+      "fact": "Kurosawa aspired to become a painter before joining the film industry. His artistic training informed the visual composition of his movies.",
+      "icon_idea": "Paintbrush"
+    },
+    {
+      "title": "Global remake",
+      "fact": "Seven Samurai was reworked into the American western The Magnificent Seven in 1960.",
+      "icon_idea": "Film reel"
+    }
+  ],
+  "video": {
+    "title": "Mark Kermode reviews Rashomon (1950) | BFI Player",
+    "channel": "BFI",
+    "url": "https://www.youtube.com/watch?v=i6rtqpD6miA"
+  },
+  "read_more": [
+    {
+      "title": "BFI — Seven Samurai and Kurosawa’s filmography",
+      "url": "https://www.bfi.org.uk/lists/akira-kurosawa-10-essential-films"
+    }
+  ],
+  "watermark_idea": "film reel",
+  "redacted": [
+    "Rashōmon won its Venice Golden Lion one year after its Japanese release.",
+    "Ran adapts Shakespeare but places its conflicts in a Japanese historical world."
+  ],
+  "sources": [
+    {
+      "title": "Encyclopaedia Britannica — Kurosawa Akira",
+      "url": "https://www.britannica.com/biography/Kurosawa-Akira"
+    },
+    {
+      "title": "Japan Foundation — Akira Kurosawa, Japanese Film Database",
+      "url": "https://jfdb.jp/en/person/1372"
+    },
+    {
+      "title": "Japan Art Association — Kurosawa, Praemium Imperiale",
+      "url": "https://www.praemiumimperiale.org/en/laureate/kurosawa/"
+    }
+  ]
+}

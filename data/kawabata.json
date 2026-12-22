@@ -1,0 +1,186 @@
+{
+  "id": "kawabata",
+  "group": "meiji-japan-culture",
+  "name": "YASUNARI KAWABATA",
+  "native_name": "川端 康成",
+  "subtitle": "Novelist and Nobel laureate (1899–1972)",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "14 Jun 1899, Osaka"
+    },
+    {
+      "label": "Died",
+      "value": "16 Apr 1972 (72)"
+    },
+    {
+      "label": "Education",
+      "value": "Tokyo Imperial University"
+    },
+    {
+      "label": "Literary movement",
+      "value": "Shinkankaku-ha (Neosensualists)"
+    },
+    {
+      "label": "Major novel",
+      "value": "Snow Country"
+    },
+    {
+      "label": "Nobel Prize",
+      "value": "Literature, 1968"
+    }
+  ],
+  "intro": "Yasunari Kawabata explored memory, beauty and loss through carefully observed details of everyday life. His novels combine modern literary experimentation with Japanese cultural traditions, offering a distinctive approach to social and historical change.",
+  "profile": [
+    "Kawabata was born in Osaka and lost his parents while very young. Raised by relatives, he developed an interest in literature and eventually graduated from Tokyo Imperial University. He helped establish the magazine Bungei Jidai, which became associated with a new experimental literary movement.",
+    "His modernist approach emphasized fleeting impressions, sensory detail and fragmented experiences. Works such as Snow Country and The Izu Dancer explore encounters shaped by social differences and the passage of time. His fiction resists explaining every feeling explicitly, leaving room for readers to interpret silence and ambiguity.",
+    "After the Second World War, Kawabata continued to examine family relationships and inherited aesthetic practices. He became the first Japanese recipient of the Nobel Prize in Literature in 1968. His achievement encouraged international readership of Japanese literature but should not be mistaken for a single definition of Japanese identity."
+  ],
+  "timeline": [
+    {
+      "year": "1899",
+      "text": "Born in Osaka."
+    },
+    {
+      "year": "1924",
+      "text": "Graduated from university; helped establish Bungei Jidai."
+    },
+    {
+      "year": "1926",
+      "text": "Published The Izu Dancer."
+    },
+    {
+      "year": "1935–1947",
+      "text": "Worked on successive versions of Snow Country."
+    },
+    {
+      "year": "1949–1954",
+      "text": "Serialized The Sound of the Mountain."
+    },
+    {
+      "year": "1961–1962",
+      "text": "Published The Old Capital."
+    },
+    {
+      "year": "1968",
+      "text": "Received the Nobel Prize in Literature."
+    },
+    {
+      "year": "1972",
+      "text": "Died aged seventy-two."
+    }
+  ],
+  "events": [
+    {
+      "id": "kawabata-thousand-cranes",
+      "date": "1949–1951",
+      "title": "Thousand Cranes",
+      "hook": "Can cherished traditions carry painful memories?",
+      "points": [
+        "The lives of several characters become entangled through relationships inherited from a previous generation.",
+        "Objects associated with the tea ceremony acquire personal and emotional significance.",
+        "The novel explores memory, desire and the uncertain meaning of refinement.",
+        "It questions whether the beauty of a tradition guarantees ethical conduct."
+      ],
+      "image_idea": "White-line folded crane and tea bowl icon"
+    },
+    {
+      "id": "kawabata-izu-dancer",
+      "date": "1926",
+      "title": "The Izu Dancer",
+      "hook": "Can a brief encounter overcome social distance?",
+      "points": [
+        "A young student meets a traveling troupe of entertainers while visiting the Izu Peninsula.",
+        "His friendship with a young dancer temporarily bridges differences in social position.",
+        "The story explores solitude, transient companionship and personal growth.",
+        "It reflects tensions between education, class and mobility in modern Japan."
+      ],
+      "image_idea": "White-line mountain path and travel bag icon"
+    },
+    {
+      "id": "kawabata-old-capital",
+      "date": "1961–1962",
+      "title": "The Old Capital",
+      "hook": "What happens to identity when a city changes?",
+      "points": [
+        "A young Kyoto woman encounters questions about her family origins and personal identity.",
+        "Festivals, textile traditions and seasonal landscapes shape the narrative.",
+        "The novel explores the relationship between personal belonging and cultural memory.",
+        "Its portrayal of Kyoto invites discussion of preservation amid rapid economic development."
+      ],
+      "image_idea": "White-line woven textile and temple roof icon"
+    },
+    {
+      "id": "kawabata-snow-country",
+      "date": "1935–1947",
+      "title": "Snow Country",
+      "hook": "How can a landscape shape human relationships?",
+      "points": [
+        "A visitor from Tokyo travels to a remote mountain resort and befriends a geisha.",
+        "The novel contrasts their different social circumstances and aspirations.",
+        "Its fragmented lyrical imagery emphasizes distance, beauty and impermanence.",
+        "The railway journey connects a modern city to a region shaped by older cultural practices."
+      ],
+      "image_idea": "White-line snowflake and train window icon"
+    },
+    {
+      "id": "kawabata-sound-mountain",
+      "date": "1949–1954",
+      "title": "Sound of the Mountain",
+      "hook": "How does historical change affect family life?",
+      "points": [
+        "In The Sound of the Mountain, an aging man observes growing tensions within his family.",
+        "Dreams, ordinary conversations and natural imagery reveal his fears and regrets.",
+        "The novel considers responsibility, aging and the limitations of understanding other people.",
+        "Its domestic setting illuminates pressures experienced by families in postwar Japan."
+      ],
+      "image_idea": "White-line mountain silhouette and leaf icon"
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "First Nobel",
+      "fact": "Kawabata was the first Japanese writer to receive the Nobel Prize in Literature, in 1968.",
+      "icon_idea": "Medal"
+    },
+    {
+      "title": "Literary magazine",
+      "fact": "Kawabata helped establish Bungei Jidai in 1924, a magazine that encouraged experimentation with modern literary forms.",
+      "icon_idea": "Magazine"
+    }
+  ],
+  "video": {
+    "title": "【1968】 Kawabata Receives Nobel Prize l 川端康成ノーベル賞授賞",
+    "channel": "Japan Video Topics - Archives",
+    "url": "https://www.youtube.com/watch?v=8qo1dy6wnQU"
+  },
+  "read_more": [
+    {
+      "title": "Nobel Prize — Japan, the Beautiful and Myself (authorized English lecture)",
+      "url": "https://www.nobelprize.org/prizes/literature/1968/kawabata/lecture/"
+    },
+    {
+      "title": "Penguin Random House — Snow Country, authorized English excerpt",
+      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780307833624"
+    }
+  ],
+  "watermark_idea": "snowflake",
+  "redacted": [
+    "Snow Country developed over years rather than appearing as one finished manuscript.",
+    "Kawabata’s early literary movement drew on modern European artistic currents."
+  ],
+  "sources": [
+    {
+      "title": "National Diet Library — Kawabata Yasunari",
+      "url": "https://www.ndl.go.jp/portrait/e/datas/6086/"
+    },
+    {
+      "title": "Ibaraki City — Profile and chronology of Yasunari Kawabata",
+      "url": "https://www.city.ibaraki.osaka.jp/kikou/shimin/bunka/menu/kawabata/bungakuknnnituite/profilekawabata.html"
+    },
+    {
+      "title": "Encyclopaedia Britannica — Kawabata Yasunari",
+      "url": "https://www.britannica.com/biography/Kawabata-Yasunari"
+    }
+  ]
+}

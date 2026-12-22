@@ -1,0 +1,177 @@
+{
+  "id": "mifune",
+  "group": "meiji-japan-culture",
+  "name": "TOSHIRŌ MIFUNE",
+  "native_name": "三船 敏郎",
+  "subtitle": "Film actor and producer (1920–1997)",
+  "facts": [
+    {
+      "label": "Born",
+      "value": "1 Apr 1920, Qingdao"
+    },
+    {
+      "label": "Died",
+      "value": "24 Dec 1997 (77)"
+    },
+    {
+      "label": "Film debut",
+      "value": "Snow Trail, 1947"
+    },
+    {
+      "label": "Director partnership",
+      "value": "Akira Kurosawa"
+    },
+    {
+      "label": "Kurosawa films",
+      "value": "16 collaborations"
+    },
+    {
+      "label": "Final collaboration",
+      "value": "Red Beard, 1965"
+    }
+  ],
+  "intro": "Toshirō Mifune became an international symbol of Japanese cinema through his extraordinary range of performances. His collaboration with Kurosawa revealed both the appeal and the limitations of samurai ideals.",
+  "profile": [
+    "Mifune was born to Japanese parents in China and grew up outside Japan. During the Second World War he served in the Japanese military, where his work involved aerial photographs. After the war he entered the Japanese film industry through Toho Studios.",
+    "His partnership with Kurosawa produced sixteen films that included contemporary dramas and period adventures. He was celebrated for expressive movement, powerful energy and the ability to shift between comedy and seriousness. His characters often exposed the gap between public ideals and private motives.",
+    "Mifune also worked with other directors and became known through international screen productions. His roles ranged from vulnerable outsiders to confident warriors and compassionate professionals. Studying his work helps distinguish the historical samurai from their many later cinematic representations."
+  ],
+  "timeline": [
+    {
+      "year": "1920",
+      "text": "Born in Qingdao to Japanese parents."
+    },
+    {
+      "year": "1947",
+      "text": "Made his film debut in Snow Trail."
+    },
+    {
+      "year": "1948",
+      "text": "Starred in Kurosawa’s Drunken Angel."
+    },
+    {
+      "year": "1950",
+      "text": "Played the bandit Tajōmaru in Rashōmon."
+    },
+    {
+      "year": "1954",
+      "text": "Played Kikuchiyo in Seven Samurai."
+    },
+    {
+      "year": "1961",
+      "text": "Starred in Yojimbo."
+    },
+    {
+      "year": "1965",
+      "text": "Completed his final Kurosawa collaboration, Red Beard."
+    },
+    {
+      "year": "1980",
+      "text": "Appeared in international television production Shōgun."
+    }
+  ],
+  "events": [
+    {
+      "id": "mifune-yojimbo",
+      "date": "1961",
+      "title": "Yojimbo",
+      "hook": "Is the wandering swordsman truly a hero?",
+      "points": [
+        "Mifune portrays a masterless swordsman navigating a town controlled by rival groups.",
+        "His humor and calculated actions make him an unconventional protagonist.",
+        "The character exposes competing claims to honor and legitimacy.",
+        "His performance helped shape later antihero traditions beyond Japan."
+      ],
+      "image_idea": "White-line windblown banner icon"
+    },
+    {
+      "id": "mifune-drunken-angel",
+      "date": "1948",
+      "title": "Drunken Angel",
+      "hook": "How did defeat reshape urban life?",
+      "points": [
+        "Mifune plays Matsunaga, a gangster living with tuberculosis.",
+        "His relationship with a doctor reveals vulnerability beneath a hardened appearance.",
+        "The film portrays hardship and insecurity in a struggling postwar community.",
+        "Its success helped establish Mifune as an actor capable of complex roles."
+      ],
+      "image_idea": "White-line medical bag and alley lamp icon"
+    },
+    {
+      "id": "mifune-red-beard",
+      "date": "1965",
+      "title": "Red Beard",
+      "hook": "Who deserves compassion in an unequal society?",
+      "points": [
+        "Mifune plays an experienced physician working at a clinic in Edo.",
+        "He challenges a young doctor to recognize the needs of poor patients.",
+        "The drama connects personal ethics to poverty and social responsibility.",
+        "It was the final film of Mifune’s sixteen-film partnership with Kurosawa."
+      ],
+      "image_idea": "White-line medicine chest icon"
+    },
+    {
+      "id": "mifune-rashomon",
+      "date": "1950",
+      "title": "Rashōmon",
+      "hook": "Why does the same character appear different?",
+      "points": [
+        "Mifune plays Tajōmaru, a bandit whose account competes with other testimonies.",
+        "His performance varies according to the viewpoint being presented.",
+        "The film challenges confidence in apparently authoritative witnesses.",
+        "Its international success expanded recognition of Japanese actors and filmmakers."
+      ],
+      "image_idea": "White-line mirror fragments icon"
+    },
+    {
+      "id": "mifune-seven-samurai",
+      "date": "1954",
+      "title": "Seven Samurai",
+      "hook": "Must a warrior be born into privilege?",
+      "points": [
+        "Mifune plays Kikuchiyo, a fighter who presents himself as a samurai.",
+        "His character’s background reveals tension between farmers and warriors.",
+        "Physical comedy combines with criticism of rigid social status.",
+        "The role offers a way to question heroic portrayals of the warrior class."
+      ],
+      "image_idea": "White-line rice bundle and worn banner icon"
+    }
+  ],
+  "easter_eggs": [
+    {
+      "title": "Photography skills",
+      "fact": "Before becoming an actor, Mifune had experience with photography. During wartime service, he worked with aerial photographs.",
+      "icon_idea": "Camera lens"
+    }
+  ],
+  "video": {
+    "title": "Tatsuya Nakadai on Shooting SANJURO",
+    "channel": "CRITERION",
+    "url": "https://www.youtube.com/watch?v=sQPnCD8Wj4E"
+  },
+  "read_more": [
+    {
+      "title": "Festival de Cannes — Toshirō Mifune film archive",
+      "url": "https://www.festival-cannes.com/en/p/toshiro-mifune/"
+    }
+  ],
+  "watermark_idea": "film clapperboard",
+  "redacted": [
+    "Mifune’s early wartime photography experience preceded his acting career.",
+    "Red Beard ended his celebrated professional partnership with Kurosawa."
+  ],
+  "sources": [
+    {
+      "title": "Encyclopaedia Britannica — Mifune Toshirō",
+      "url": "https://www.britannica.com/biography/Mifune-Toshiro"
+    },
+    {
+      "title": "Japan Foundation — Mifune Toshirō",
+      "url": "https://jfdb.jp/en/person/28329"
+    },
+    {
+      "title": "BFI — Toshiro Mifune: 10 essential films",
+      "url": "https://www.bfi.org.uk/lists/toshiro-mifune-10-essential-films"
+    }
+  ]
+}
