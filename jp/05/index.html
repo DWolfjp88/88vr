@@ -37,11 +37,10 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-off
 .fly{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .fly .pl{position:absolute;left:0;top:0;transform:translate(-50%,-50%);cursor:pointer}
 .fly .pl .pw{position:relative;width:420px}
-.fly .pl img{width:100%;display:block;scale:-1 1;filter:drop-shadow(0 20px 30px #000a)}
-.fly .pl img.sd{position:absolute;left:0;top:50%;translate:0 -50%;opacity:0;animation:swap 16s ease-in-out infinite}
-.fly .pl img.tq{animation:swap2 16s ease-in-out infinite}
-@keyframes swap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
-@keyframes swap2{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+.fly .pl img{width:100%;display:block;filter:drop-shadow(0 20px 30px #000a)}
+.fly .pl img.v{position:absolute;left:50%;top:50%;width:auto;max-width:none;height:auto;translate:-50% -50%;opacity:0;transition:opacity .25s}
+.fly .pl img.v.on{opacity:1}
+.fly .pl .pw{height:240px}
 @keyframes bank{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(4deg) translateY(-22px)}}
 </style>
 <video id="bg" playsinline muted autoplay></video>
@@ -192,7 +191,7 @@ $('cam').innerHTML=at(0,0,dossier)
  +at(180,-18,tv)
  +[30,90,150,-150,-90,-30].map(a=>at(a,0,`<div class="pan arr"><span>›</span><span>›</span><span>›</span></div>`)).join('')+at(0,-34,`<div class="pan arr v"><span>▲</span><small>LOOK UP</small></div>`)+at(0,34,`<div class="pan arr v"><small>LOOK DOWN</small><span>▼</span></div>`)
  +gal.map((g,i)=>at(g.a,40,`<div class="pan float card ev" data-open="gal" data-i="${i}" tabindex="0" role="button" style="width:300px;animation-delay:-${i*0.9}s"><div class="img" style="height:300px">${g.pic?`<img src="${IMG}${g.pic}" alt="" style="max-width:100%;max-height:280px">`:`<div><b>${esc(g.t.split(' ')[0].toUpperCase())}</b>Poster coming soon</div>`}</div><div class="t"><div class="yr">${esc(g.y)}</div><h3 style="font-size:24px">${esc(g.t)}</h3></div></div>`)).join('')
- +(D.flyer?`<div class="fly" id="zfly"><div class="pl" data-open="fly" tabindex="0" role="button" aria-label="${esc(D.flyer.title)}"><div class="pw"><img class="tq" src="${IMG}${D.flyer.pic}" alt="">${D.flyer.side?`<img class="sd" src="${IMG}${D.flyer.side}" alt="">`:''}</div></div></div>`:'')
+ +(D.flyer?`<div class="fly" id="zfly"><div class="pl" data-open="fly" tabindex="0" role="button" aria-label="${esc(D.flyer.title)}"><div class="pw">${(D.flyer.views||[D.flyer.pic]).map((v,i)=>`<img class="v${i===2?' on':''}" src="${IMG}${v}" alt="" style="width:${D.flyer.views?'auto':'420px'}">`).join('')}</div></div></div>`:'')
  +eggs.map((e,i)=>at(e.a,-34,`<div class="pan egg" data-open="egg" data-i="${i}" tabindex="0" role="button" aria-label="Hidden object">${e.ic?`<img src="${IMG}${e.ic}" alt="" style="width:74%;height:74%;object-fit:contain;pointer-events:none">`:esc(e.t)}</div>`)).join('');
 $('eggs').textContent=`0/${eggs.length} found`;
 
@@ -267,9 +266,11 @@ ${(D.read_more||[]).length?`<h3>Read more</h3>${D.read_more.map(r=>`<p><a href="
 
 /* flying plane + engine sound (culture template) */
 if(D.flyer){const fl=document.getElementById('zfly'),pw=fl.querySelector('.pw'),T0=performance.now();let ac=null,mg=null,pan=null,on=true;
-function pos(t){return{a:20+12*t-18*Math.cos(.33*t)-6*Math.cos(.9*t),e:-8+18*Math.sin(.27*t)+8*Math.sin(.71*t+1),d:640+40*Math.sin(.5*t)}}
+function pos(t){return{a:20+7*t-42*Math.cos(.21*t)-10*Math.cos(.63*t),e:-8+18*Math.sin(.27*t)+8*Math.sin(.71*t+1),d:560+150*Math.sin(.37*t)+30*Math.sin(1.1*t)}}
+const VI=[...fl.querySelectorAll('img.v')];let cv=2;
 function step(){const t=(performance.now()-T0)/1000,p=pos(t),q=pos(t+.15),roll=Math.max(-28,Math.min(28,(q.e-p.e)*14));
 fl.style.transform=`rotateY(${-p.a}deg) rotateX(${p.e}deg) translateZ(-${p.d}px)`;pw.style.transform=`rotate(${roll}deg)`;
+if(VI.length===8){const vt=(q.a-p.a)*RAD*p.d,vr=q.d-p.d,ph=Math.atan2(vr,vt)/RAD,ord=[2,3,4,5,6,7,0,1],k=ord[((Math.round(ph/45)%8)+8)%8];if(k!==cv){VI[cv].classList.remove('on');VI[k].classList.add('on');cv=k}}
 if(ac){const rel=((p.a-yaw)%360+540)%360-180,near=Math.cos(Math.min(Math.abs(rel),180)*RAD/2);pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,rel/70)),ac.currentTime,.2);
 const sh=document.getElementById('sheet'),vid=sh&&!sh.hidden&&sh.querySelector('iframe');mg.gain.setTargetAtTime(on&&!vid?.012+.05*near*near:0,ac.currentTime,.25)}
 requestAnimationFrame(step)}requestAnimationFrame(step);
