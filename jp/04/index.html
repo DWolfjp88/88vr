@@ -266,9 +266,10 @@ ${(D.read_more||[]).length?`<h3>Read more</h3>${D.read_more.map(r=>`<p><a href="
 
 /* flying plane + engine sound (culture template) */
 if(D.flyer){const fl=document.getElementById('zfly'),pw=fl.querySelector('.pw'),T0=performance.now();let ac=null,mg=null,pan=null,on=true;
-function pos(t){return{a:20+7*t-42*Math.cos(.21*t)-10*Math.cos(.63*t),e:-8+18*Math.sin(.27*t)+8*Math.sin(.71*t+1),d:560+150*Math.sin(.37*t)+30*Math.sin(1.1*t)}}
+let anc=0,lastT=0;
+function pos(t){return{a:anc+48*Math.sin(.75*t)+14*Math.sin(1.7*t+1),e:-6+20*Math.sin(.55*t)+8*Math.sin(1.3*t+1),d:500+140*Math.sin(.47*t)+40*Math.sin(1.7*t)}}
 const VI=[...fl.querySelectorAll('img.v')];let cv=2;
-function step(){const t=(performance.now()-T0)/1000,p=pos(t),q=pos(t+.15),roll=Math.max(-28,Math.min(28,(q.e-p.e)*14));
+function step(){const t=(performance.now()-T0)/1000,dt=Math.min(.1,t-lastT);lastT=t;{const dy=((yaw-anc)%360+540)%360-180;anc+=dy*Math.min(1,dt*.35)}const p=pos(t),q=pos(t+.15),roll=Math.max(-28,Math.min(28,(q.e-p.e)*14));
 fl.style.transform=`rotateY(${-p.a}deg) rotateX(${p.e}deg) translateZ(-${p.d}px)`;pw.style.transform=`rotate(${roll}deg)`;
 if(VI.length===8){const vt=(q.a-p.a)*RAD*p.d,vr=q.d-p.d,ph=Math.atan2(vr,vt)/RAD,ord=[2,3,4,5,6,7,0,1],k=ord[((Math.round(ph/45)%8)+8)%8];if(k!==cv){VI[cv].classList.remove('on');VI[k].classList.add('on');cv=k}}
 if(ac){const rel=((p.a-yaw)%360+540)%360-180,near=Math.cos(Math.min(Math.abs(rel),180)*RAD/2);pan.pan.setTargetAtTime(Math.max(-1,Math.min(1,rel/70)),ac.currentTime,.2);
