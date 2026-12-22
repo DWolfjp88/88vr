@@ -333,18 +333,16 @@ document.addEventListener('visibilitychange',()=>{if(ac){document.hidden?ac.susp
 if(D.drifters){const DR=[...document.querySelectorAll('.drf')].map(el=>{const x=D.drifters[+el.dataset.dk];return{el,x}}),T0=performance.now()/1000;
  (function tick(){const t=performance.now()/1000-T0;DR.forEach(({el,x})=>{const a=x.a0+x.dir*x.sp*t,e=x.e0+x.amp*Math.sin(t*x.w+x.a0),d=x.d+25*Math.sin(t*.3+x.a0);el.style.transform=`rotateY(${-a}deg) rotateX(${e}deg) translateZ(-${d}px)`});requestAnimationFrame(tick)})()}
 
-/* a crane or koi crosses in front when a card is opened */
+/* a crane and then a koi cross in front when a card is opened */
 if(D.drifters){const sh=document.getElementById('sheet');let was=sh.hidden,busy=false;
+ const pick=k=>{const L=D.drifters.filter(x=>x.kind===k);return L[Math.floor(Math.random()*L.length)]};
+ function fly(x,y){const face=x.flip?-x.dir:x.dir,dir=x.dir>0?'r':'l',el=document.createElement('div');
+  el.className=`flyby ${x.kind} ${dir}`;el.style.setProperty('--d',(x.kind==='koi'?9:6)+'s');el.style.setProperty('--y',y+'vh');
+  el.innerHTML=`<img src="${IMG}${x.pic}" alt=""${x.flip?' style="scale:-1 1"':''}>`;document.body.appendChild(el);
+  return new Promise(ok=>{const done=()=>{el.remove();ok()};el.addEventListener('animationend',ev=>{if(ev.target===el)done()});setTimeout(done,12000)})}
  new MutationObserver(()=>{const open=!sh.hidden;if(open&&was&&!busy&&!sh.querySelector('iframe')){busy=true;setTimeout(()=>{if(sh.hidden){busy=false;return}
-  const x=D.drifters[Math.floor(Math.random()*D.drifters.length)],dir=x.dir>0?'r':'l',el=document.createElement('div');
-  el.className=`flyby ${x.kind} ${dir}`;el.style.setProperty('--d',(x.kind==='koi'?9:6)+'s');el.style.setProperty('--y',(18+Math.random()*45)+'vh');
-  el.innerHTML=`<img src="${IMG}${x.pic}" alt=""${x.flip?' style="scale:-1 1"':''}>`;document.body.appendChild(el);el.addEventListener('animationend',ev=>{if(ev.target===el){el.remove();busy=false}});setTimeout(()=>{el.remove();busy=false},12000)},900)}was=!open}).observe(sh,{attributes:true,attributeFilter:['hidden']})}
-
-/* 360 sky (Sky / Camera toggle) */
-if(D.pano){const sk=document.createElement('div');sk.id='gsky';const n=6,F=3000,w=F/n,hd=F/2;
- sk.innerHTML=[['F',`translateZ(-${hd}px)`],['R',`rotateY(-90deg) translateZ(-${hd}px)`],['B',`rotateY(180deg) translateZ(-${hd}px)`],['L',`rotateY(90deg) translateZ(-${hd}px)`],['U',`rotateX(-90deg) translateZ(-${hd}px)`],['D',`rotateX(90deg) translateZ(-${hd}px)`]].map(([k,t])=>{let h='';for(let i=0;i<n;i++)for(let j=0;j<n;j++)h+=`<div class="sk" style="background-image:url(${IMG}${D.pano}-${k}.webp);background-position:${i*100/(n-1)}% ${j*100/(n-1)}%;transform:${t} translate(${-hd+i*w-2}px,${-hd+j*w-2}px) scale(3.06)"></div>`;return h}).join('');
- $('cam').prepend(sk);const sb2=document.createElement('button');sb2.type='button';sb2.id='skyb';const lab=()=>sb2.textContent=document.body.classList.contains('cammode')?'☁ Sky':'📷 Camera';lab();
- sb2.onclick=e=>{e.stopPropagation();document.body.classList.toggle('cammode');lab()};['pointerdown','touchstart','mousedown'].forEach(ev=>sb2.addEventListener(ev,e=>e.stopPropagation()));document.body.appendChild(sb2)}
+  const y=18+Math.random()*30;const a=fly(pick('crane'),y);const b=new Promise(ok=>setTimeout(()=>{if(sh.hidden){ok();return}fly(pick('koi'),Math.min(70,y+18+Math.random()*12)).then(ok)},1800));
+  Promise.all([a,b]).then(()=>busy=false)},900)}was=!open}).observe(sh,{attributes:true,attributeFilter:['hidden']})}
 const WHO=D.name;
 const DONE=()=>{const d=new Date(),t=d.toLocaleDateString('en-GB')+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});return `<div class="prize"><div class="pz1">ALL ${eggs.length} FOUND</div><h2>${esc(WHO)}</h2><p>You found every easter egg in this card.</p><p class="pz2">Show this screen to your teacher to get your point.</p><div class="pz3">${t}</div></div>`};
 const found=new Set();
