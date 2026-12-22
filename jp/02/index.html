@@ -266,7 +266,7 @@ ${(D.read_more||[]).length?`<h3>Read more</h3>${D.read_more.map(r=>`<p><a href="
 
 /* flying plane + 3D engine sound (culture template) */
 if(D.flyer){const fl=document.getElementById('zfly'),pw=fl.querySelector('.pw'),VI=[...fl.querySelectorAll('img.v')];
-let lastT=performance.now()/1000,anc=0,P=[0,40,-560],psi=Math.PI/2,vy=0,rollS=0,tiltS=0,hS=0,sp=240;
+let zT=0,zNext=performance.now()/1000+6,lastT=performance.now()/1000,anc=0,P=[0,40,-560],psi=Math.PI/2,vy=0,rollS=0,tiltS=0,hS=0,sp=240;
 const L=v=>Math.hypot(v[0],v[1],v[2]),ang=d=>((d%360)+540)%360-180,wrap=r=>Math.atan2(Math.sin(r),Math.cos(r)),sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 let ac=null,mg=null,pn=null,oscs=[],VOL=[.55,.3,.12],LB=['🔊 Normal','🔉 Medium','🔈 Low'],vm=0;try{vm=+(localStorage.getItem('zvol')||0)%3}catch(e){}
 function step(){const t=performance.now()/1000,dt=Math.min(.05,t-lastT);lastT=t;
@@ -275,16 +275,17 @@ function step(){const t=performance.now()/1000,dt=Math.min(.05,t-lastT);lastT=t;
  const lure=[lr*Math.cos(le)*Math.sin(la),-lr*Math.sin(le),-lr*Math.cos(le)*Math.cos(la)];
  const want=Math.atan2(lure[0]-P[0],lure[2]-P[2]);
  const om=Math.max(-1.6,Math.min(1.6,1.3*wrap(want-psi)+.55*Math.sin(.9*t)+.3*Math.sin(2.1*t+.5)));psi+=om*dt;
- vy+=((lure[1]-P[1])*.9-vy)*Math.min(1,dt*1.2);vy=Math.max(-160,Math.min(160,vy));
- sp+=((235-vy*.45)-sp)*Math.min(1,dt*.8);
+ if(t>zNext&&!zT){zT=t}if(zT){const k=t-zT;if(k<2.4){vy+=(330-vy)*Math.min(1,dt*2.5)}else if(k<4.6){vy+=(-260-vy)*Math.min(1,dt*1.6)}else{zT=0;zNext=t+11+Math.random()*7}}
+ else{vy+=((lure[1]-P[1])*.9-vy)*Math.min(1,dt*1.2);vy=Math.max(-160,Math.min(160,vy))}
+ sp+=((235-vy*.4)-sp)*Math.min(1,dt*1.2);sp=Math.max(110,sp);
  const V=[Math.sin(psi)*sp,vy,Math.cos(psi)*sp];P=P.map((x,k)=>x+V[k]*dt);
- const r=L(P);if(r<380||r>720){const f=(r<380?380:720)/r;P=P.map((x,k)=>k===1?x:x*(1+(f-1)*Math.min(1,dt*3)))}
+ const r=Math.hypot(P[0],P[2]);if(r<360||r>680){const f=(r<360?360:680)/r;P=P.map((x,k)=>k===1?x:x*(1+(f-1)*Math.min(1,dt*3)))}P[1]=Math.max(-260,Math.min(520,P[1]));
  const h=Math.hypot(P[0],P[2]),a=Math.atan2(P[0],-P[2])/RAD,e=-Math.atan2(P[1],h)/RAD,d=L(P);
  fl.style.transform=`rotateY(${-a}deg) rotateX(${e}deg) translateZ(-${d}px)`;
  const ur=P.map(x=>x/d),vr=V[0]*ur[0]+V[1]*ur[1]+V[2]*ur[2],vt=V[0]*Math.cos(a*RAD)+V[2]*Math.sin(a*RAD),ph=Math.atan2(vr,vt)/RAD;
  if(VI.length===8){const ord=[2,3,4,5,6,7,0,1],f=((ph/45)%8+8)%8,i0=Math.floor(f),w=sm(.4,.6,f-i0);VI.forEach((im,k)=>im.style.opacity=0);VI[ord[i0]].style.opacity=1-w;VI[ord[(i0+1)%8]].style.opacity=w}
  const side=Math.abs(Math.cos(ph*RAD)),climb=Math.atan2(vy,sp)/RAD;
- tiltS+=(-climb*Math.sign(vt||1)*.9-tiltS)*Math.min(1,dt*2.5);rollS+=(Math.max(-50,Math.min(50,om*32))*(vr>0?1:-1)-rollS)*Math.min(1,dt*2.5);
+ tiltS+=(-climb*Math.sign(vt||1)-tiltS)*Math.min(1,dt*4);rollS+=(Math.max(-50,Math.min(50,om*32))*(vr>0?1:-1)-rollS)*Math.min(1,dt*2.5);
  hS+=dt;pw.style.transform=`rotate(${side*tiltS+(1-side)*rollS}deg) translateY(${Math.sin(hS*1.7)*8}px)`;
  if(ac){const rel=ang(a-yaw)*RAD,pe=(e+pitch)*RAD,dd=d/220,x=dd*Math.cos(pe)*Math.sin(rel),y=-dd*Math.sin(pe),z=-dd*Math.cos(pe)*Math.cos(rel),T=ac.currentTime;
   if(pn.positionX){pn.positionX.setTargetAtTime(x,T,.05);pn.positionY.setTargetAtTime(y,T,.05);pn.positionZ.setTargetAtTime(z,T,.05)}else pn.setPosition(x,y,z);
