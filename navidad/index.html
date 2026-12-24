@@ -28,19 +28,42 @@ body.xm #snow{opacity:.35}
 #full[hidden]{display:none}#full img{max-width:100%;max-height:100%;border-radius:14px}#fclose{top:calc(14px + env(safe-area-inset-top));right:14px}
 #name{animation:glow 2.4s ease-in-out infinite}
 @keyframes glow{0%,100%{opacity:1;filter:drop-shadow(0 0 10px #ffe08a)}50%{opacity:.25;filter:none}}
+#full{touch-action:none;overflow:hidden}#fullimg{transform-origin:0 0;will-change:transform;touch-action:none}
+#zhint{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top));transform:translateX(-50%);color:#ffe9a8;font:700 15px system-ui,sans-serif;background:#000a;border-radius:14px;padding:8px 14px;pointer-events:none}
+#zplate{left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));background:#b3123a;border:2px solid #f3d27a;font:800 18px system-ui,sans-serif;min-height:52px;padding:10px 22px}
+#thint{position:fixed;z-index:4;left:50%;top:calc(46% - min(31vh,240px));transform:translateX(-50%);text-align:center;color:#fff;font:800 15px system-ui,sans-serif;background:#b3123ae6;border:2px solid #f3d27a;border-radius:16px;padding:7px 14px;pointer-events:none;animation:bob 1.2s ease-in-out infinite}
+#thint:after{content:'▼';display:block;font-size:18px;color:#f3d27a;margin-top:-2px}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:8px}}
 </style></head><body>
 <video id="bg" playsinline muted autoplay></video>
 <div id="xmas"></div>
 <canvas id="snow"></canvas>
 <div id="wrap"><img id="pic" alt=""><div id="name"></div></div>
-<div id="full" hidden><img id="fullimg" alt=""><button class="ui" id="fclose" type="button">✕</button></div>
+<div id="full" hidden><img id="fullimg" alt=""><button class="ui" id="fclose" type="button">✕</button><div id="zhint">🤏 Pinch to zoom · read your message</div><button class="ui" id="zplate" type="button">🔍 Read my message</button></div><div id="thint">👆 Tap the globe<br>to read your message</div>
 <button class="ui" id="tog" type="button">🎁 Switch to gift paper</button>
 <div id="start"><h1>Merry Christmas</h1><p id="who"></p><button id="go" type="button">🎄 Open</button><button class="alt" id="go2" type="button">Without camera</button></div>
 <script>
 (function(){
 const N=Math.max(1,Math.min(4,parseInt(new URLSearchParams(location.search).get('n'))||1)),NAMES={1:'Leo',2:'Pauly',3:'Dani',4:'Sebas'};
 const pic=document.getElementById('pic');pic.src='../img/navidad-'+N+'.webp';document.getElementById('name').textContent='Merry Christmas, '+NAMES[N];document.title='Merry Christmas, '+NAMES[N];
-const fu=document.getElementById('full');pic.onclick=()=>{document.getElementById('fullimg').src='../img/navidad-'+N+'-full.webp';fu.hidden=false};document.getElementById('fclose').onclick=()=>fu.hidden=true;fu.onclick=e=>{if(e.target===fu)fu.hidden=true};
+const fu=document.getElementById('full'),fi=document.getElementById('fullimg');let zs=1,zx=0,zy=0,pts=new Map(),g0=null;
+let BL=0,BT=0;function base(){const t=fi.style.transform;fi.style.transform='none';const r=fi.getBoundingClientRect();BL=r.left;BT=r.top;fi.style.transform=t}
+function zap(){fi.style.transform=`translate(${zx}px,${zy}px) scale(${zs})`}
+function zreset(){zs=1;zx=0;zy=0;zap()}
+pic.onclick=()=>{fi.src='../img/navidad-'+N+'-full.webp';zreset();fu.hidden=false;const t=document.getElementById('thint');if(t)t.remove()};
+document.getElementById('fclose').onclick=e=>{e.stopPropagation();fu.hidden=true};
+document.getElementById('zplate').onclick=e=>{e.stopPropagation();zreset();const b=fi.getBoundingClientRect(),k=2.6;zs=k;zx=innerWidth/2-b.left-b.width*.5*k;zy=innerHeight/2-b.top-b.height*.83*k;fi.style.transition='transform .5s';zap();setTimeout(()=>fi.style.transition='',520)};
+fi.addEventListener('pointerdown',e=>{fi.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);g0=null});
+fi.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+ if(pts.size===1){zx+=e.clientX-prev[0];zy+=e.clientY-prev[1];zap();return}
+ const [a,b]=[...pts.values()],cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+ if(!g0){g0={d,cx,cy,zs,zx,zy};return}
+ const ns=Math.max(1,Math.min(6,g0.zs*d/g0.d));base();const bx=BL,by=BT;
+ zx=cx-bx-(g0.cx-bx-g0.zx)*ns/g0.zs;zy=cy-by-(g0.cy-by-g0.zy)*ns/g0.zs;zs=ns;if(zs===1){zx=zy=0}zap()});
+const pend=e=>{pts.delete(e.pointerId);g0=null};fi.addEventListener('pointerup',pend);fi.addEventListener('pointercancel',pend);
+fi.addEventListener('dblclick',()=>{zs>1?zreset():document.getElementById('zplate').click()});
+fu.addEventListener('wheel',e=>{e.preventDefault();const ns=Math.max(1,Math.min(6,zs*(e.deltaY<0?1.15:.87))),bx=(base(),BL),by=BT;zx=e.clientX-bx-(e.clientX-bx-zx)*ns/zs;zy=e.clientY-by-(e.clientY-by-zy)*ns/zs;zs=ns;if(zs===1)zx=zy=0;zap()},{passive:false});
+fu.onclick=e=>{if(e.target===fu)fu.hidden=true};
 const wrap=document.getElementById('wrap'),body=document.body,tog=document.getElementById('tog');
 let gx=0,gy=0,sx=0,sy=0,camOK=false;
 function setMode(xm){body.classList.toggle('xm',xm);tog.textContent=xm?'📷 Switch to camera':'🎁 Switch to gift paper'}
