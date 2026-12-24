@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>88 · Merry Christmas</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#05070d;color:#fff;font-family:Georgia,serif;-webkit-user-select:none;user-select:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#xmas{position:fixed;inset:0;z-index:1;display:none;background:radial-gradient(ellipse at 50% 110%,#1d3a2b 0%,#0b1a24 45%,#04060d 100%)}
+body.xm #xmas{display:block}
+#lights{position:absolute;left:0;right:0;top:0;height:90px}
+#hill{position:absolute;left:-10%;right:-10%;bottom:-8%;height:26%;border-radius:50% 50% 0 0;background:linear-gradient(#eef3f8,#c9d6e2)}
+#snow{position:fixed;inset:0;z-index:2;pointer-events:none}
+#wrap{position:fixed;left:50%;top:50%;z-index:3;will-change:transform}
+#pic{display:block;width:min(78vw,520px);max-height:62vh;object-fit:contain;transform-origin:50% 50%;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 25px 40px #000a) drop-shadow(0 0 30px #ffe7a066)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
+.ui{position:fixed;z-index:5;border:1px solid #ffffff55;background:#000a;color:#fff;border-radius:999px;padding:10px 16px;font:600 15px system-ui,sans-serif;min-height:44px}
+#tog{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}
+#start{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(#13261c,#04060d);text-align:center;padding:24px}
+#start h1{font-size:40px;margin:0;color:#f3d27a;letter-spacing:.04em}
+#start p{margin:0;opacity:.8;font:15px system-ui,sans-serif}
+#start button{font:700 18px system-ui,sans-serif;padding:14px 26px;border-radius:999px;border:0;background:linear-gradient(#f3d27a,#c9a24a);color:#1a1200;min-height:52px}
+#start .alt{background:#ffffff22;color:#fff;font-weight:600;font-size:15px}
+</style></head><body>
+<video id="bg" playsinline muted autoplay></video>
+<div id="xmas"><canvas id="lights"></canvas><div id="hill"></div></div>
+<canvas id="snow"></canvas>
+<div id="wrap"><img id="pic" alt=""></div>
+<button class="ui" id="tog" type="button">🎄 Christmas</button>
+<div id="start"><h1>Merry Christmas</h1><p>88 Masters Blasters</p><button id="go" type="button">🎄 Open</button><button class="alt" id="go2" type="button">Without camera</button></div>
+<script>
+(function(){
+const N=Math.max(1,Math.min(4,parseInt(new URLSearchParams(location.search).get('n')||location.pathname.split('/').filter(Boolean).pop())||1));
+const pic=document.getElementById('pic');pic.src='../img/navidad-'+N+'.webp';
+const wrap=document.getElementById('wrap'),body=document.body,tog=document.getElementById('tog');
+let gx=0,gy=0,sx=0,sy=0,camOK=false;
+function setMode(xm){body.classList.toggle('xm',xm);tog.textContent=xm?'📷 Camera':'🎄 Christmas'}
+tog.onclick=()=>{if(!camOK){setMode(true);return}setMode(!body.classList.contains('xm'))};
+async function start(useCam){document.getElementById('start').remove();
+ try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+ addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gx=Math.max(-30,Math.min(30,e.gamma));gy=Math.max(-30,Math.min(30,(e.beta||60)-60))});
+ if(useCam){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});const v=document.getElementById('bg');v.srcObject=s;await v.play();camOK=true;setMode(false);return}catch(e){}}
+ setMode(true)}
+document.getElementById('go').onclick=()=>start(true);document.getElementById('go2').onclick=()=>start(false);
+(function anchor(){sx+=(-gx*9-sx)*.08;sy+=(-gy*9-sy)*.08;wrap.style.transform=`translate(calc(-50% + ${sx}px),calc(-50% + ${sy}px))`;requestAnimationFrame(anchor)})();
+/* snow */
+const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[];
+function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}rs();addEventListener('resize',rs);
+for(let i=0;i<140;i++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+.8,s:Math.random()*.6+.25,d:Math.random()*6});
+(function snow(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const f of fl){f.y+=f.s*.0016;f.x+=Math.sin(t/1600+f.d)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}x.globalAlpha=.55+f.r/8;x.beginPath();x.arc(f.x*W,f.y*H,f.r*devicePixelRatio,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(snow)})(0);
+/* string lights for the Christmas background */
+const L=document.getElementById('lights'),lx=L.getContext('2d'),cols=['#ff4d4d','#ffd84d','#4dff88','#4db8ff','#ff8af0'];
+(function lights(t){const w=L.width=innerWidth*devicePixelRatio,h=L.height=90*devicePixelRatio;lx.clearRect(0,0,w,h);lx.strokeStyle='#2b3b2f';lx.lineWidth=2*devicePixelRatio;lx.beginPath();
+ for(let i=0;i<=40;i++){const px=i/40*w,py=(20+Math.sin(i/40*Math.PI*3)*14)*devicePixelRatio+h*.2;i?lx.lineTo(px,py):lx.moveTo(px,py)}lx.stroke();
+ for(let i=1;i<16;i++){const px=i/16*w,py=(20+Math.sin(i/16*Math.PI*3)*14)*devicePixelRatio+h*.2+8*devicePixelRatio,on=.55+.45*Math.sin(t/400+i*1.7),col=cols[i%5];
+  lx.globalAlpha=on;lx.fillStyle=col;lx.shadowColor=col;lx.shadowBlur=18*devicePixelRatio;lx.beginPath();lx.ellipse(px,py,5*devicePixelRatio,8*devicePixelRatio,0,0,7);lx.fill()}lx.globalAlpha=1;lx.shadowBlur=0;requestAnimationFrame(lights)})(0);
+})();
+</script>
+</body></html>
