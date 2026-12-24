@@ -54,5 +54,6 @@ for pid,path in NUMS.items():
         h=open(fp).read();inj='<script>window.QC='+json.dumps(QCD[pid],ensure_ascii=False).replace('</','<\\/')+';window.QC_NAME='+json.dumps(idmap.get(pid,''),ensure_ascii=False)+(';window.QC_POS="right"' if pid=='mutsuhito' else '')+';</script><script>'+QJS+'</script>'
         h=h.replace('</body>',inj+'</body>',1) if '</body>' in h else h+inj
         open(fp,'w').write(h)
+if os.path.isdir(ROOT+'/navidad'):shutil.copytree(ROOT+'/navidad',OUT+'/navidad',dirs_exist_ok=True)
 json.dump(built,open(ROOT+'/engine/built.json','w'),indent=1)
 for b in built:print(b)
