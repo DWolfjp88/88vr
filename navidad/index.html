@@ -11,11 +11,11 @@ body.xm #xmas{display:block}
 #lights{position:absolute;left:0;right:0;top:0;height:90px}
 #hill{position:absolute;left:-10%;right:-10%;bottom:-8%;height:26%;border-radius:50% 50% 0 0;background:linear-gradient(#eef3f8,#c9d6e2)}
 #snow{position:fixed;inset:0;z-index:2;pointer-events:none}
-#wrap{position:fixed;left:50%;top:50%;z-index:3;will-change:transform}
+#wrap{position:fixed;left:50%;top:46%;z-index:3;will-change:transform}
 #pic{display:block;width:min(82vw,520px);max-height:66vh;cursor:pointer;object-fit:contain;transform-origin:50% 50%;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 25px 40px #000a) drop-shadow(0 0 30px #ffe7a066)}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-22px) rotate(2deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .ui{position:fixed;z-index:5;border:1px solid #ffffff55;background:#000a;color:#fff;border-radius:999px;padding:10px 16px;font:600 15px system-ui,sans-serif;min-height:44px}
-#tog{right:14px;bottom:calc(16px + env(safe-area-inset-bottom))}
+#tog{left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(88vw,420px);min-height:58px;font:800 20px system-ui,sans-serif;background:#b3123a;border:2px solid #f3d27a;box-shadow:0 6px 20px #0008}
 #start{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(#13261c,#04060d);text-align:center;padding:24px}
 #start h1{font-size:40px;margin:0;color:#f3d27a;letter-spacing:.04em}
 #start p{margin:0;opacity:.8;font:15px system-ui,sans-serif}
@@ -32,7 +32,7 @@ body.xm #snow{opacity:.35}
 <canvas id="snow"></canvas>
 <div id="wrap"><img id="pic" alt=""><div id="name"></div></div>
 <div id="full" hidden><img id="fullimg" alt=""><button class="ui" id="fclose" type="button">✕</button></div>
-<button class="ui" id="tog" type="button">🎁 Paper</button>
+<button class="ui" id="tog" type="button">🎁 Switch to gift paper</button>
 <div id="start"><h1>Merry Christmas</h1><p id="who"></p><button id="go" type="button">🎄 Open</button><button class="alt" id="go2" type="button">Without camera</button></div>
 <script>
 (function(){
@@ -41,7 +41,7 @@ const pic=document.getElementById('pic');pic.src='../img/navidad-'+N+'.webp';doc
 const fu=document.getElementById('full');pic.onclick=()=>{document.getElementById('fullimg').src='../img/navidad-'+N+'-full.webp';fu.hidden=false};document.getElementById('fclose').onclick=()=>fu.hidden=true;fu.onclick=e=>{if(e.target===fu)fu.hidden=true};
 const wrap=document.getElementById('wrap'),body=document.body,tog=document.getElementById('tog');
 let gx=0,gy=0,sx=0,sy=0,camOK=false;
-function setMode(xm){body.classList.toggle('xm',xm);tog.textContent=xm?'📷 Camera':'🎁 Paper'}
+function setMode(xm){body.classList.toggle('xm',xm);tog.textContent=xm?'📷 Switch to camera':'🎁 Switch to gift paper'}
 tog.onclick=()=>{if(!camOK){setMode(true);return}setMode(!body.classList.contains('xm'))};
 async function start(useCam){document.getElementById('start').remove();
  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
@@ -49,7 +49,7 @@ async function start(useCam){document.getElementById('start').remove();
  if(useCam){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});const v=document.getElementById('bg');v.srcObject=s;await v.play();camOK=true;setMode(false);return}catch(e){}}
  setMode(true)}
 document.getElementById('who').textContent=NAMES[N];document.getElementById('go').onclick=()=>start(true);document.getElementById('go2').onclick=()=>start(false);
-(function anchor(){sx+=(-gx*9-sx)*.08;sy+=(-gy*9-sy)*.08;wrap.style.transform=`translate(calc(-50% + ${sx}px),calc(-50% + ${sy}px))`;requestAnimationFrame(anchor)})();
+wrap.style.transform='translate(-50%,-50%)';
 /* snow */
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[];
 function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}rs();addEventListener('resize',rs);
