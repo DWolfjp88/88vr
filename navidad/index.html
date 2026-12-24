@@ -11,8 +11,8 @@ body.xm #xmas{display:block}
 #lights{position:absolute;left:0;right:0;top:0;height:90px}
 #hill{position:absolute;left:-10%;right:-10%;bottom:-8%;height:26%;border-radius:50% 50% 0 0;background:linear-gradient(#eef3f8,#c9d6e2)}
 #snow{position:fixed;inset:0;z-index:2;pointer-events:none}
-
-#pic{display:block;width:min(82vw,520px);max-height:66vh;cursor:pointer;object-fit:contain;transform-origin:50% 50%;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 25px 40px #000a) drop-shadow(0 0 30px #ffe7a066)}
+#wrap{position:fixed;left:50%;top:46%;z-index:3;will-change:transform}
+#pic{display:block;width:min(72vw,460px);max-height:58vh;cursor:pointer;object-fit:contain;transform-origin:50% 50%;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 25px 40px #000a) drop-shadow(0 0 30px #ffe7a066)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .ui{position:fixed;z-index:5;border:1px solid #ffffff55;background:#000a;color:#fff;border-radius:999px;padding:10px 16px;font:600 15px system-ui,sans-serif;min-height:44px}
 #tog{left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(88vw,420px);min-height:58px;font:800 20px system-ui,sans-serif;background:#b3123a;border:2px solid #f3d27a;box-shadow:0 6px 20px #0008}
@@ -26,15 +26,11 @@ body.xm #name{color:#7a1f2b;text-shadow:none;background:#fffaf0e6;border-radius:
 body.xm #snow{opacity:.35}
 #full{position:fixed;inset:0;z-index:8;background:#000e;display:flex;align-items:center;justify-content:center;padding:14px}
 #full[hidden]{display:none}#full img{max-width:100%;max-height:100%;border-radius:14px}#fclose{top:calc(14px + env(safe-area-inset-top));right:14px}
-#wrap,.cp{position:fixed;left:50%;top:46%;z-index:3;will-change:transform}
-.cp img{display:block;width:min(56vw,360px);cursor:pointer;animation:float 6s ease-in-out infinite;filter:drop-shadow(0 25px 40px #000a) drop-shadow(0 0 30px #ffe7a066)}
-#hint{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:5;width:min(90vw,420px);text-align:center;background:#000b;color:#ffe9a8;border:1px solid #f3d27a88;border-radius:16px;padding:9px 12px;font:700 15px system-ui,sans-serif}
-#ctr{left:14px;bottom:calc(88px + env(safe-area-inset-bottom))}
 </style></head><body>
 <video id="bg" playsinline muted autoplay></video>
 <div id="xmas"></div>
 <canvas id="snow"></canvas>
-<div id="wrap"><img id="pic" alt=""><div id="name"></div></div><div id="hint">✨ Look around! 4 more globes are hidden: up, down, left and right</div><button class="ui" id="ctr" type="button">◎ Center</button>
+<div id="wrap"><img id="pic" alt=""><div id="name"></div></div>
 <div id="full" hidden><img id="fullimg" alt=""><button class="ui" id="fclose" type="button">✕</button></div>
 <button class="ui" id="tog" type="button">🎁 Switch to gift paper</button>
 <div id="start"><h1>Merry Christmas</h1><p id="who"></p><button id="go" type="button">🎄 Open</button><button class="alt" id="go2" type="button">Without camera</button></div>
@@ -49,19 +45,11 @@ function setMode(xm){body.classList.toggle('xm',xm);tog.textContent=xm?'📷 Swi
 tog.onclick=()=>{if(!camOK){setMode(true);return}setMode(!body.classList.contains('xm'))};
 async function start(useCam){document.getElementById('start').remove();
  try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
+ addEventListener('deviceorientation',e=>{if(e.gamma==null)return;gx=Math.max(-30,Math.min(30,e.gamma));gy=Math.max(-30,Math.min(30,(e.beta||60)-60))});
  if(useCam){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'}},audio:false});const v=document.getElementById('bg');v.srcObject=s;await v.play();camOK=true;setMode(false);return}catch(e){}}
  setMode(true)}
 document.getElementById('who').textContent=NAMES[N];document.getElementById('go').onclick=()=>start(true);document.getElementById('go2').onclick=()=>start(false);
-const SPOTS=[[0,0,wrap],[0,75],[0,-70],[-90,0],[90,0]];
-for(let i=1;i<5;i++){const d=document.createElement('div');d.className='cp';const im=new Image();im.src=pic.src;im.onclick=pic.onclick;d.appendChild(im);document.body.appendChild(d);SPOTS[i][2]=d}
-let yaw=0,pit=0,ty=0,tp=0,a0=null,dy=0,dp=0;
-addEventListener('deviceorientation',e=>{if(e.alpha==null)return;if(a0===null)a0=e.alpha;let a=-(e.alpha-a0);a=((a+540)%360)-180;ty=a;tp=Math.max(-80,Math.min(80,(e.beta||90)-90))});
-document.getElementById('ctr').onclick=()=>{a0=null;dy=dp=0};
-let drag=null;addEventListener('pointerdown',e=>{if(e.target.closest('button,#full'))return;drag=[e.clientX,e.clientY,dy,dp]});addEventListener('pointermove',e=>{if(!drag)return;const k=50/innerWidth;dy=drag[2]-(e.clientX-drag[0])*k;dp=drag[3]+(e.clientY-drag[1])*k});addEventListener('pointerup',()=>drag=null);
-(function look(){let d=ty-yaw;d=((d+540)%360)-180;yaw+=d*.12;pit+=(tp-pit)*.12;const ppd=innerWidth/50,Y=yaw+dy,P=pit+dp;
-for(const[sy,sp,el]of SPOTS){let dx=sy-Y;dx=((dx+540)%360)-180;el.style.transform=`translate(calc(-50% + ${dx*ppd}px),calc(-50% + ${-(sp-P)*ppd}px))`}
-requestAnimationFrame(look)})();
-setTimeout(()=>{const h=document.getElementById('hint');if(h)h.style.transition='opacity 1s',h.style.opacity='0'},9000);
+wrap.style.transform='translate(-50%,-50%)';
 /* snow */
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[];
 function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}rs();addEventListener('resize',rs);
