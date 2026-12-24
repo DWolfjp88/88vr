@@ -26,6 +26,8 @@ body.xm #name{color:#7a1f2b;text-shadow:none;background:#fffaf0e6;border-radius:
 body.xm #snow{opacity:.35}
 #full{position:fixed;inset:0;z-index:8;background:#000e;display:flex;align-items:center;justify-content:center;padding:14px}
 #full[hidden]{display:none}#full img{max-width:100%;max-height:100%;border-radius:14px}#fclose{top:calc(14px + env(safe-area-inset-top));right:14px}
+#name{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1;filter:drop-shadow(0 0 10px #ffe08a)}50%{opacity:.25;filter:none}}
 </style></head><body>
 <video id="bg" playsinline muted autoplay></video>
 <div id="xmas"></div>
@@ -53,8 +55,8 @@ wrap.style.transform='translate(-50%,-50%)';
 /* snow */
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,fl=[];
 function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}rs();addEventListener('resize',rs);
-for(let i=0;i<140;i++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()*2.6+.8,s:Math.random()*.6+.25,d:Math.random()*6});
-(function snow(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const f of fl){f.y+=f.s*.0016;f.x+=Math.sin(t/1600+f.d)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}x.globalAlpha=.55+f.r/8;x.beginPath();x.arc(f.x*W,f.y*H,f.r*devicePixelRatio,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(snow)})(0);
+for(let i=0;i<900;i++)fl.push({x:Math.random(),y:Math.random(),r:Math.random()<.15?Math.random()*3+3:Math.random()*2.4+.6,s:Math.random()*.9+.3,d:Math.random()*6,k:i<140});
+(function snow(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';const many=!document.body.classList.contains('xm');for(const f of fl){if(!many&&!f.k)continue;f.y+=f.s*.0016;f.x+=Math.sin(t/1600+f.d)*.0004;if(f.y>1.02){f.y=-.02;f.x=Math.random()}x.globalAlpha=.55+f.r/8;x.beginPath();x.arc(f.x*W,f.y*H,f.r*devicePixelRatio,0,7);x.fill()}x.globalAlpha=1;requestAnimationFrame(snow)})(0);
 
 })();
 </script>
