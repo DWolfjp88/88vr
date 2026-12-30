@@ -82,7 +82,8 @@
     "The 1882 Imperial Rescript emphasized military loyalty to the emperor.",
     "Constitutional arrangements reinforced the military’s separate relationship with imperial authority."
    ],
-   "image_idea": "White-line organizational chart and chrysanthemum icon"
+   "image_idea": "White-line organizational chart and chrysanthemum icon",
+   "pic": "ev-yamagata-1.webp"
   },
   {
    "id": "yamagata-active-duty",
@@ -95,7 +96,8 @@
     "This could obstruct cabinet formation or survival when military and civilian priorities conflicted.",
     "The arrangements weakened parliamentary control despite Japan’s constitutional institutions."
    ],
-   "image_idea": "White-line cabinet seat and padlock icon"
+   "image_idea": "White-line cabinet seat and padlock icon",
+   "pic": "ev-yamagata-2.webp"
   },
   {
    "id": "yamagata-local-government",
@@ -108,7 +110,8 @@
     "His administration restrained movements demanding increased political rights.",
     "The reforms improved administrative capacity while limiting independent political organization."
    ],
-   "image_idea": "White-line municipal building and network diagram icon"
+   "image_idea": "White-line municipal building and network diagram icon",
+   "pic": "ev-yamagata-3.webp"
   },
   {
    "id": "yamagata-conscription",
@@ -121,7 +124,8 @@
     "A national army strengthened the government’s capacity to enforce its policies.",
     "Conscription also generated resistance and connected ordinary households to the state."
    ],
-   "image_idea": "White-line uniform button and enrollment register icon"
+   "image_idea": "White-line uniform button and enrollment register icon",
+   "pic": "ev-yamagata-4.webp"
   },
   {
    "id": "yamagata-military-expansion",
@@ -134,7 +138,8 @@
     "Military successes increased the international prestige and political influence of the armed forces.",
     "Expansion also reduced neighboring peoples’ sovereignty and imposed substantial human and economic costs."
    ],
-   "image_idea": "White-line East Asia outline and compass icon"
+   "image_idea": "White-line East Asia outline and compass icon",
+   "pic": "ev-yamagata-5.webp"
   }
  ],
  "easter_eggs": [
