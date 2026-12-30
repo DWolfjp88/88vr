@@ -82,7 +82,8 @@
     "The Boshin War followed as supporters of the former regime resisted the imperial coalition.",
     "Yoshinobu submitted to imperial authority, although resistance continued elsewhere."
    ],
-   "image_idea": "White-line divided map and peace seal icon"
+   "image_idea": "White-line divided map and peace seal icon",
+   "pic": "ev-yoshinobu-1.webp"
   },
   {
    "id": "yoshinobu-ansei-purge",
@@ -95,7 +96,8 @@
     "He clashed with Ii Naosuke’s faction and was placed under house confinement.",
     "The crisis exposed declining unity within Tokugawa political leadership."
    ],
-   "image_idea": "White-line sealed gate and treaty icon"
+   "image_idea": "White-line sealed gate and treaty icon",
+   "pic": "ev-yoshinobu-2.webp"
   },
   {
    "id": "yoshinobu-taisei-hokan",
@@ -108,7 +110,8 @@
     "Tokugawa supporters envisioned a new political council retaining the family’s influence.",
     "Relinquishment weakened the institution of shogunal rule without resolving competing visions of government."
    ],
-   "image_idea": "White-line folded authority document icon"
+   "image_idea": "White-line folded authority document icon",
+   "pic": "ev-yoshinobu-3.webp"
   },
   {
    "id": "yoshinobu-guardian",
@@ -121,7 +124,8 @@
     "The need to cooperate with the imperial court challenged established patterns of authority.",
     "Reform offered a possible alternative to outright regime change."
    ],
-   "image_idea": "White-line administrative scroll and gear icon"
+   "image_idea": "White-line administrative scroll and gear icon",
+   "pic": "ev-yoshinobu-4.webp"
   },
   {
    "id": "yoshinobu-shogun",
@@ -134,7 +138,8 @@
     "Opposition leaders increasingly sought political authority based on the imperial court.",
     "Reform could not overcome the crisis of trust and legitimacy."
    ],
-   "image_idea": "White-line Tokugawa triple-hollyhock crest icon"
+   "image_idea": "White-line Tokugawa triple-hollyhock crest icon",
+   "pic": "ev-yoshinobu-5.webp"
   }
  ],
  "easter_eggs": [
